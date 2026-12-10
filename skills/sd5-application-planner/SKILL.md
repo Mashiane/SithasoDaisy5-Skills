@@ -24,12 +24,11 @@ Hand approved artifacts to `sd5-web-orchestrator`. For screenshot-led requests, 
    Declare every prompt-specific non-default value (RULE-DEFAULTS-001).
    Strip `Raw*` and `ReadMe` from code contracts; mark documented-only behavior.
 7. Maintain `GLOSSARY.md` and record material decisions in `.agent/DECISIONS.md`.
-8. Record the visual contract in `contract/screens/<page-id>.md`:
-   - **Thesis**: industry archetype and one-sentence direction.
-   - **Dials (1-10)**: density, variance, motion intensity.
-   - **Architecture**: modern archetypes (Bento, split hero, dash pro) over legacy shells.
-   - **Type and surfaces**: font pairing, tracking, border weight, radius, elevation.
-   - **Accent rarity and states**: one primary action; secondary controls neutral/ghost/outline; empty states for every dynamic list/table.
+ 8. Before choosing components for a new app direction, use [Creative Director](../sithasodaisy5/references/creative-director.md) to sketch three product-specific visual routes. They must differ in composition or another structural choice, not only palette.
+    Recommend one route based on the product, audience, and primary task; do not ask the user to choose among aesthetic options when the request already supplies enough context.
+    For a bounded screen in an established app, inherit its approved visual system unless redesign is requested.
+ 9. Record the chosen visual contract in `contract/screens/<page-id>.md`: the route considered and selected, its product fit, hero moment, hierarchy and composition, density, typography, supported visual tokens, assets, interaction tone, and explicit guardrails.
+    Treat a page architecture as a functional starting point, not a visual style or a default to impose. Keep the application's visual identity coherent while adapting each screen's composition to its own task.
 
 ## Required artifacts
 
@@ -66,6 +65,7 @@ Run `scripts/validate-contracts.py` before bootstrap. A failing G0 returns to pl
 - RULE-LAYOUT-005: every child leaf has its designated parent in the inventory.
 - RULE-DEFAULTS-001: prompt-specific values are declared, not left to defaults.
 - No invented APIs or backend behavior.
+- A named theme or page recipe alone is not a visual direction; new app concepts need a product-specific composition and recognizable detail.
 
 Full definitions: [rules-enforcer.md](../sithasodaisy5/references/rules-enforcer.md).
 

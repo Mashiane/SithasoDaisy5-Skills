@@ -89,9 +89,9 @@ Every SithasoDaisy5 component follows the same shape (see SDUI5Component base):
 Setter and getter names are the actual source `Sub` names. `—` means this component has no named accessor for that side; designer-time values may still be consumed through `Props` in `DesignerCreateView`.
 Where a designer key and method name differ, the method names shown are the source-verified mapping.
 ## Events
-_(none declared)_
+- `Click (e As BANanoEvent)`
 
-Wire in parent: `Sub card_<eventname>(e As BANanoEvent)` — the handler name is `${mEventName}_<eventname>` from `UI.OnEvent`.
+Wire in parent: `Sub card_Click (e As BANanoEvent)` — when defined on the callback module, `SDUI5Card` binds `UI.OnEvent(mElement, "click", mCallBack, $"${mEventName}_click"$)` and adds `cursor-pointer` to the card root.
 ## Public Methods (7)
 - `Initialize(Callback As Object, Name As String, EventName As String)` _(public)_
 - `SetProperties(props As Map)` _(public)_

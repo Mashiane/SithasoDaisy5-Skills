@@ -72,7 +72,17 @@ if ($buildExit -ne 0 -or -not (Test-Path -LiteralPath $jar)) {
 
 $started = Get-Date
 $objectsDir = Join-Path $ProjectRoot "Objects"
-$proc = Start-Process -FilePath $Java -ArgumentList @("-Xmx4g", "-Dfile.encoding=UTF-8", "--module-path", $JavaFxLib, "--add-modules", "ALL-MODULE-PATH", "-jar", $jar) -WorkingDirectory $objectsDir -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+$javaArguments = @(
+    "-Xmx4g",
+    "-Dfile.encoding=UTF-8",
+    "--module-path",
+    ('"{0}"' -f $JavaFxLib),
+    "--add-modules",
+    "ALL-MODULE-PATH",
+    "-jar",
+    ('"{0}"' -f $jar)
+)
+$proc = Start-Process -FilePath $Java -ArgumentList $javaArguments -WorkingDirectory $objectsDir -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
 $deadline = $started.AddSeconds($TimeoutSec)
 $success = $false
 $failure = ""

@@ -28,11 +28,11 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "id":  "sd5-code-smells",
-                       "version":  "0.92",
+                       "version":  "0.93",
                        "entry":  "skills/sd5-code-smells/SKILL.md",
                        "recommends":  [
                                           "sd5-web-verify"
@@ -89,7 +89,7 @@
                                       ],
                        "risk":  "code-generation",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "authority":  4,
@@ -118,7 +118,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "authority":  3,
@@ -150,7 +150,43 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
+                   },
+                   {
+                       "authority":  4,
+                       "category":  "visualization",
+                       "depends":  [
+                                       "sithasodaisy5"
+                                   ],
+                       "description":  "Build, style, audit, and troubleshoot interactive web charts in B4J/BANano with SithasoDaisy5 SDUI5WebChart (SithasoWebCharts 2.0 / Chart.js 4.6.3). Use for line, area, column, bar, pie/donut, scatter, bubble, radar, combo, candlestick, polar-area, and radial gauge charts.",
+                       "entry":  "skills/sd5-web-chart/SKILL.md",
+                       "id":  "sd5-web-chart",
+                       "keywords":  [
+                                        "SDUI5WebChart",
+                                        "sithasowebcharts",
+                                        "web chart",
+                                        "chartkick",
+                                        "banano chart",
+                                        "chartjs",
+                                        "line chart",
+                                        "column chart",
+                                        "bar chart",
+                                        "pie chart",
+                                        "donut chart",
+                                        "radial gauge"
+                                    ],
+                       "name":  "sd5-web-chart",
+                       "platforms":  [
+                                         "web",
+                                         "b4j",
+                                         "banano"
+                                     ],
+                       "recommends":  [
+                                          "sd5-web-verify"
+                                      ],
+                       "risk":  "code-generation",
+                       "status":  "stable",
+                       "version":  "0.93"
                    },
                    {
                        "authority":  4,
@@ -182,7 +218,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "authority":  4,
@@ -210,7 +246,7 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "authority":  4,
@@ -238,7 +274,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    },
                    {
                        "authority":  2,
@@ -270,7 +306,7 @@
                                       ],
                        "risk":  "code-generation",
                        "status":  "stable",
-                       "version":  "0.92"
+                       "version":  "0.93"
                    }
                ]
 }

@@ -8,7 +8,7 @@ description: Live registry inventory of SithasoDaisy5 UI components and support 
 Generated from the framework project's `ModuleN=` registry and the demo app's `pg*.bas` type usage.
 A path-qualified module entry is normalized to its final module name. Only registered modules are active.
 
-**Registered modules**: 162 | **UI components**: 142 | **Support modules**: 20 | **UI demo-backed**: 125 | **UI without a detected demo type declaration**: 17 | **Unregistered reference docs**: 2
+**Registered modules**: 163 | **UI components**: 143 | **Support modules**: 20 | **UI demo-backed**: 125 | **UI without a detected demo type declaration**: 18 | **Unregistered reference docs**: 2
 
 ## UI Components with Demo Type Usage (125)
 
@@ -33,7 +33,7 @@ A `pg*.bas` file contains an `As SDUI5*` or `New SDUI5*` type reference. This is
 | SDUI5BreadCrumbs | 14 | 0 | breadcrumbs |
 | SDUI5Browser | 14 | 0 | mockup-browser border-base-300 border |
 | SDUI5Button | 74 | 1 | join-item, dock-active, btn-active, rounded-field |
-| SDUI5Card | 47 | 0 | card, card-border, card-dash, image-full |
+| SDUI5Card | 47 | 1 | card, card-border, card-dash, image-full |
 | SDUI5Carousel | 24 | 0 | carousel, rounded-box |
 | SDUI5CarouselItem | 22 | 0 | carousel-item, relative |
 | SDUI5ChatBubble | 23 | 0 | chat |
@@ -142,7 +142,7 @@ A `pg*.bas` file contains an `As SDUI5*` or `New SDUI5*` type reference. This is
 | SDUI5Window | 13 | 0 | mockup-window border-base-300 border |
 | SDUI5Wizard | 30 | 1 | card |
 
-## UI Components without Detected Demo Type Usage (17)
+## UI Components without Detected Demo Type Usage (18)
 
 The API reference exists, but no matching type declaration was detected in a `pg*.bas` demo file. Verify the source reference before relying on it.
 
@@ -165,6 +165,7 @@ The API reference exists, but no matching type declaration was detected in a `pg
 | SDUI5Slider | 23 | 2 | — |
 | SDUI5SliderItem | 15 | 0 | jcarousel-item |
 | SDUI5Swal | 0 | 0 | — |
+| SDUI5WebChart | 140 | 11 | rounded-box |
 
 ## Registered Support Modules (20)
 

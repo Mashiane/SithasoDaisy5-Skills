@@ -48,7 +48,7 @@ Sub Process_Globals
 	Public ServerIP As String = "http://127.0.0.1"
 End Sub
 ```
-and configure `BANano.Header.AddCSS("animate.min.css")` during header initialization.
+and load only app-owned stylesheets that exist and the app actually uses.
 
 ## App shell and page registry
 

@@ -93,7 +93,8 @@ Run `../sithasodaisy5/references/daisyui-compatibility.md` §0.1 (discovery prot
 Map forensic samples to the channel policy (`../sithasodaisy5/references/design-tokens.md` §1.1) — in this priority order:
 1. **Theme check** — read the host theme; do not select or apply one (RULE-THEME-001).
 2. **Brand colors** — semantic tokens and accent classes; do not activate an app theme (RULE-THEME-001).
-3. **Channels** — accents/decorative: `.Classes` arbitrary values, gradient props, component color props, `.Styles`. Never `.Color`.
+3. **Channels** — use `.Color` for documented component color inputs, including supported hex values. Use `.Classes` for arbitrary Tailwind/daisyUI values, gradient props, and `.Styles`; use custom CSS as the visual brief requires.
+   Check the component setter to confirm the target. Prefer semantic tokens for named daisyUI variants and theme-adaptive roles.
 - Typography → Tailwind size/weight classes; density → spacing step; effects → `glass` utility, gradient props, `SDUI5Aura`.
 - **Assets**: a reference image shows an asset; it does not provide the file or the right to use it. Verify origin, availability, licence/attribution, and suitability at the displayed size. If a font, image, or icon is unavailable, substitute it and record the substitution as a declared deviation.
 - Unsupported styles (skeuomorphic chrome, overlap chaos) → style-tier policy: approximate + declare.

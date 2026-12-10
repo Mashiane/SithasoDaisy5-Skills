@@ -25,7 +25,8 @@ Sub BuildSettingsSection(ParentContainer As SDUI5Container, SectionTitle As Stri
     Dim rowSection As SDUI5Row
     rowSection.Initialize(Me, "rowSection", "rowSection")
     rowSection.ParentID = ParentContainer.ID
-    rowSection.Classes = "gap-8 py-8 border-b border-base-200/80"
+    rowSection.PaddingAXYTBLR = "y=8"
+    rowSection.Classes = "gap-8 border-b border-base-200/80"
     BANano.Await(rowSection.AddComponent)
 
     ' Left Context Column (4 cols on desktop)
@@ -49,7 +50,8 @@ Sub BuildSettingsSection(ParentContainer As SDUI5Container, SectionTitle As Stri
     lblSecDesc.ParentID = colContext.ID
     lblSecDesc.ApplyDefaults = False
     lblSecDesc.Text = SectionDesc
-    lblSecDesc.Classes = "text-sm text-base-content/70 mt-2 leading-relaxed"
+    lblSecDesc.MarginAXYTBLR = "t=2"
+    lblSecDesc.Classes = "text-sm text-base-content/70 leading-relaxed"
     BANano.Await(lblSecDesc.AddComponent)
 
     ' Right Field Card Column (8 cols on desktop)
@@ -65,7 +67,10 @@ Sub BuildSettingsSection(ParentContainer As SDUI5Container, SectionTitle As Stri
     cardFields.ParentID = colFields.ID
     cardFields.Border = False
     cardFields.Shadow = "none"
-    cardFields.Classes = "bg-base-100 border border-base-200/80 rounded-2xl p-6 shadow-sm space-y-6"
+    cardFields.PaddingAXYTBLR = "a=6"
+    cardFields.Rounded = "2xl"
+    cardFields.Shadow = "sm"
+    cardFields.Classes = "bg-base-100 border border-base-200/80 space-y-6"
     cardFields.Title = ""
     cardFields.Content = ""
     BANano.Await(cardFields.AddComponent)
@@ -83,7 +88,8 @@ Sub AddToggleSetting(ParentID As String, ID As String, Label As String, Descript
     Dim rowToggle As SDUI5Row
     rowToggle.Initialize(Me, ID & "_row", ID & "_row")
     rowToggle.ParentID = ParentID
-    rowToggle.Classes = "items-center justify-between py-3 border-b border-base-200/50 last:border-0"
+    rowToggle.PaddingAXYTBLR = "y=3"
+    rowToggle.Classes = "items-center justify-between border-b border-base-200/50 last:border-0"
     BANano.Await(rowToggle.AddComponent)
 
     ' Text descriptions (left)

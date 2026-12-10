@@ -185,7 +185,7 @@ If you catch yourself thinking any of these, **STOP**. You are rationalizing.
 | "I'll skip `BANano.Await(app.ClearPageView)` — re-renders fine without it" | Causes stale views and duplicate child stacking on resize. Always first. |
 | "I'll use a static `Width = "100%"` on the Table" | Use `.Width = "full"` — the only valid string token. |
 | "Five toolbar icons is fine, users will learn" | Hick's Law. Cap at 5. Overflow goes behind "More". |
-| "Color `#3b82f6` matches our brand" | For the brand's primary action: configure a daisyUI theme token, then use `.Color = "primary"` only when the component lists it as a variant. Use hex only through a documented CSS-color property or `.Styles`; do not assume any `.Color` property accepts it. |
+| "Color `#3b82f6` matches our brand" | Hex is a supported color input, including `.Color`; use semantic tokens for theme-adaptive roles and named variants. Confirm the component setter applies the hex to the intended target; use `.Styles`/custom CSS when the desired effect needs a direct CSS property. |
 | "Sub-pages don't need ModuleN= wiring" | They do. Unwired pages are silently omitted from the build. |
 
 ---

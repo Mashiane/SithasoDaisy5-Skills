@@ -32,7 +32,10 @@ Interaction tone: feedback, transitions, and motion preference
 Explicit exclusions: visual tropes or components that would make this feel wrong
 ```
 
-The thesis and signature move are required for new screens. “Modern dashboard”, “clean”, “use theme X”, or a DaisyUI component name is not an art direction. Name the actual product context and turn the direction into visible decisions. Inherit a proven direction for a bounded edit; do not invent a new style per screen.
+For a new app direction, first sketch three product-specific visual routes and recommend one. Make the routes differ in composition or other structural choices; palette-only variants are not distinct routes. Include the chosen route and reason, plus a first-view hero moment, in the brief. The thesis and signature move are required for new screens.
+“Modern dashboard”, “clean”, “use theme X”, or a DaisyUI component name is not an art direction. Name the actual product context and turn the direction into visible decisions. Inherit a proven direction for a bounded edit; do not invent a new style per screen.
+
+Use page architectures as task structures, not as visual templates. A dashboard, form, or list-detail recipe can be composed with different rhythms and materials. Avoid giving unrelated apps the same page shell, card grid, hero treatment, and content hierarchy with only a new theme color. For screens within one app, preserve its system and vary composition only when the task calls for it.
 
 If the user supplied an image, brand guide, or URL, use it as design evidence and preserve its intent.
 Otherwise choose a specific direction from the product and audience, or state a reversible assumption.
@@ -58,6 +61,9 @@ Choose tokens once and assign each a role. Use the selected daisyUI theme as a p
   - Check the composite on every theme the app exposes.
 
 Only claim custom styles that the installed skill and component API can produce. Where the framework has a real capability gap, use the nearest source-backed treatment and record the compromise. Do not distort product hierarchy just to stay inside a familiar scaffold.
+
+Concentrate expressive treatment in one or two places that carry the product's value or the user's main task. Keep supporting content quieter. Shape contrast, animation, saturated color, and layered surfaces are tools for the chosen route, not a quota to apply throughout the app.
+Mobile studies and native platform measurements can suggest useful principles, but their point/dp values and platform components are not web standards; validate sizes and behavior in the target browser.
 
 ## 3. Compose around the job, not a component inventory
 
@@ -120,9 +126,9 @@ Report `NOT RUN` when screenshots, a browser, or required viewports are unavaila
 - B4XDaisyUIKit `SKILL.md` and scenario chapters — native component and domain recipes; verify web behavior separately.
 
 
-## 6. Six Canonical Design Exemplar Blueprints
+## 6. Optional Design Exemplar Blueprints
 
-To eliminate formulaic "AI card-slop", study and replicate these six proven architectural archetypes:
+These six examples demonstrate possible compositions and are references, not canonical templates. Borrow a principle that fits the route; do not reproduce an exemplar's full layout, palette, or component rhythm by default:
 
 ### Exemplar 1: Asymmetric Bento Grid (SaaS / Product Showcase)
 - **Composition**: Multi-span mosaic (e.g. 8-column main interactive preview + 4-column feature list, or 5/7 column split).

@@ -7,7 +7,7 @@ description: Anti-hallucination rules for SithasoDaisy5. Documented anti-pattern
 
 Documented anti-patterns and common agent mistakes. Each item: **the wrong thing** agents tend to produce, **why it's wrong**, and **the correct pattern**. Cite `NEG-*` IDs when correcting.
 
-Grounded in: 140 registered `SDUI5*` UI classes + 123 demo files with matching UI type usage + audit of common LLM outputs.
+Grounded in: 142 registered `SDUI5*` UI classes + 123 demo files with matching UI type usage + audit of common LLM outputs.
 
 ---
 
@@ -28,14 +28,14 @@ Grounded in: 140 registered `SDUI5*` UI classes + 123 demo files with matching U
 ### NEG-003 — Treating every `.Color` as the same API
 
 **Wrong**: Assuming any component's `.Color` accepts the same values or has the same effect.
-**Reality**: `.Color` may be a semantic variant, nested-child color, HTML attribute, or raw CSS color. Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers use `UIShared.FixColor`; it wraps `#hex` as a Tailwind arbitrary class but does not convert CSS `rgb(...)`/`rgba(...)` strings into valid arbitrary syntax.
-**Correct**: Check the exact property's designer list, component reference, and setter. Use listed semantic values for variant properties; use literal CSS colors only in documented raw-CSS channels. See `design-tokens.md` §1.1.
+**Reality**: `.Color` may apply a semantic variant or target a nested child, HTML attribute, or CSS color. Hex values are supported inputs through framework color handling, including `UIShared.FixColor`; the setter determines where the color is applied. The helper does not convert CSS `rgb(...)`/`rgba(...)` strings into valid arbitrary syntax.
+**Correct**: Check the exact property's designer list, component reference, and setter. Use semantic values for named daisyUI variants; hex values are also supported when the setter accepts color input. Verify the intended target and use `.Styles`/custom CSS for CSS forms the helper does not convert. See `design-tokens.md` §1.1.
 
 ### NEG-004 — Numeric Pixel Dimensions
 
 **Wrong**: `card.Width = 320`, `card.Height = 200`  
 **Reality**: Numeric pixels are not accepted by `SDUI5*` width/height setters.  
-**Correct**: `.Width = "full"` or `.Classes = "w-80 max-w-sm"` (Tailwind utilities on `.Classes`).
+**Correct**: Use a documented `.Width` token such as `.Width = "full"` or `.Width = "80"`; reserve `.Classes` for constraints such as `max-w-sm`.
 
 ### NEG-005 — Capitalised Tokens
 

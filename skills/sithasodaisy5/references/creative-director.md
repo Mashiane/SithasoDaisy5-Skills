@@ -1,33 +1,45 @@
 ---
 name: creative-director
-description: Pre-build design reasoning for SithasoDaisy5 web apps. Brand mood, density selection, palette assignment, 4-state coverage, and Definition-of-Design-Done. Cite the chosen theme + density + primary CTA in your reasoning trace.
+description: Pre-build design reasoning for SithasoDaisy5 web apps. Product-specific visual routes, density, semantic theme roles, 4-state coverage, and Definition-of-Design-Done. Cite the chosen route, density, and primary action in your reasoning trace.
 ---
 
 # SithasoDaisy5 Creative Director
 
-The **Stage 3** of the agentic workflow. Before you write any component, commit to a design direction by answering the questions below. Cite your answers in the reasoning trace so the orchestrator can audit.
+The **Stage 3** of the agentic workflow. Before you write any component, establish the product's visual route, then answer the decisions below. Cite the chosen route and its visible consequences in the reasoning trace so the orchestrator can audit.
 
 For a new screen or visual redesign, also complete the [Design Quality Playbook](design-quality-playbook.md) Creative Brief in the screen contract. The five decisions below do not replace the visual thesis, product-specific signature, typography, surface, image, and responsive decisions in that brief.
 
 ---
 
-## 1. The 7 Design Decisions for Award-Winning Software
+## 1. Choose a visual route before choosing components
+
+For a new app or a requested visual redesign, sketch three distinct routes grounded in its product, audience, and primary task. Vary at least three meaningful levers across the routes: composition, information rhythm, surface/material, imagery, typographic voice, or interaction. Palette changes alone do not count.
+Routes can be editorial, utilitarian, immersive, quiet, playful, technical, or another fit; do not default every product to Bento grids, split heroes, glass panels, gradients, or a dashboard shell.
+
+Choose and recommend the route that best serves the task and product character. Record the other routes briefly, the reason for the choice, and a **hero moment**: one memorable first-view element or interaction that communicates product value or makes the primary task satisfying.
+Do not stop to ask the user to pick a style when the request and product context are enough to make a sound recommendation. Carry forward a supplied brand or reference faithfully.
+
+For an existing app or a bounded screen change, inherit the approved visual system by default. Keep its typography, palette roles, shape, and signature details coherent, while composing the screen around its own job. Only replace that system when a redesign is requested or approved.
+
+Use `page-architectures.md` to identify a functional page structure after choosing a route. An architecture describes regions and task flow; it is not an art direction. Select or adapt the structure that fits. Never force a particular named architecture to make screens appear modern.
+
+## 2. The 7 Design Decisions
 
 Every screen needs an answer to each of these before generating code:
 
 1. **What is the user trying to do here?** (one sentence)
 2. **What is the density?** (Comfortable / High / Hero)
-3. **Which theme + primary CTA color?** (one token each; enforce accent rarity: primary used strictly ONCE per viewport)
-4. **What is the typography pairing & signature move?** (curated Google font e.g. Plus Jakarta Sans / Inter; tight tracking; see `design-craft-guide.md`)
-5. **What is the surface & elevation strategy?** (subtle hairline borders `border-base-200/80`, glassmorphism, rounded-2xl/3xl, ambient canvas `bg-base-200/30`; NEVER naked default cards)
+3. **Which theme roles support the hierarchy?** Name the action and supporting roles. Keep one clear primary action for the task, but related repeated actions and selected states may share the semantic primary color.
+4. **What typography supports the product voice and signature move?** Name the type roles and chosen font or system stack; only rely on fonts the app can actually load. Tight tracking is optional and should suit the typeface.
+5. **What surface & elevation strategy serves this route?** Choose a restrained or expressive treatment that fits the product and content. Borders, cards, open space, glass, and shadows are options, not defaults; a supported component's default treatment is fine when it fits.
 6. **What's the 4-state story?** (Loading shimmer skeleton / Populated / Empty with action / Error with retry)
-7. **What page model from `page-architectures.md` does this map to?** (ARCH-01 through ARCH-15, prioritizing modern models ARCH-11 Bento, ARCH-12 Split Hero, ARCH-13 Dash Pro, ARCH-14 Settings Split, ARCH-15 Product Studio)
+7. **What page structure supports the task?** (Use or adapt a suitable model from `page-architectures.md`; this is structure, not visual style.)
 
 Skip any and the orchestrator flags it. Consult [design-craft-guide.md](design-craft-guide.md) for execution.
 
 ---
 
-## 2. User Intent → Density
+## 3. User Intent → Density
 
 Match density to the task, not to aesthetics:
 
@@ -42,58 +54,35 @@ Match density to the task, not to aesthetics:
 ### Density token mapping
 
 **Comfortable**:
-- Padding: `p-6`, `p-8`, `gap-6`
+- Base padding: `PaddingAXYTBLR = "a=6"` or `"a=8"`; use `gap-6` only where the parent layout supports it
 - Component size: `md` (default), `lg` for primary CTAs
 - Type scale: `text-base` body, `text-xl`/`text-2xl` headings
 - Vertical rhythm: section breaks via `SDUI5Divider` with `py-8`
 
 **High**:
-- Padding: `p-3`, `p-4`, `gap-2`, `gap-3`
+- Base padding: `PaddingAXYTBLR = "a=3"` or `"a=4"`; use `gap-2` or `gap-3` where the parent layout supports it
 - Component size: `sm` for rows, `md` for CTAs
 - Type scale: `text-sm` body, `text-lg`/`text-xl` headings
 - Row height: ~32-40px (daisyUI `table` / `list` defaults)
 
 **Hero**:
-- Padding: `p-12`, `py-24`, `gap-12`
+- Base padding: `PaddingAXYTBLR = "a=12"` or `"y=12"`; use `gap-12` where the parent layout supports it
 - Component size: `xl` for primary CTA, `lg` for secondary
 - Type scale: `text-2xl`+ body, `text-5xl`+ hero title
 - Generous whitespace, single primary focus per viewport
 
 ---
 
-## 3. Theme + Primary Color Selection
+## 4. Theme Roles and Accent Selection
 
-Pick a theme first, then assign semantic roles:
+The page or host owns the active daisyUI theme (`html data-theme=`). Do not choose a theme for a new app, default to light, or call `app.SetTheme` unless the project contract explicitly gives the app theme ownership (RULE-THEME-001).
 
-### Step A: Pick the theme mood
-
-| Mood | Theme candidates |
-|---|---|
-| **Professional / serious** | `THEME_LIGHT`, `THEME_CORPORATE`, `THEME_BUSINESS` |
-| **Friendly / approachable** | `THEME_CUPCAKE`, `THEME_PASTEL`, `THEME_LEMONADE`, `THEME_WINTER` |
-| **Techy / developer** | `THEME_DARK`, `THEME_NIGHT`, `THEME_SYNTHWAVE`, `THEME_DRACULA` |
-| **Energetic / youthful** | `THEME_VALENTINE`, `THEME_HALLOWEEN`, `THEME_CARNIVAL`, `THEME_CMYK` |
-| **Calm / focused** | `THEME_NORD`, `THEME_DIM`, `THEME_COFFEE`, `THEME_LOFI` |
-| **Premium / luxe** | `THEME_LUXURY`, `THEME_ABYSS`, `THEME_SILK` |
-
-Default to **light** unless the user explicitly wants dark. Use `THEME_CORPORATE` if unsure.
-### Step B: Confirm primary CTA color
-
-DaisyUI's default primary works for most themes. Override only if:
-
-- The brand has a specific color identity → express it with semantic tokens and accent classes; do **not** author or activate an app theme (RULE-THEME-001). The host owns the theme.
-- Hex for accents/decorative elements only → `.Classes`/`.Styles`/component color props (never `.Color`).
-- You want to use a non-default accent (e.g., emerald in healthcare UI).
-
-**Verify with the theme first**. Most themes are designed with their own color palette; overriding `primary` fights the theme.
-
-### Step C: Do not apply a theme
-
-The host page/user supplies `html data-theme=`. Do not call `app.SetTheme` (RULE-THEME-001); verify the app under the host theme instead. Provide a switcher only if the user asks for one.
+Define the visual route with semantic roles that work under the active theme: page canvas, raised surface, primary text, muted text, primary action, and success/warning/error. Use the active theme's `primary` role when it fits.
+For an established brand, use only the documented component color channel or `.Classes`/`.Styles` for the specific accent; do not simulate a theme by assigning colors to every component. Verify the rendered app under the host theme.
 
 ---
 
-## 4. The 4-State Story (Mandatory for Data-Driven Screens)
+## 5. The 4-State Story (Mandatory for Data-Driven Screens)
 
 Every screen that fetches, computes, or waits for data **MUST** implement all four states explicitly:
 
@@ -144,9 +133,9 @@ End Sub
 
 ---
 
-## 5. Page Model Selection
+## 6. Page Structure Selection
 
-Pick one from `page-architectures.md` before composing. Default decision tree:
+Use `page-architectures.md` as a menu of functional starting points, then adapt the regions to the chosen route and screen task. Example task mapping:
 
 ```
 Is the screen primarily data display (tables, lists, KPIs)?
@@ -163,11 +152,11 @@ Is the screen settings / preferences?
   → ARCH-09 Settings
 ```
 
-If your screen doesn't fit any, justify the new pattern in the reasoning trace.
+Do not add a region or reuse an architecture only to satisfy a recipe. If the best structure does not fit an existing model, describe the hierarchy directly; a new named architecture is not required.
 
 ---
 
-## 6. Component Selection Cheat
+## 7. Component Selection Cheat
 
 For common UI patterns:
 
@@ -184,13 +173,13 @@ For common UI patterns:
 
 ---
 
-## 7. Layout Direction (LTR / RTL)
+## 8. Layout Direction (LTR / RTL)
 
 daisyUI supports RTL. If your app needs RTL:
 
 ```b4j
 SDUI5Container1.Classes = "mx-auto"  ' LTR auto-center
-SDUI5Container1.Classes = "mr-auto"  ' RTL right-align
+SDUI5Container1.MarginAXYTBLR = "r=auto"  ' RTL right-align
 ```
 
 Or set `<html dir="rtl">` to flip everything. The framework respects it.
@@ -210,7 +199,7 @@ Or set `<html dir="rtl">` to flip everything. The framework respects it.
 
 | Thought | Reality |
 |---|---|
-| "This app needs a custom color: `#FF6B35`" | Choose the channel by property contract: brand-wide primary → define a daisyUI theme token; a semantic variant property → use its listed token; a decorative or library color → use the documented CSS-color property or `.Styles`. Never assume a hex value works in every `.Color` property. |
+| "This app needs a custom color: `#FF6B35`" | Hex colors are supported inputs, including `.Color`; choose semantic tokens for theme-adaptive roles and named daisyUI variants. Check the component setter to confirm where `.Color` applies the value, and use `.Styles`/custom CSS when needed. |
 | "I'll use the same color (`primary`) for success and info" | Pick `success` for confirmed, `info` for informational — different semantics. |
 | "Buttons should all be the same size for consistency" | No. Primary CTA = `lg`. Secondary = `md`. Tertiary = `sm`. Size communicates priority. |
 | "I'll add a header with the company logo, then another with section title, then a sub-header..." | One navbar, one page title (in `pgIndex.UpdateTitle`), no more. |

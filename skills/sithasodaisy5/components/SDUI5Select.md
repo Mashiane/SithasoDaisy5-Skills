@@ -78,9 +78,9 @@ Every SithasoDaisy5 component follows the same shape (see SDUI5Component base):
 Setter and getter names are the actual source `Sub` names. `—` means this component has no named accessor for that side; designer-time values may still be consumed through `Props` in `DesignerCreateView`.
 Where a designer key and method name differ, the method names shown are the source-verified mapping.
 ## Events
-`Change`, `Prepend`, `Append`
+`Change(Value As String)`, `Prepend(e As BANanoEvent)`, `Append(e As BANanoEvent)`
 
-Wire in parent: `Sub select_<eventname>(e As BANanoEvent)` — the handler name is `${mEventName}_<eventname>` from `UI.OnEvent`.
+Wire in the parent as `${mEventName}_Change`, `${mEventName}_Prepend`, or `${mEventName}_Append`. The `Change` handler receives the selected value as a `String`; the two button handlers receive a `BANanoEvent`.
 ## Public Methods (29)
 - `Initialize(Callback As Object, Name As String, EventName As String)` _(public)_
 - `SetProperties(props As Map)` _(public)_
@@ -223,13 +223,30 @@ BANano.Await(SDUI5Container1.AddComponent)
 ## Emits (daisyUI classes pushed in DesignerCreateView)
 _(none emitted directly — relies on base/CustProps)_
 ## Code Example
-<!-- A minimal Initialize → ParentID → AddComponent → wire → mutate snippet. Fill for high-value components. -->
-```vb
-Dim select As SDUI5Select
-select.Initialize(Me, "SDUI5Select", "SDUI5Select")
-select.ParentID = "placeholder"
-BANano.Await(select.AddComponent)   ' DesignerCreateView runs internally
+For a select read by its change handler, keep the component in a module field and set its initial options before mounting it:
+
+```b4j
+Private roleSelect As SDUI5Select
+Private currentRole As String = "Staff"
+
+Private Sub BuildRoleSelect(parentId As String)
+	roleSelect.Initialize(Me, "roleSelect", "roleSelect")
+	roleSelect.ParentID = parentId
+	roleSelect.Label = "Workspace role"
+	roleSelect.InputType = "legend"
+	roleSelect.Options = "Staff=Staff;Manager=Manager"
+	roleSelect.ValuesAsIs = True
+	roleSelect.Value = "Staff"
+	BANano.Await(roleSelect.AddComponent)
+End Sub
+
+
+Private Sub roleSelect_Change(value As String)
+	currentRole = value
+	BANano.Await(Show)
+End Sub
 ```
+`Options` is the source-backed `setOptions` property; option keys and values use semicolon-separated `key=value` pairs. Keeping `roleSelect` at module scope lets the handler read the same instance that `BuildRoleSelect` initialized.
 ## Composes With
 <!-- Parent containers / child items / sibling components this pairs with. Fill for high-value components. -->
 - Shared helpers: Visible/Enabled/Position/Margins/Paddings/RawClasses/RawStyles/RawAttributes/TextSize/BackgroundImage. Dimensions are component-specific: this component exposes Width, but not Height; use only dimensions listed in this component's properties and methods above.

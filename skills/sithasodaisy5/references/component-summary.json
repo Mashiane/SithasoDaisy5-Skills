@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "component-manifest.md (status) + component-provenance.json (counts/classes) + components/*.md (description/sections)",
-  "registeredModules": 162,
-  "uiComponents": 142,
+  "registeredModules": 163,
+  "uiComponents": 143,
   "supportModules": 20,
   "components": [
     {
@@ -285,9 +285,9 @@
       "events": 8,
       "setters": 0,
       "getters": 2,
-      "methods": 239,
+      "methods": 240,
       "initSignature": "Initialize(mCallback As Object)",
-      "sourceLines": 4181,
+      "sourceLines": 4186,
       "hasDesignerCreateView": false,
       "emittedClasses": [],
       "demoPages": [
@@ -967,12 +967,12 @@
       "kind": "ui",
       "status": "demonstrated",
       "props": 47,
-      "events": 0,
+      "events": 1,
       "setters": 46,
       "getters": 48,
       "methods": 102,
       "initSignature": "Initialize(Callback As Object, Name As String, EventName As String)",
-      "sourceLines": 1019,
+      "sourceLines": 1024,
       "hasDesignerCreateView": true,
       "emittedClasses": [
         "card",
@@ -5697,6 +5697,33 @@
         "Emits (daisyUI classes pushed in DesignerCreateView)",
         "Code Example",
         "Composes With"
+      ]
+    },
+    {
+      "name": "SDUI5WebChart",
+      "kind": "ui",
+      "status": "documented-only",
+      "props": 140,
+      "events": 11,
+      "setters": 276,
+      "getters": 278,
+      "methods": 807,
+      "initSignature": "Initialize(Callback As Object, Name As String, EventName As String)",
+      "sourceLines": 4409,
+      "hasDesignerCreateView": true,
+      "emittedClasses": [
+        "rounded-box"
+      ],
+      "demoPages": [],
+      "description": "SDUI5WebChart wraps the `<sithaso-web-chart>` custom element (`SithasoWebCharts.min.js`) for Chart.js + SithasoMPACharts B4A-parity charting (line, column, bar, pie/donut, scatter, bubble, radar, combo, candle, polar-area, radial). Load `BANano.Await(app.UsesWebCharts)` before initializing. Never call `DesignerCreateView` directly; call `BANano.Await(chart.AddComponent)`.",
+      "doc": "components/SDUI5WebChart.md",
+      "sections": [
+        "Source References",
+        "Core Idea",
+        "Skeleton Contract",
+        "Designer Properties",
+        "Events",
+        "Methods & Accessors"
       ]
     },
     {

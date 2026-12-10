@@ -18,6 +18,11 @@ This is the delivery contract for prompt-to-app work. It adapts the B4XDaisyUIKi
 
 ## Gate status vocabulary
 
+Before attempting tool-dependent gates, run `tools/preflight.ps1 -Json`.
+The preflight record names resolved tools and missing prerequisites. It does not
+close G4, G5, G6 or G8; only the corresponding gate evidence may change a gate
+from `BLOCKED` or `NOT RUN` to `PASS`.
+
 - `PASS`: the required artifact or behavior was checked and evidence is recorded.
 - `FAIL`: a check ran and its acceptance condition did not pass.
 - `BLOCKED`: required environment, dependency, or prerequisite was unavailable. Name it.

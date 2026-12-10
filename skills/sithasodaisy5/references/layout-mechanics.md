@@ -28,11 +28,14 @@ Every page root view mounted into `app.PageView` (`#pageview`) must be wrapped i
 Dim rootContainer As SDUI5Container
 rootContainer.Initialize(Me, "rootContainer", "rootContainer")
 rootContainer.ParentID = App.PageView
-rootContainer.Classes = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-h-[calc(100vh-4rem)]"
+rootContainer.Width = "full"
+rootContainer.MarginAXYTBLR = "x=auto"
+rootContainer.PaddingAXYTBLR = "x=4"
+rootContainer.Classes = "max-w-7xl sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]"
 BANano.Await(rootContainer.AddComponent)
 ```
 * **Why it matters**: Without `max-w-7xl mx-auto`, layouts stretch infinitely across 1440p, 4K, and ultra-wide desktop monitors, stranding navigation on the far left and actions on the far right.
-* **Responsive padding**: `px-4 sm:px-6 lg:px-8` provides comfortable 16px margins on mobile, 24px on tablet, and 32px on desktop.
+* **Responsive padding**: `PaddingAXYTBLR` sets the base 16px inset; responsive `sm:px-6 lg:px-8` classes add 24px on tablet and 32px on desktop.
 
 ### Rule 3: The Column-Child Override Rule
 When mounting any `SDUI5Card`, `SDUI5Wizard`, or form container inside an `SDUI5Column`:

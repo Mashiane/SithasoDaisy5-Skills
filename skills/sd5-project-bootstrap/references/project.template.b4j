@@ -63,7 +63,7 @@ Sub AppStart (Form1 As Form, Args() As String)
 	BANano.Header.Description = "SithasoDaisy5 web app"
 	BANano.Header.Keywords = "banano,tailwindcss,app,sithasodaisy"
 	BANano.Header.Language = "en"
-	BANano.Header.AddCSS("animate.min.css")
+	
 	BANano.TranspilerOptions.MinifyOnline = False
 	BANano.TranspilerOptions.RemoveDeadCode = False
 	BANano.TranspilerOptions.IgnoreWarningsOldBrowsers = True

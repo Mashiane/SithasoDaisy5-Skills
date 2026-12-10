@@ -3,9 +3,9 @@
 > AI agent skills for building B4J and BANano web applications using SithasoDaisy5 (daisyUI v5 + Tailwind CSS v4).
 
 [![B4X Forum Thread](https://img.shields.io/badge/B4X_Forum-SithasoDaisy5-007ACC?style=flat&logo=b4x)](https://www.b4x.com/android/forum/threads/web-sithasodaisy5-create-websites-webapps-with-the-power-of-the-abstract-designer-opensource.165095/#content)
-[![GitHub Release](https://img.shields.io/badge/Release-v0.92-blue.svg)](https://github.com/Mashiane/SithasoDaisy5-Skills/releases)
-[![Skills Suite](https://img.shields.io/badge/Skills-9_Modules-purple.svg)](#available-skills)
-[![Components](https://img.shields.io/badge/Components-162_Classes-brightgreen.svg)](https://github.com/Mashiane/SithasoDaisy5)
+[![GitHub Release](https://img.shields.io/badge/Release-v0.93-blue.svg)](https://github.com/Mashiane/SithasoDaisy5-Skills/releases)
+[![Skills Suite](https://img.shields.io/badge/Skills-10_Modules-purple.svg)](#available-skills)
+[![Components](https://img.shields.io/badge/Components-163_Classes-brightgreen.svg)](https://github.com/Mashiane/SithasoDaisy5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -18,7 +18,7 @@ When you ask AI coding assistants (Claude, GitHub Copilot, ChatGPT, Cursor, Open
 - They misuse color channels or invent CSS properties instead of leveraging DaisyUI semantic tokens and supported color channels.
 - They miss essential BANano lifecycle requirements like `app.ClearPageView` or `pgIndex.UpdateTitle`.
 
-**SithasoDaisy5-Skills** solves this. It equips your AI assistant with verified reference data extracted directly from the SithasoDaisy5 library source code—covering all **162 UI and support components**, proven page layouts, and the exact rules needed to write working B4J web apps.
+**SithasoDaisy5-Skills** solves this. It equips your AI assistant with verified reference data extracted directly from the SithasoDaisy5 library source code—covering all **163 UI and support components**, proven page layouts, and the exact rules needed to write working B4J web apps.
 
 ---
 
@@ -97,16 +97,7 @@ Because **SithasoDaisy5-Skills** is designed to scaffold and build **entire mult
 
 | AI Tool / Platform | How It Works | Quick Setup Summary |
 | :--- | :--- | :--- |
-| **Claude Code** | Official CLI Plugin Marketplace | Run `/plugin marketplace add Mashiane/SithasoDaisy5-Skills` -> `/plugin install sithasodaisy5-skills` |
-| **GitHub Copilot** | VS Code / JetBrains / Visual Studio | Copy `.github/copilot-instructions.md` and `skills/` into your project folder |
-| **OpenCode** | Local Terminal Agent (`opencode`) | Copy `skills/` into your project root; OpenCode auto-detects it |
-| **Google Antigravity IDE** | AI Pair Programming IDE | Copy `skills/` into `.agents/skills/` in your workspace root |
-| **Cursor** | AI Code Editor | Add `.cursorrules` pointing to `.github/copilot-instructions.md`; copy `skills/` |
-| **Windsurf** | Codeium Cascade Agent | Add `.windsurfrules` pointing to `.github/copilot-instructions.md`; copy `skills/` |
-| **Aider** | CLI Terminal Pair Programmer | Start with `aider --read .github/copilot-instructions.md` |
-| **Cline & Roo Code** | Autonomous VS Code Agent Extension | Create `.clinerules` with contents of `.github/copilot-instructions.md` |
-| **Continue.dev** | Open-Source IDE Extension | Add instructions to `systemMessage` in Continue Settings |
-| **Claude Code** | Official CLI Plugin Marketplace | Run `/plugin marketplace add Mashiane/SithasoDaisy5-Skills` -> `/plugin install sithasodaisy5-skills` (auto-resolves `b4x`) |
+| **Claude Code** | Official CLI Plugin Marketplace | Run `/plugin marketplace add Mashiane/SithasoDaisy5-Skills`; install `sithasodaisy5-skills`. The Claude plugin resolves `b4x` automatically. |
 | **GitHub Copilot** | VS Code / JetBrains / Visual Studio | Copy `.github/copilot-instructions.md`, `skills/`, and `b4x` from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into project |
 | **OpenCode** | Local Terminal Agent (`opencode`) | Copy `skills/` and `b4x` from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into project root; OpenCode auto-detects |
 | **Google Antigravity IDE** | AI Pair Programming IDE | Copy `skills/` and `b4x` from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into `.agents/skills/` |
@@ -144,19 +135,16 @@ Because **SithasoDaisy5-Skills** is designed to scaffold and build **entire mult
 1. In your B4J project's main folder, create a new subfolder named `.github`.
 2. Copy [`.github/copilot-instructions.md`](.github/copilot-instructions.md) into that `.github/` folder.
    > **Why?** Copilot reads this file automatically on every question. It instructs Copilot never to invent HTML tags, always use native `SDUI5*` components, and use semantic daisyUI colors.
-3. Copy the `skills/` folder into your project folder.
 3. Copy the `skills/` folder and the required `b4x` skill from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into your project folder.
 4. **Test it**: Open Copilot Chat in your editor and type:
    > *"@copilot Create an SDUI5Card with an email text box and a primary submit button"*
 
 #### 3. OpenCode (`opencode` CLI & TUI) — Recommended
-1. Copy the `skills/` folder into your project root (or inside `.opencode/skills/`).
 1. Copy the `skills/` folder and the `b4x` skill from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into your project root (or inside `.opencode/skills/`).
 2. Run `opencode` in your terminal. OpenCode discovers the skill files automatically and operates directly on your local project files.
 
 #### 4. Google Antigravity IDE — Recommended
 1. In your project workspace root, create an `.agents/skills` folder if it doesn't already exist.
-2. Copy the folders from `skills/` into `.agents/skills/`.
 2. Copy the folders from `skills/` and `b4x` from [Jerryk133/b4x-skill](https://github.com/Jerryk133/b4x-skill) into `.agents/skills/`.
 3. Antigravity will index the skills immediately and build components directly into your workspace.
 
@@ -272,7 +260,7 @@ End Sub
 
 ## Available Skills
 
-The suite includes 9 production skills:
+The suite includes 10 production skills:
 
 <!-- AUTOGEN_SKILLS_START -->
 | Skill | Authority | Category | When to Use (Triggers) | Core Objective & Output |
@@ -282,6 +270,7 @@ The suite includes 9 production skills:
 | **sd5-feature-engineer** | L4 | implementation | implement a feature, build this dashboard, add a page, compose a screen, implement a SithasoDaisy5 feature | Implement a planned SithasoDaisy5 app feature as a traceable B4J/BANano vertical slice. Use after contracts exist; verify every component API and lifecycle call against source-backed references and demos. |
 | **sd5-project-bootstrap** | L4 | scaffolding | new SithasoDaisy5 app, B4J BANano scaffold, project bootstrap, add page module, wire pgIndex... | Create or extend a code-first B4J/BANano web app that uses SithasoDaisy5. Use for project setup, embedded app entry, page module wiring, app shell startup, asset loading, and first-page composition; consult sithasodaisy5 for component APIs and screen design. |
 | **sd5-visual-analysis** | L3 | visual-analysis | screenshot to code, replicate this design, copy this screen, mockup to app, wireframe to code... | Design-to-code forensics for SithasoDaisy5. Turns a screenshot, mockup, wireframe, or reference URL into verified B4J/SDUI5 code via the 10-stage visual pipeline — function-first extraction (NEVER literal pixel mapping), screen contract, implementation through the orchestrator gates, then capture-and-compare fidelity review. Use when the user provides a design reference to replicate. |
+| **sd5-web-chart** | L4 | visualization | SDUI5WebChart, sithasowebcharts, web chart, chartkick, banano chart... | Build, style, audit, and troubleshoot interactive web charts in B4J/BANano with SithasoDaisy5 SDUI5WebChart (SithasoWebCharts 2.0 / Chart.js 4.6.3). Use for line, area, column, bar, pie/donut, scatter, bubble, radar, combo, candlestick, polar-area, and radial gauge charts. |
 | **sd5-web-orchestrator** | L4 | orchestration | build a complete app, create app from prompt, end-to-end SithasoDaisy5, ship a screen, release gate | Turn a plain-language request into a complete source-grounded SithasoDaisy5 B4J/BANano app and carry it through planning, implementation, static/build/runtime/visual/regression gates, and an evidence-based delivery decision. Use for greenfield apps, complete features, or release work. |
 | **sd5-web-regression** | L4 | quality | regression, change existing SithasoDaisy5 app, refactor, bug fix, impact analysis... | Assess and verify change impact in an existing SithasoDaisy5 B4J/BANano app. Use for bug fixes, refactors, shared component or route changes, and release readiness; report pre-existing failures separately. |
 | **sd5-web-verify** | L4 | verification | verify, scan, gate, hard gate, conformance... | Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G5/G6/G8. |
@@ -299,6 +288,7 @@ The suite includes 9 production skills:
 | **plan web app, feature planning, requirements, architecture** | sd5-application-planner (+ sd5-web-orchestrator for full build) | contract set before code; no contract = no gen | sd5-feature-engineer (no contract yet), bootstrap (plan before shell) |
 | **implement feature, vertical slice, connect screen** | sd5-feature-engineer, sithasodaisy5, sd5-web-verify | slice needs domain + gate | bootstrap (not greenfield), orchestrator (single feature, not release) |
 | **compose UI, screen, form, dashboard, card, modal, DaisyUI web** | sithasodaisy5, sd5-web-verify | domain generation + conformance gate | generic styling skill (platform mismatch; authority 6 loses to 2) |
+| **web chart, SDUI5WebChart, sithasowebcharts, line/bar/pie/radial/combo/candle chart** | sd5-web-chart, sithasodaisy5, sd5-web-verify | DataSet API + UsesWebCharts + domain layout + conformance gate | B4A SithasoMPACharts (platform mismatch: B4J/BANano web vs Android) |
 | **screenshot to web app, recreate screenshot, mockup to B4J, wireframe to code** | sd5-visual-analysis + sd5-application-planner + sithasodaisy5 + sd5-web-verify; add sd5-project-bootstrap for a new app and sd5-web-regression for an existing app | visual forensics → canonical screen contract → verified BANano/SDUI5 mapping → appropriate app gates | image-to-code workflow (skips contracts, API truth, or existing-app impact) |
 | **adapt another app's screenshot, use screenshot as inspiration** | sd5-visual-analysis + sd5-application-planner + sithasodaisy5 + sd5-web-verify when implementing | extract structure and hierarchy while preserving the destination app's approved design system | faithful brand copy when the user asked for adaptation |
 | **compare current web app screenshot with target** | sd5-visual-analysis + sd5-web-regression + sithasodaisy5 + sd5-web-verify when changing the app; sd5-web-verify for review only | classify current-state evidence, protect existing behavior, and review the rendered result against the target | treating the current screenshot as the target without user intent |
@@ -357,8 +347,8 @@ SithasoDaisy5-Skills/
     └── sithasodaisy5/                       # Core DaisyUI/Tailwind component composition skill
         ├── SKILL.md                         # Master component orchestrator
         ├── scripts/                         # Component section reader + compact summary generator
-        ├── components/                      # 162 reference guides for SDUI5* UI and support modules
-        └── references/                      # 31 Architecture, Token, and Doctrine references
+        ├── components/                      # 163 reference guides for SDUI5* UI and support modules
+        └── references/                      # 32 Architecture, Token, and Doctrine references
 ```
 
 > **Packaging note:** `dist/` is the published Claude Code plugin package and contains only `skills/`, the manifests, `README.md`, `LICENSE` and `.github/copilot-instructions.md`. Repository-only assets - `eval/`, `tools/`, `AIExamples/`, `scratch/` and the build scripts - are **not** in the plugin package, so any changelog or doc reference to them describes the repository, not the installed plugin.
@@ -401,7 +391,7 @@ Between the release currently published on GitHub (`v0.85`, commit `3b96351`) an
 | **Negative Knowledge Ledger** | ~30 initial rules | **92 Codified Rules** | Added `NEG-031`..`NEG-092` covering real-world BANano runtime traps. |
 | **Quality Ratchet Gates** | Advisory checks | **`CONSTRAINTS.md` (Strict)** | 9 zero-tolerance checks blocking regressions or weakened rules. |
 | **Doc Structure Discipline** | Unenforced | **Zero-Tolerance Contract** | Hard limits: max 300-char prose lines, 0 broken links, 0 duplicate rules. |
-| **Anti-Slop Engine** | Conceptual | **Automated `SLOP-001`..`007`** | Enforces curated fonts, motion guards, skeleton states, boundary boxes. |
+| **Anti-Slop Engine** | Conceptual | **Automated `SLOP-001`..`005`** | Checks motion guards, placeholder image services, repeated generic CTAs, and loading-state presence. |
 | **Delivery Breadth** | 1 app smoke-tested | **8 Deliverable Apps** | Golden apps `01` through `08` fully certified via G0-G8 delivery receipts. |
 | **JVM Bytecode Protection** | None (64KB crashes) | **Architectural Splitting** | Enforces async subroutines (`ShowBatch*`) preventing Java method overflows. |
 | **Distribution Build** | Manual scripts | **Automated `create-dist.ps1`** | Deterministic lean package build with UTF-8 BOM removal and verification. |
@@ -526,7 +516,7 @@ Between the release currently published on GitHub (`v0.85`, commit `3b96351`) an
 
 #### Added
 - **`sithasodaisy5/references/anti-slop.md`** - bounded visual critique: three modes (`audit`, `polish`, `review`), a hard cap of three material findings, audit-does-not-edit, and polish-does-not-redesign. The entry skill now routes review/polish/audit work to this file instead of loading the whole design stack.
-- **`SLOP-*` rules in `pre-scan.ps1`** - machine-checkable visual floor. `SLOP-001` `transition-all`, `SLOP-002` motion without a `motion-safe:` guard, `SLOP-003` placeholder/stock image services, `SLOP-004` a generic CTA label repeated three or more times, `SLOP-005` a data source with no `SDUI5Skeleton`, `SLOP-006` no curated font in `pgIndex.bas`, `SLOP-007` no boundary container. `WARN` by default; `-StrictSlop` promotes them to `FAIL`.
+- **`SLOP-*` rules in `pre-scan.ps1`** - machine-checkable visual floor. `SLOP-001` `transition-all`, `SLOP-002` motion without a `motion-safe:` guard, `SLOP-003` placeholder/stock image services, `SLOP-004` a generic CTA label repeated three or more times, and `SLOP-005` a data source with no `SDUI5Skeleton`. `WARN` by default; `-StrictSlop` promotes them to `FAIL`. Font choice and layout boundaries are judged from the product brief and rendered review evidence.
 - **Motion and type guidance** in `design-craft-guide.md`: composite-only transitions, `prefers-reduced-motion` guards (WCAG 2.3.3), the Tailwind v4 pointer note, and a fluid `clamp()` heading scale.
 - **`ux-review.md` section 0** - review mode and finding budget, plus Lens C motion-cost/motion-access checks and Lens D 2.3.3 and hover-fidelity checks.
 

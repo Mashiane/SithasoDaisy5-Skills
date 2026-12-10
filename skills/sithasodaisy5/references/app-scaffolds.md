@@ -400,7 +400,7 @@ Sub Initialize
 	drawermenu.ParentID = "drawerbody"
 	drawermenu.BackgroundColor = "base-100"
 	drawermenu.MinHeight = ""
-	drawermenu.Classes = "px-4 py-0"
+	drawermenu.PaddingAXYTBLR = "x=4"
 	drawermenu.ItemClasses = ""
 	drawermenu.ItemStyles = ""
 	drawermenu.RoundedBox = False
@@ -891,7 +891,8 @@ Sub Show
     ' Content area (children of container)
     SDUI5Column1.Initialize(Me, "SDUI5Column1", "SDUI5Column1")
     SDUI5Column1.ParentID = "SDUI5Container1"
-    SDUI5Column1.Classes = "min-h-screen pb-20"     ' pb-20 leaves space for dock
+    SDUI5Column1.PaddingAXYTBLR = "b=20"           ' Leaves space for dock
+    SDUI5Column1.Classes = "min-h-screen"
     BANano.Await(SDUI5Column1.AddComponent)
   
     ' ... your page content goes in SDUI5Column1 ...

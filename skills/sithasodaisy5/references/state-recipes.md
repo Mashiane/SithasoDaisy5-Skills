@@ -61,14 +61,17 @@ Never leave the user looking at a blank white container while data fetches. Use 
 Private Sub BuildLoadingState(parentID As String)
 	stateLoading.Initialize(Me, "stateLoading", "stateLoading")
 	stateLoading.ParentID = parentID
-	stateLoading.Classes = "w-full flex flex-col gap-4 animate-pulse"
+	stateLoading.Width = "full"
+	stateLoading.Classes = "flex flex-col gap-4 animate-pulse"
 	BANano.Await(stateLoading.AddComponent)
 
 	' Skeleton Header bar
 	Dim skelHeader As SDUI5Skeleton
 	skelHeader.Initialize(Me, "skelHeader", "skelHeader")
 	skelHeader.ParentID = stateLoading.Here
-	skelHeader.Classes = "h-12 w-full rounded-xl"
+	skelHeader.Height = "12"
+	skelHeader.Width = "full"
+	skelHeader.Rounded = "xl"
 	BANano.Await(skelHeader.AddComponent)
 
 	' Skeleton 3-Card Grid
@@ -88,7 +91,9 @@ Private Sub BuildLoadingState(parentID As String)
 		Dim skelCard As SDUI5Skeleton
 		skelCard.Initialize(Me, "skelCard" & i, "skelCard" & i)
 		skelCard.ParentID = skelCol.Here
-		skelCard.Classes = "h-48 w-full rounded-2xl"
+		skelCard.Height = "48"
+		skelCard.Width = "full"
+		skelCard.Rounded = "2xl"
 		BANano.Await(skelCard.AddComponent)
 	Next
 End Sub
@@ -103,7 +108,7 @@ Standard layout populated with domain data (Bento grid, data cards, or table):
 Private Sub BuildPopulatedState(parentID As String)
 	statePopulated.Initialize(Me, "statePopulated", "statePopulated")
 	statePopulated.ParentID = parentID
-	statePopulated.Classes = "w-full"
+	statePopulated.Width = "full"
 	BANano.Await(statePopulated.AddComponent)
 	
 	' Mount real data cards or table into statePopulated.Here...
@@ -123,7 +128,9 @@ Private Sub BuildEmptyState(parentID As String)
 	stateEmpty.Title = "No records found"
 	stateEmpty.Description = "You haven't created any items yet. Start by adding your first project."
 	stateEmpty.ActionText = "Create New Project"
-	stateEmpty.Classes = "w-full py-16 text-center"
+	stateEmpty.Width = "full"
+	stateEmpty.PaddingAXYTBLR = "y=16"
+	stateEmpty.Classes = "text-center"
 	BANano.Await(stateEmpty.AddComponent)
 End Sub
 
@@ -148,7 +155,7 @@ Private Sub BuildErrorState(parentID As String)
 	stateError.Title = "Unable to load data"
 	stateError.Text = "We encountered a network error while fetching your data. Please verify your connection."
 	stateError.ActionText = "Retry"
-	stateError.Classes = "w-full shadow-lg"
+	stateError.Width = "full"
 	BANano.Await(stateError.AddComponent)
 End Sub
 

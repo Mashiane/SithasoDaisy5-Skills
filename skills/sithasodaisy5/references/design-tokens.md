@@ -7,7 +7,7 @@ description: SithasoDaisy5 design token vocabulary — common semantic colors, s
 
 The vocabulary of common values for `SDUI5*` properties. Prefer semantic theme tokens for ordinary UI colors, but treat every color property as component-specific: inspect its Designer Properties list and source behavior before choosing a value. A property called `Color` is not a universal API contract.
 
-> **Hex Colors Policy**: Hex colors (`#hex`, `#RRGGBB`) are **fully supported and allowed across all components**. They are converted cleanly by `UIShared.FixColor` into Tailwind arbitrary classes (e.g. `bg-[#1e293b]`, `text-[#3b82f6]`), inline `.Styles`, or component color properties. While semantic tokens (`primary`, `secondary`, `accent`, etc.) remain recommended when multi-theme switching is desired, hex colors are completely valid and never banned when implementing custom brand palettes, data visualization charts, or bespoke art direction.
+> **Hex Colors Policy**: Hex colors (`#hex`, `#RRGGBB`) are supported color inputs, including `.Color` and the shared background/text/border color channels. `UIShared.FixColor` converts them to Tailwind arbitrary-value classes (for example `bg-[#1e293b]`); component setters determine which element/property receives that color. Semantic tokens remain preferable for theme-adaptive roles, but hex colors are valid for brand palettes, data visualizations, and bespoke art direction.
 
 ---
 
@@ -38,7 +38,7 @@ Use semantic tokens for theme-aware UI. The property list in each component refe
 
 | Channel | Meaning and value rule |
 |---|---|---|
-| `.Color` | Component-dependent. For designer properties with an explicit semantic `List` (e.g. `SDUI5Button.Color`), select only from that list; these values usually create a component variant class such as `btn-primary`. Other components use `.Color` differently (nested control, HTML `color` attribute, or CSS text color). Never assume hex/rgb or a semantic token is valid without checking that component's reference and setter. |
+| `.Color` | Hex colors are supported color inputs; semantic values create named daisyUI variants when the component supports them. `UIShared.FixColor` converts supported hex input to an arbitrary-value class (for example, button hex colors become a background utility). The effect still depends on the component setter: `.Color` may target a root element, nested control, HTML attribute, or CSS text color. Check the component reference/setter to confirm the target and use semantic tokens when the named variant is desired. |
 | `.BackgroundColor`, `.TextColor`, `.BorderColor` | On shared color-helper components, these become `bg-*`, `text-*`, and `border-*` classes through `UIShared.FixColor`. DaisyUI semantic tokens, base tokens, known `ColorMap` values, and `#hex` values are transformed according to that helper. Hex becomes an arbitrary-value class such as `bg-[#1a2b3c]`; ensure the project’s Tailwind runtime/build supports the generated class. |
 | Other `*Color` properties | Component-specific. Some accept semantic tokens; others are literal CSS color strings, feed a JavaScript library, set an SVG/style value, or describe a chart/gradient channel. Follow the component reference and its implementation; do not generalize from the property name. |
 | `.Classes` | Tailwind/daisyUI classes, including semantic classes and supported arbitrary values such as `bg-[#FF6B35]`. Prefer theme tokens where the color should follow theme changes. |
@@ -162,10 +162,11 @@ Official daisyUI 5 card classes only — **`glass` is NOT a card class**. Froste
 **BAD**: numeric pixel values (`.Width = 320`)
 **GOOD**: `.Width = "full"` or compute from the parent
 
-If you need a specific pixel size, use the **Tailwind utility class** via `.Classes`:
+If you need a specific supported size, use the component's `.Width` property. Reserve `.Classes` for constraints and responsive or visual utilities:
 
 ```b4j
-btn.Classes = "w-80 max-w-sm min-w-32"  ' 320px / max-content-24rem / min-128px
+btn.Width = "80"  ' 320px; confirm this token in the component's designer list
+btn.Classes = "max-w-sm min-w-32"
 ```
 
 ---
@@ -280,8 +281,8 @@ Families: `font-sans`, `font-serif`, `font-mono` (Tailwind defaults). For custom
 
 | Anti-pattern | Why |
 |---|---|
-| `.Color = "#FF3B82F6"` without checking the component | `.Color` has component-specific behavior. On a semantic variant property such as `SDUI5Button.Color`, hex does not name a daisyUI variant. Use a listed token there; use hex only through a documented CSS-color channel. |
-| `.Width = 320` | Numeric pixels not supported. Use `.Width = "full"` or Tailwind utility in `.Classes`. |
+| Treating `.Color` as a universal semantic variant | `.Color` is component-specific, but hex colors are supported inputs. Use a semantic token for a named daisyUI variant; use hex for a custom color and verify the component setter applies it to the intended element/property. |
+| `.Width = 320` | Numeric pixels not supported. Use a documented `.Width` token such as `"full"` or `"80"`. |
 | `.Size = "MD"` | Casing matters. Token is lowercase `"md"`. |
 | Hex on themed components via `.Classes` while ignoring tokens | Breaks theme switching — component stops following `data-theme`. Prefer tokens; hex for brand accents/decorative surfaces |
 | Adding a new color via Tailwind config | Not supported. Theme palettes are host-owned; use semantic tokens or accent classes (RULE-THEME-001) |

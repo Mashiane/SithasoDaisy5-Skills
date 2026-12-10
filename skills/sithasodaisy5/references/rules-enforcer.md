@@ -233,8 +233,8 @@ Version=10
 
 ### RULE-CODE-003 — L4 — Use the Component's Color Contract
 
-**What**: `.Color` is component-specific. When its designer list enumerates semantic daisyUI variants, use one of those values (for example `SDUI5Button.Color = "primary"`). Do not pass hex/rgb to a variant property unless its component reference explicitly supports CSS colors.
-Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers transform values through `UIShared.FixColor`. That helper wraps `#hex` as an arbitrary Tailwind class but does not convert `rgb(...)`/`rgba(...)` into valid arbitrary-class syntax. Use documented raw CSS properties or `.Styles` for CSS color values.
+**What**: `.Color` is component-specific, and hex values are supported color inputs through the framework's color handling. `UIShared.FixColor` converts `#hex` to an arbitrary Tailwind class (with button/badge colors mapped to background utilities). Use semantic values when you want the named daisyUI variant; check the component setter/reference to confirm which element/property `.Color` affects.
+Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers also transform values through `UIShared.FixColor`. That helper does not convert `rgb(...)`/`rgba(...)` into valid arbitrary-class syntax; use `.Styles` or custom CSS for those CSS color forms.
 **Source**: framework component setters and `UIShared.FixColor`; see `design-tokens.md` §1.1.
 
 ### RULE-CODE-004 — L4 — Width/Height Use Units/Tokens, Not Bare Numbers
@@ -251,7 +251,8 @@ Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers transform values thro
 App code assigns `.Classes`, `.Styles`, `.Attributes` — never `RawClasses`, `RawStyles`, `RawAttributes` (which only exist as designer property keys, while classes expose `setClasses`, `setStyles`, `setAttributes`).
 Spacing and positioning properties use compact DSL strings (`MarginAXYTBLR = "b=4"`, `Position = "t=0; r=0"`), with question marks optional for unassigned sides. See [base-properties-dsl.md](base-properties-dsl.md).
 Never put static, unprefixed `m-*`, `p-*`, `w-*`, `h-*`, `shadow-*`, `rounded-*`, `relative`, or `absolute` tokens into `.Classes`.
-Never call capital `Set*` methods on designer properties (`SetPosition`, `SetMarginAXYTBLR`, ...); use `.Property = value`.
+Never call capital `Set*` or lowercase single-argument `set*` setter methods on properties. For example, use `cardItem.Title = "..."`, `Chart.Title = "Line"` or `Chart.DrawValues = False`.
+Only call multi-argument methods and action/data methods such as `SetDataSetColors(ds, colors)`, `SetExtraOffsets(l, t, r, b)`, `AddDataSet(...)`, `BeginUpdate` and `EndUpdate`.
 Reserve `.Classes` for responsive overrides (`md:*`), transitions/animations, flex/grid child tokens (`flex-1`, `grow`, `shrink-0`), and unmanaged visual utilities (`overflow-hidden`, `backdrop-blur-*`).
 **Why**: Property setters drive the framework's class/style assembly; leaking them into `.Classes` duplicates or bypasses that contract.
 **Source**: `pre-scan.ps1` property-first check; `references/base-properties-dsl.md`.

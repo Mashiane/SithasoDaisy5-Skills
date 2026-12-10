@@ -1,6 +1,6 @@
 ---
 name: component-index
-description: Full SithasoDaisy5 component inventory (142 UI classes, 20 support modules, prop-to-component topic index). On-demand reference for discovery and comparison.
+description: Full SithasoDaisy5 component inventory (143 UI classes, 20 support modules, prop-to-component topic index). On-demand reference for discovery and comparison.
 ---
 
 # Component Index
@@ -35,7 +35,7 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5BreadCrumbs](../components/SDUI5BreadCrumbs.md) | 14 | 0 | breadcrumbs |
 | [SDUI5Browser](../components/SDUI5Browser.md) | 14 | 0 | mockup-browser border-base-300 border |
 | [SDUI5Button](../components/SDUI5Button.md) | 74 | 1 | join-item, dock-active, btn-active, rounded-field |
-| [SDUI5Card](../components/SDUI5Card.md) | 47 | 0 | card, card-border, card-dash, image-full |
+| [SDUI5Card](../components/SDUI5Card.md) | 47 | 1 | card, card-border, card-dash, image-full |
 | [SDUI5Carousel](../components/SDUI5Carousel.md) | 24 | 0 | carousel, rounded-box |
 | [SDUI5CarouselItem](../components/SDUI5CarouselItem.md) | 22 | 0 | carousel-item, relative |
 | [SDUI5ChatBubble](../components/SDUI5ChatBubble.md) | 23 | 0 | chat |
@@ -156,11 +156,12 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5TreeView](../components/SDUI5TreeView.md) | 36 | 10 | menu, overflow-y-auto |
 | [SDUI5TrendChart](../components/SDUI5TrendChart.md) | 49 | 0 | — |
 | [SDUI5VideoPlayer](../components/SDUI5VideoPlayer.md) | 31 | 0 | rounded-box |
+| [SDUI5WebChart](../components/SDUI5WebChart.md) | 140 | 11 | — |
 | [SDUI5WhatsApp](../components/SDUI5WhatsApp.md) | 34 | 12 | flex overflow-hidden shadow-sm rounded-box w-full h-full |
 | [SDUI5Window](../components/SDUI5Window.md) | 13 | 0 | mockup-window border-base-300 border |
 | [SDUI5Wizard](../components/SDUI5Wizard.md) | 30 | 1 | card |
 
-_Total: 142 registered `SDUI5*` UI classes._
+_Total: 143 registered `SDUI5*` UI classes._
 
 ## Registered Support Modules (20)
 

@@ -31,8 +31,6 @@
         SLOP-003  placeholder image service hotlinked (ship assets locally)
         SLOP-004  the same generic CTA label three or more times on one page
         SLOP-005  data source referenced but no SDUI5Skeleton loading state
-        SLOP-006  no curated font injected in pgIndex.bas
-        SLOP-007  no boundary container (max-w-* + mx-auto) anywhere in the app
 
     This is advisory shift-left. verify-conformance.ps1 remains the L5 gate.
 
@@ -448,31 +446,6 @@ foreach ($f in $pgFiles) {
     } catch {
         $allFindings += [PSCustomObject]@{ Sev='FAIL'; Line=0; Msg="Cannot read file $($f.Name): $($_.Exception.Message)" }
     }
-}
-
-# --- SLOP-006 / SLOP-007: app-level design floor ---
-$slopSevApp = if ($StrictSlop) { 'FAIL' } else { 'WARN' }
-
-$indexFile = Join-Path $AppFolder "pgIndex.bas"
-if (Test-Path -LiteralPath $indexFile) {
-    $indexSrc = Get-Content -LiteralPath $indexFile -Raw -Encoding UTF8
-    $hasCuratedFont = ($indexSrc -match '(?i)fonts\.googleapis\.com') -or
-                      ($indexSrc -match '(?i)LoadAssetsOnDemand\([^)]*font') -or
-                      ($indexSrc -match '(?i)\./assets/[^"]*\.(woff2?|css)') -or
-                      ($indexSrc -match '(?i)@font-face') -or
-                      ($indexSrc -match 'font-\[')
-    if (-not $hasCuratedFont) {
-        $allFindings += [PSCustomObject]@{ Sev=$slopSevApp; Line=0; Msg="SLOP-006 pgIndex.bas injects no curated font, so the app renders in the browser system font. Ship a local font under Files/ (preferred) or declare a remote font per design-craft-guide.md section 5." }
-    }
-}
-
-$appSrc = ($pgFiles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
-$hasBoundary = ($appSrc -match '(?i)\.Classes\s*=\s*"[^"]*\bmax-w-') -and (
-    ($appSrc -match '(?i)\bmx-auto\b') -or
-    ($appSrc -match '(?i)\.MarginAXYTBLR\s*=\s*"[^"]*\bx\s*=\s*auto')
-)
-if (-not $hasBoundary) {
-    $allFindings += [PSCustomObject]@{ Sev=$slopSevApp; Line=0; Msg="SLOP-007 no boundary container found (max-w-* plus mx-auto). Page content is unbounded and will read as a stretched scaffold." }
 }
 
 $failCount = @($allFindings | Where-Object { $_.Sev -eq 'FAIL' }).Count

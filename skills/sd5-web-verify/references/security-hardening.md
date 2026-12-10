@@ -4,6 +4,10 @@
 files). This reference covers application security for app-authored code. Both are release gates;
 neither replaces the other.
 
+Use [the security threat-model template](security-threat-model.template.md) for
+authentication, authorization, injection, XSS/CSRF, uploads, secrets,
+dependencies, CORS, transport, sessions, PWA cache and data exposure.
+
 ## Scope
 
 Analyze the app's first-party code and published output. Vendor-pinned framework files are supply-chain

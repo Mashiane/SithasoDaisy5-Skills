@@ -22,7 +22,9 @@ Implement the smallest complete feature slice that satisfies its contract. The p
    For large docs, load only the needed section with `../sithasodaisy5/scripts/component_sections.py <Name> --get "<section>"`.
 5. Compose and style the slice:
    - **5a Mount order**: await the parent `AddComponent` before mounting children; use the component's documented mount sequence (RULE-LAYOUT-005).
-   - **5b Styling**: assign designer properties first; reserve `.Classes` for responsive, animation and flex/grid tokens. Use suffix-only values for `Width`/`Height`/`Shadow`/`Rounded` (RULE-PROP-001/002).
+   - **5b Styling**: use designer properties for documented behavior and `.Classes` for daisyUI/Tailwind styling, including color, typography, surfaces, borders, responsive layout, and motion.
+     Use `.Styles` for direct CSS declarations and app-level custom CSS for reusable tokens, selectors, pseudo-states, media queries, keyframes, or effects utilities do not express cleanly.
+     Custom CSS is supported when the visual brief needs it. Keep suffix-only values for `Width`/`Height`/`Shadow`/`Rounded` (RULE-PROP-001/002).
    - **5c Defaults**: override every default that conflicts with the prompt or container (RULE-DEFAULTS-001).
    - **5d Code syntax**: no `Raw*` properties or `ReadMe`; suffix component globals with `'ignore`; call `BANano.Await(Show)` for self-invocation.
    - **5e Encoding**: save UTF-8 without BOM and keep string literals ASCII (RULE-ENCODING-001/002/003).

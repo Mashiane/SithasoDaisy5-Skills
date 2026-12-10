@@ -5,7 +5,7 @@ description: Conceptual page composition patterns for SithasoDaisy5 web apps. AR
 
 # SithasoDaisy5 — Page Architectures
 
-Conceptual page models for design selection. They are not copies of source demo pages. Pick one before generating; if your screen does not fit, propose a new ARCH-N in the reasoning trace. For source evidence, use verified excerpts and demo-source links in the relevant component skills.
+Conceptual page structures for common tasks. They are not visual styles or copies of source demo pages. Choose or adapt one only after defining the product's visual route; the same structure can express very different products, and one product can use different structures across screens. For source evidence, use verified excerpts and demo-source links in the relevant component skills.
 
 The indented trees below describe layout intent; they are not copy-ready B4J code and do not certify every shown property. For generated code, verify each component member against its component skill and follow the app/page scaffolds.
 
@@ -323,7 +323,7 @@ SDUI5Container1 (max-w-7xl, px-4, py-12)
 
 **Components used**: `SDUI5Card`, `SDUI5RadialProgress`, `SDUI5Badge`, `SDUI5Text`, `SDUI5Button`  
 **Density**: Comfortable / Hero  
-**Craft Guidance**: Apply `design-craft-guide.md` surface rules: `Classes = "bg-base-100/80 backdrop-blur-md border border-base-200/80 rounded-3xl shadow-sm hover:shadow-xl motion-safe:hover:-translate-y-1 transition-[transform,box-shadow] duration-300"`.
+**Craft Guidance**: Choose surface treatment to fit this product's route. For the example card, set `Rounded = "3xl"` and `Shadow = "sm"`; keep theme colors semantic and add hover motion only when it supports the interaction.
 
 ---
 
@@ -489,21 +489,20 @@ SDUI5Container
 
 ## How to Use These Patterns
 
-1. **Pick the closest ARCH-N** before composing any page
-2. **Confirm with the user** if the intent is ambiguous
-3. **Cite the ARCH-N in your reasoning trace** (Stage 4 of the workflow)
-4. **Use source-backed examples when needed** — use the verified excerpt and demo-source link in the relevant component skill. A component declaration is not by itself proof that every API or behavior is exercised.
-5. **Deviate only with justification** — and update `references/component-manifest.md` if you establish a new pattern
+1. **Read the task and chosen visual route first.** These architectures suggest useful functional regions; they do not select theme, composition style, visual density, or product character.
+2. **Choose or adapt the closest structure** to support the primary task. Do not add regions just because a recipe lists them, and do not prefer Bento, split hero, or dashboard layouts simply because they are labeled modern.
+3. **Use source-backed examples when needed** — use the verified excerpt and demo-source link in the relevant component skill. A component declaration is not by itself proof that every API or behavior is exercised.
+4. **Record a new reusable structure only when it adds value.** Otherwise describe the page hierarchy in its screen contract; a new ARCH number is not required.
 
 ---
 
 ## Custom Architecture Proposal
 
-If your screen doesn't fit any ARCH-N:
+If your screen doesn't fit an existing ARCH-N:
 
-1. Document the deviation in your reasoning trace
+1. Describe the hierarchy in the screen contract
 2. Sketch the hierarchy (Container → Row → Column → leaf) explicitly
 3. Identify which components you're using and their status (Demonstrated vs Documented-only)
-4. Submit as a new ARCH-N+1 in the next skill iteration
+4. Propose a new ARCH-N+1 only if the structure is reusable across products
 
 Pattern proposals go in your reasoning trace, not in this file (until accepted).

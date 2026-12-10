@@ -20,8 +20,11 @@ Sub BuildBentoHeroCard(ParentRowID As String, ColID As String, CardID As String)
     card.Initialize(Me, CardID, CardID)
     card.ParentID = col.ID
     card.Border = False
-    card.Shadow = "none"
-    card.Classes = "bg-base-100 border border-base-200/80 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-[transform,box-shadow] duration-300 relative overflow-hidden"
+    card.PaddingAXYTBLR = "a=8"
+    card.Rounded = "3xl"
+    card.Shadow = "sm"
+    card.PositionStyle = "relative"
+    card.Classes = "bg-base-100 border border-base-200/80 hover:shadow-xl transition-[transform,box-shadow] duration-300 overflow-hidden"
     card.Title = ""
     card.Content = ""
     BANano.Await(card.AddComponent)
@@ -35,7 +38,8 @@ Sub BuildBentoHeroCard(ParentRowID As String, ColID As String, CardID As String)
     badge.Size = "sm"
     badge.Icon = "fa-solid fa-star"
     badge.Text = "Intelligence Engine"
-    badge.Classes = "mb-4 font-semibold"
+    badge.MarginAXYTBLR = "b=4"
+    badge.Classes = "font-semibold"
     BANano.Await(badge.AddComponent)
 
     ' Title
@@ -44,7 +48,8 @@ Sub BuildBentoHeroCard(ParentRowID As String, ColID As String, CardID As String)
     lblTitle.ParentID = card.ID
     lblTitle.ApplyDefaults = False
     lblTitle.Text = "Automated Workflows that Scale With You"
-    lblTitle.Classes = "text-2xl md:text-3xl font-extrabold tracking-tight text-base-content mb-3"
+    lblTitle.MarginAXYTBLR = "b=3"
+    lblTitle.Classes = "text-2xl md:text-3xl font-extrabold tracking-tight text-base-content"
     BANano.Await(lblTitle.AddComponent)
 
     ' Subtitle
@@ -53,14 +58,19 @@ Sub BuildBentoHeroCard(ParentRowID As String, ColID As String, CardID As String)
     lblDesc.ParentID = card.ID
     lblDesc.ApplyDefaults = False
     lblDesc.Text = "Trigger event-driven actions, synchronize data across enterprise silos, and visualize throughput in real-time."
-    lblDesc.Classes = "text-base text-base-content/70 max-w-xl mb-6"
+    lblDesc.Width = "xl"
+    lblDesc.MarginAXYTBLR = "b=6"
+    lblDesc.Classes = "text-base text-base-content/70"
     BANano.Await(lblDesc.AddComponent)
 
     ' Simulated Interactive Preview Box (Inside the card)
     Dim previewBox As SDUI5Container
     previewBox.Initialize(Me, CardID & "_preview", CardID & "_preview")
     previewBox.ParentID = card.ID
-    previewBox.Classes = "bg-base-200/50 border border-base-300/50 rounded-2xl p-4 shadow-inner"
+    previewBox.PaddingAXYTBLR = "a=4"
+    previewBox.Rounded = "2xl"
+    previewBox.Shadow = "inner"
+    previewBox.Classes = "bg-base-200/50 border border-base-300/50"
     BANano.Await(previewBox.AddComponent)
 End Sub
 ```
@@ -85,8 +95,9 @@ Sub BuildProductCard(ParentRowID As String, ColID As String, CardID As String, I
     card.Initialize(Me, CardID, CardID)
     card.ParentID = col.ID
     card.Border = False
-    card.Shadow = "none"
-    card.Classes = "bg-base-100 border border-base-200/80 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl motion-safe:hover:-translate-y-1 transition-[transform,box-shadow] duration-300 flex flex-col"
+    card.Rounded = "3xl"
+    card.Shadow = "sm"
+    card.Classes = "bg-base-100 border border-base-200/80 overflow-hidden hover:shadow-xl motion-safe:hover:-translate-y-1 transition-[transform,box-shadow] duration-300 flex flex-col"
     card.Title = ""
     card.Content = ""
     BANano.Await(card.AddComponent)
@@ -96,14 +107,17 @@ Sub BuildProductCard(ParentRowID As String, ColID As String, CardID As String, I
     imgBox.Initialize(Me, CardID & "_img", CardID & "_img")
     imgBox.ParentID = card.ID
     imgBox.Src = ImgUrl
-    imgBox.Classes = "h-56 w-full object-cover rounded-t-3xl"
+    imgBox.Height = "56"
+    imgBox.Width = "full"
+    imgBox.Classes = "object-cover"
     BANano.Await(imgBox.AddComponent)
 
     ' Card Content Body Container
     Dim body As SDUI5Container
     body.Initialize(Me, CardID & "_body", CardID & "_body")
     body.ParentID = card.ID
-    body.Classes = "p-6 flex-1 flex flex-col justify-between"
+    body.PaddingAXYTBLR = "a=6"
+    body.Classes = "flex-1 flex flex-col justify-between"
     BANano.Await(body.AddComponent)
 
     ' Header: Brand Pill + Title
@@ -112,7 +126,8 @@ Sub BuildProductCard(ParentRowID As String, ColID As String, CardID As String, I
     lblBrand.ParentID = body.ID
     lblBrand.ApplyDefaults = False
     lblBrand.Text = Brand.ToUpperCase
-    lblBrand.Classes = "text-xs font-bold tracking-widest text-primary mb-1"
+    lblBrand.MarginAXYTBLR = "b=1"
+    lblBrand.Classes = "text-xs font-bold tracking-widest text-primary"
     BANano.Await(lblBrand.AddComponent)
 
     Dim lblTitle As SDUI5Text
@@ -120,14 +135,17 @@ Sub BuildProductCard(ParentRowID As String, ColID As String, CardID As String, I
     lblTitle.ParentID = body.ID
     lblTitle.ApplyDefaults = False
     lblTitle.Text = Title
-    lblTitle.Classes = "text-lg font-bold text-base-content line-clamp-1 mb-2"
+    lblTitle.MarginAXYTBLR = "b=2"
+    lblTitle.Classes = "text-lg font-bold text-base-content line-clamp-1"
     BANano.Await(lblTitle.AddComponent)
 
     ' Price and CTA Row
     Dim rowBuy As SDUI5Row
     rowBuy.Initialize(Me, CardID & "_buy", CardID & "_buy")
     rowBuy.ParentID = body.ID
-    rowBuy.Classes = "items-center justify-between mt-4 pt-4 border-t border-base-200/80"
+    rowBuy.MarginAXYTBLR = "t=4"
+    rowBuy.PaddingAXYTBLR = "t=4"
+    rowBuy.Classes = "items-center justify-between border-t border-base-200/80"
     BANano.Await(rowBuy.AddComponent)
 
     Dim lblPrice As SDUI5Text
@@ -143,7 +161,9 @@ Sub BuildProductCard(ParentRowID As String, ColID As String, CardID As String, I
     btnAdd.ParentID = rowBuy.ID
     btnAdd.Color = "primary"
     btnAdd.Size = "sm"
-    btnAdd.Classes = "rounded-xl font-bold shadow-md shadow-primary/20"
+    btnAdd.Shape = "xl"
+    btnAdd.Shadow = "md"
+    btnAdd.Classes = "font-bold shadow-primary/20"
     btnAdd.Text = "Add to Bag"
     BANano.Await(btnAdd.AddComponent)
 End Sub

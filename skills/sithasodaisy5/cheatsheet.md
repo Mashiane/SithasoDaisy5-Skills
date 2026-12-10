@@ -86,7 +86,7 @@ Whenever a Designer Key begins with `Raw`, the B4X code property is ALWAYS strip
 | `RawChildKeys` | `.ChildKeys` | `setChildKeys` | `speeddial.ChildKeys = "edit;delete;share"` |
 | `RawChildIcons` | `.ChildIcons` | `setChildIcons` | `speeddial.ChildIcons = "pencil;trash;share"` |
 | `RawImages` | `.Images` | `setImages` | `avatargroup.Images = "img1.jpg;img2.jpg"` |
-| `RawClasses` | `.Classes` | `setClasses` | `btn.Classes = "shadow-lg"` |
+| `RawClasses` | `.Classes` | `setClasses` | `btn.Classes = "overflow-hidden"` |
 | `RawStyles` | `.Styles` | `setStyles` | `btn.Styles = "z-index: 10;"` |
 | `RawAttributes` | `.Attributes` | `setAttributes` | `btn.Attributes = "data-test=cta"` |
 
