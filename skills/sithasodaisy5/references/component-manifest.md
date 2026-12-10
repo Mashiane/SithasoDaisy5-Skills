@@ -8,7 +8,7 @@ description: Live registry inventory of SithasoDaisy5 UI components and support 
 Generated from the framework project's `ModuleN=` registry and the demo app's `pg*.bas` type usage.
 A path-qualified module entry is normalized to its final module name. Only registered modules are active.
 
-**Registered modules**: 163 | **UI components**: 143 | **Support modules**: 20 | **UI demo-backed**: 125 | **UI without a detected demo type declaration**: 18 | **Unregistered reference docs**: 2
+**Registered modules**: 163 | **UI components**: 143 | **Support modules**: 20 | **UI demo-backed**: 125 | **UI without a detected demo type declaration**: 18 | **Unregistered reference docs**: 1
 
 ## UI Components with Demo Type Usage (125)
 
@@ -16,131 +16,131 @@ A `pg*.bas` file contains an `As SDUI5*` or `New SDUI5*` type reference. This is
 
 | Component | Props | Events | Key daisyUI classes emitted |
 |---|---:|---:|---|
-| SDUI5Accordion | 17 | 1 | join join-vertical |
-| SDUI5AdvancedCheckGroup | 26 | 1 | — |
-| SDUI5Alert | 27 | 1 | alert, alert-dash, alert-outline, alert-soft |
-| SDUI5AOS | 13 | 0 | — |
-| SDUI5App | 0 | 8 | — |
-| SDUI5Aura | 14 | 1 | aura |
-| SDUI5Avatar | 37 | 1 | avatar, chat-image, rounded-field, avatar-placeholder |
-| SDUI5AvatarGroup | 14 | 0 | — |
-| SDUI5Badge | 41 | 3 | badge flex-nowrap inline-flex items-center, badge-dash, badge-ghost, badge-outline |
-| SDUI5BankCard | 26 | 1 | card |
-| SDUI5BarCode | 31 | 1 | — |
-| SDUI5BarcodeReader | 21 | 3 | — |
-| SDUI5BottomDrawer | 14 | 0 | z-99 |
-| SDUI5BottomNavigation | 16 | 1 | — |
-| SDUI5BreadCrumbs | 14 | 0 | breadcrumbs |
-| SDUI5Browser | 14 | 0 | mockup-browser border-base-300 border |
-| SDUI5Button | 74 | 1 | join-item, dock-active, btn-active, rounded-field |
-| SDUI5Card | 47 | 1 | card, card-border, card-dash, image-full |
-| SDUI5Carousel | 24 | 0 | carousel, rounded-box |
-| SDUI5CarouselItem | 22 | 0 | carousel-item, relative |
-| SDUI5ChatBubble | 23 | 0 | chat |
-| SDUI5CheckBox | 37 | 1 | — |
-| SDUI5CheckBoxGroup | 29 | 1 | fieldset, border, rounded-box |
-| SDUI5Code | 27 | 4 | rounded-box |
-| SDUI5Collapse | 34 | 0 | collapse, border, join-item |
-| SDUI5Column | 44 | 0 | p-2 |
-| SDUI5Component | 18 | 0 | — |
-| SDUI5Container | 40 | 0 | max-w-[100vw] px-6 pb-16 xl:pe-2 relative, container, container-fluid, container-lg |
-| SDUI5ContextMenu | 21 | 1 | — |
-| SDUI5CountDown | 12 | 0 | countdown |
-| SDUI5DatePickerTimeLine | 31 | 1 | carousel rounded-box gap-1 |
-| SDUI5Device | 14 | 0 | device |
-| SDUI5Diff | 25 | 0 | diff aspect-16/9, rounded-box |
-| SDUI5Divider | 16 | 0 | divider |
-| SDUI5Dock | 13 | 0 | dock |
-| SDUI5Drawer | 29 | 1 | drawer, lg:drawer-open, md:drawer-open, drawer-open |
-| SDUI5DrawerUser | 15 | 2 | flex justify-between items-center p-2 |
-| SDUI5DropDown | 13 | 0 | dropdown, dropdown-hover, dropdown-open |
-| SDUI5DropZone | 24 | 1 | rounded-box, dropzone flex flex-wrap justify-center items-center |
-| SDUI5EasyMDE | 12 | 0 | — |
-| SDUI5EnjoyHint | 0 | 4 | — |
-| SDUI5EvoCalendar | 23 | 7 | — |
-| SDUI5FieldSet | 24 | 0 | fieldset, border, rounded-box |
-| SDUI5FileInput | 35 | 1 | — |
-| SDUI5Filter | 25 | 1 | w-full |
-| SDUI5Footer | 17 | 0 | footer, footer-center |
-| SDUI5FooterTitle | 12 | 0 | footer-title |
-| SDUI5FrappeGantt | 50 | 7 | — |
-| SDUI5FullCalendar | 47 | 11 | — |
-| SDUI5GenderChart | 25 | 0 | — |
-| SDUI5GroupSelect | 28 | 1 | fieldset, border, rounded-box |
-| SDUI5Hero | 31 | 0 | hero |
-| SDUI5Hover3D | 15 | 1 | — |
-| SDUI5HoverGallery | 15 | 0 | hover-gallery |
-| SDUI5Image | 31 | 1 | bg-cover, bg-center, bg-no-repeat, rounded-box |
-| SDUI5Indicator | 9 | 0 | indicator |
-| SDUI5InfoCard | 29 | 1 | cursor-pointer pl-0 rounded-box, cursor-pointer relative rounded-box shadow-md |
-| SDUI5Join | 11 | 0 | join, grid |
-| SDUI5JsonEditor | 24 | 7 | — |
-| SDUI5JsonTree | 20 | 0 | — |
-| SDUI5Kbd | 12 | 0 | kbd |
-| SDUI5Label | 29 | 0 | floating-label |
-| SDUI5Leaflet | 32 | 50 | — |
-| SDUI5Link | 22 | 1 | link, link-hover |
-| SDUI5List | 16 | 0 | list, rounded-box |
-| SDUI5ListItem | 17 | 0 | cursor-pointer, list-row |
-| SDUI5Loading | 13 | 0 | loading |
-| SDUI5LottiePlayer | 21 | 0 | — |
-| SDUI5Menu | 52 | 2 | menu, flex-nowrap, overflow-y-auto, dropdown |
-| SDUI5MenuItem | 45 | 0 | menu-active, menu-focus |
-| SDUI5Modal | 59 | 7 | card, card-border, card-dash, rounded-box |
-| SDUI5NavBar | 50 | 9 | navbar justify-center, glass, sticky |
-| SDUI5NoUISlider | 49 | 3 | — |
-| SDUI5OfficeRibbon | 19 | 8 | — |
-| SDUI5OTP | 12 | 1 | — |
-| SDUI5Page | 49 | 0 | glass, container, mx-auto, flex |
-| SDUI5Panel | 59 | 0 | grow, shrink, flex, grid |
-| SDUI5PDFViewer | 15 | 1 | — |
-| SDUI5Phone | 15 | 0 | mockup-phone |
-| SDUI5Pivot | 15 | 0 | — |
-| SDUI5Preferences | 63 | 22 | card, card-border, w-full bg-base-100 |
-| SDUI5Progress | 33 | 0 | — |
-| SDUI5QRCode | 21 | 1 | rounded-box |
-| SDUI5QuillEditor | 13 | 1 | — |
-| SDUI5RadialProgress | 17 | 0 | radial-progress |
-| SDUI5Radio | 25 | 1 | — |
-| SDUI5RadioGroup | 28 | 1 | fieldset, border, rounded-box |
-| SDUI5Range | 31 | 1 | — |
-| SDUI5Rating | 29 | 1 | — |
-| SDUI5Row | 38 | 0 | grid |
-| SDUI5Segment | 21 | 1 | tabs tabs-box inline-flex flex-nowrap whitespace-nowrap |
-| SDUI5Select | 42 | 3 | — |
-| SDUI5SignaturePad | 33 | 1 | — |
-| SDUI5Skeleton | 14 | 0 | skeleton, shrink |
-| SDUI5SpeedDial | 30 | 0 | fab flex!, fab-flower |
-| SDUI5Stack | 13 | 0 | stack |
-| SDUI5Stat | 21 | 0 | stats overflow-hidden, border, rounded-box |
-| SDUI5StatItem | 31 | 0 | stat, place-items-center, rounded-box |
-| SDUI5Status | 17 | 0 | status, indicator-item |
-| SDUI5Steps | 25 | 1 | rounded-box |
-| SDUI5StepsItem | 14 | 0 | step |
-| SDUI5Svg | 24 | 1 | — |
-| SDUI5Swap | 25 | 1 | — |
-| SDUI5Swiper | 61 | 1 | swiper |
-| SDUI5SwiperSlide | 19 | 2 | swiper-slide |
-| SDUI5Table | 96 | 50 | card card-border w-full bg-base-100 |
-| SDUI5Tabs | 22 | 1 | tabs whitespace-nowrap |
-| SDUI5TabsItem | 23 | 0 | tab-active, tab flex items-center justify-center gap-2 relative |
-| SDUI5Text | 45 | 6 | — |
-| SDUI5TextArea | 45 | 4 | — |
-| SDUI5TextBox | 65 | 7 | — |
-| SDUI5TextRotate | 16 | 0 | text-rotate |
-| SDUI5Timeline | 17 | 0 | timeline, timeline-compact, timeline-snap-con |
-| SDUI5TimelineItem | 25 | 0 | — |
-| SDUI5Toast | 3 | 0 | toast |
-| SDUI5ToastChart | 36 | 0 | rounded-box |
-| SDUI5Toggle | 31 | 1 | — |
-| SDUI5ToolTip | 8 | 0 | tooltip, tooltip-open |
-| SDUI5TreeSpider | 29 | 0 | — |
-| SDUI5TreeView | 36 | 10 | menu, overflow-y-auto |
-| SDUI5TrendChart | 49 | 0 | — |
-| SDUI5VideoPlayer | 31 | 0 | rounded-box |
-| SDUI5WhatsApp | 34 | 12 | flex overflow-hidden shadow-sm rounded-box w-full h-full |
-| SDUI5Window | 13 | 0 | mockup-window border-base-300 border |
-| SDUI5Wizard | 30 | 1 | card |
+| SDUI5Accordion | 0 | 0 | — |
+| SDUI5AdvancedCheckGroup | 0 | 0 | — |
+| SDUI5Alert | 0 | 0 | — |
+| SDUI5AOS | 0 | 0 | — |
+| SDUI5App | 0 | 0 | — |
+| SDUI5Aura | 0 | 0 | — |
+| SDUI5Avatar | 0 | 0 | — |
+| SDUI5AvatarGroup | 0 | 0 | — |
+| SDUI5Badge | 0 | 0 | — |
+| SDUI5BankCard | 0 | 0 | — |
+| SDUI5BarCode | 0 | 0 | — |
+| SDUI5BarcodeReader | 0 | 0 | — |
+| SDUI5BottomDrawer | 0 | 0 | — |
+| SDUI5BottomNavigation | 0 | 0 | — |
+| SDUI5BreadCrumbs | 0 | 0 | — |
+| SDUI5Browser | 0 | 0 | — |
+| SDUI5Button | 0 | 0 | — |
+| SDUI5Card | 0 | 0 | — |
+| SDUI5Carousel | 0 | 0 | — |
+| SDUI5CarouselItem | 0 | 0 | — |
+| SDUI5ChatBubble | 0 | 0 | — |
+| SDUI5CheckBox | 0 | 0 | — |
+| SDUI5CheckBoxGroup | 0 | 0 | — |
+| SDUI5Code | 0 | 0 | — |
+| SDUI5Collapse | 0 | 0 | — |
+| SDUI5Column | 0 | 0 | — |
+| SDUI5Component | 0 | 0 | — |
+| SDUI5Container | 0 | 0 | — |
+| SDUI5ContextMenu | 0 | 0 | — |
+| SDUI5CountDown | 0 | 0 | — |
+| SDUI5DatePickerTimeLine | 0 | 0 | — |
+| SDUI5Device | 0 | 0 | — |
+| SDUI5Diff | 0 | 0 | — |
+| SDUI5Divider | 0 | 0 | — |
+| SDUI5Dock | 0 | 0 | — |
+| SDUI5Drawer | 0 | 0 | — |
+| SDUI5DrawerUser | 0 | 0 | — |
+| SDUI5DropDown | 0 | 0 | — |
+| SDUI5DropZone | 0 | 0 | — |
+| SDUI5EasyMDE | 0 | 0 | — |
+| SDUI5EnjoyHint | 0 | 0 | — |
+| SDUI5EvoCalendar | 0 | 0 | — |
+| SDUI5FieldSet | 0 | 0 | — |
+| SDUI5FileInput | 0 | 0 | — |
+| SDUI5Filter | 0 | 0 | — |
+| SDUI5Footer | 0 | 0 | — |
+| SDUI5FooterTitle | 0 | 0 | — |
+| SDUI5FrappeGantt | 0 | 0 | — |
+| SDUI5FullCalendar | 0 | 0 | — |
+| SDUI5GenderChart | 0 | 0 | — |
+| SDUI5GroupSelect | 0 | 0 | — |
+| SDUI5Hero | 0 | 0 | — |
+| SDUI5Hover3D | 0 | 0 | — |
+| SDUI5HoverGallery | 0 | 0 | — |
+| SDUI5Image | 0 | 0 | — |
+| SDUI5Indicator | 0 | 0 | — |
+| SDUI5InfoCard | 0 | 0 | — |
+| SDUI5Join | 0 | 0 | — |
+| SDUI5JsonEditor | 0 | 0 | — |
+| SDUI5JsonTree | 0 | 0 | — |
+| SDUI5Kbd | 0 | 0 | — |
+| SDUI5Label | 0 | 0 | — |
+| SDUI5Leaflet | 0 | 0 | — |
+| SDUI5Link | 0 | 0 | — |
+| SDUI5List | 0 | 0 | — |
+| SDUI5ListItem | 0 | 0 | — |
+| SDUI5Loading | 0 | 0 | — |
+| SDUI5LottiePlayer | 0 | 0 | — |
+| SDUI5Menu | 0 | 0 | — |
+| SDUI5MenuItem | 0 | 0 | — |
+| SDUI5Modal | 0 | 0 | — |
+| SDUI5NavBar | 0 | 0 | — |
+| SDUI5NoUISlider | 0 | 0 | — |
+| SDUI5OfficeRibbon | 0 | 0 | — |
+| SDUI5OTP | 0 | 0 | — |
+| SDUI5Page | 0 | 0 | — |
+| SDUI5Panel | 0 | 0 | — |
+| SDUI5PDFViewer | 0 | 0 | — |
+| SDUI5Phone | 0 | 0 | — |
+| SDUI5Pivot | 0 | 0 | — |
+| SDUI5Preferences | 0 | 0 | — |
+| SDUI5Progress | 0 | 0 | — |
+| SDUI5QRCode | 0 | 0 | — |
+| SDUI5QuillEditor | 0 | 0 | — |
+| SDUI5RadialProgress | 0 | 0 | — |
+| SDUI5Radio | 0 | 0 | — |
+| SDUI5RadioGroup | 0 | 0 | — |
+| SDUI5Range | 0 | 0 | — |
+| SDUI5Rating | 0 | 0 | — |
+| SDUI5Row | 0 | 0 | — |
+| SDUI5Segment | 0 | 0 | — |
+| SDUI5Select | 0 | 0 | — |
+| SDUI5SignaturePad | 0 | 0 | — |
+| SDUI5Skeleton | 0 | 0 | — |
+| SDUI5SpeedDial | 0 | 0 | — |
+| SDUI5Stack | 0 | 0 | — |
+| SDUI5Stat | 0 | 0 | — |
+| SDUI5StatItem | 0 | 0 | — |
+| SDUI5Status | 0 | 0 | — |
+| SDUI5Steps | 0 | 0 | — |
+| SDUI5StepsItem | 0 | 0 | — |
+| SDUI5Svg | 0 | 0 | — |
+| SDUI5Swap | 0 | 0 | — |
+| SDUI5Swiper | 0 | 0 | — |
+| SDUI5SwiperSlide | 0 | 0 | — |
+| SDUI5Table | 0 | 0 | — |
+| SDUI5Tabs | 0 | 0 | — |
+| SDUI5TabsItem | 0 | 0 | — |
+| SDUI5Text | 0 | 0 | — |
+| SDUI5TextArea | 0 | 0 | — |
+| SDUI5TextBox | 0 | 0 | — |
+| SDUI5TextRotate | 0 | 0 | — |
+| SDUI5Timeline | 0 | 0 | — |
+| SDUI5TimelineItem | 0 | 0 | — |
+| SDUI5Toast | 0 | 0 | — |
+| SDUI5ToastChart | 0 | 0 | — |
+| SDUI5Toggle | 0 | 0 | — |
+| SDUI5ToolTip | 0 | 0 | — |
+| SDUI5TreeSpider | 0 | 0 | — |
+| SDUI5TreeView | 0 | 0 | — |
+| SDUI5TrendChart | 0 | 0 | — |
+| SDUI5VideoPlayer | 0 | 0 | — |
+| SDUI5WhatsApp | 0 | 0 | — |
+| SDUI5Window | 0 | 0 | — |
+| SDUI5Wizard | 0 | 0 | — |
 
 ## UI Components without Detected Demo Type Usage (18)
 
@@ -148,24 +148,24 @@ The API reference exists, but no matching type declaration was detected in a `pg
 
 | Component | Props | Events | Key daisyUI classes emitted |
 |---|---:|---:|---|
-| SDUI5BasicLabel | 46 | 0 | — |
-| SDUI5ChatItem | 26 | 1 | list-row flex items-center gap-3 p-2 hover:bg-base-200 cursor-pointer wa-sidebar-chat, rounded-box |
+| SDUI5BasicLabel | 0 | 0 | — |
+| SDUI5ChatItem | 0 | 0 | — |
 | SDUI5Client | 0 | 0 | — |
-| SDUI5Conversation | 23 | 1 | — |
-| SDUI5EmojiMart | 20 | 2 | — |
+| SDUI5Conversation | 0 | 0 | — |
+| SDUI5EmojiMart | 0 | 0 | — |
 | SDUI5ExcelReport | 0 | 0 | — |
-| SDUI5Fab | 19 | 0 | — |
-| SDUI5FAIconPicker | 18 | 2 | — |
-| SDUI5Form | 19 | 1 | — |
-| SDUI5GoogleAdSense | 18 | 0 | adsbygoogle |
-| SDUI5KanBan | 21 | 13 | — |
+| SDUI5Fab | 0 | 0 | — |
+| SDUI5FAIconPicker | 0 | 0 | — |
+| SDUI5Form | 0 | 0 | — |
+| SDUI5GoogleAdSense | 0 | 0 | — |
+| SDUI5KanBan | 0 | 0 | — |
 | SDUI5MDToast | 0 | 0 | — |
-| SDUI5MegaMenu | 15 | 1 | megamenu |
-| SDUI5MultiSelect | 55 | 4 | — |
-| SDUI5Slider | 23 | 2 | — |
-| SDUI5SliderItem | 15 | 0 | jcarousel-item |
+| SDUI5MegaMenu | 0 | 0 | — |
+| SDUI5MultiSelect | 0 | 0 | — |
+| SDUI5Slider | 0 | 0 | — |
+| SDUI5SliderItem | 0 | 0 | — |
 | SDUI5Swal | 0 | 0 | — |
-| SDUI5WebChart | 140 | 11 | rounded-box |
+| SDUI5WebChart | 0 | 0 | — |
 
 ## Registered Support Modules (20)
 
@@ -194,14 +194,13 @@ These modules are registered in the framework project but are not `SDUI5*` visua
 | SithasoDaisy5 | [`components/SithasoDaisy5.md`](../components/SithasoDaisy5.md) |
 | UIShared | [`components/UIShared.md`](../components/UIShared.md) |
 
-## Unregistered Reference Docs (2)
+## Unregistered Reference Docs (1)
 
 These notes are retained for source archaeology. Do not generate app code from them: their classes are not in the framework `ModuleN=` registry.
 
 | Name | Reference |
 |---|---|
 | SDUI5Calendar | [`components/_unused/SDUI5Calendar.md`](../components/_unused/SDUI5Calendar.md) |
-| SDUI5RibbonWeb | [`components/_unused/SDUI5RibbonWeb.md`](../components/_unused/SDUI5RibbonWeb.md) |
 
 ## Regeneration and verification
 

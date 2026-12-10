@@ -13,8 +13,8 @@
 ## Exact viewport capture
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/capture-screens.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app> -Page home,profile,dashboard -Width 1280 -Height 900 -Out <AppFolder>\ux-review\screens\desktop
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/capture-screens.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app> -Page home,profile,dashboard -Width 390 -Height 844 -Out <AppFolder>\ux-review\screens\phone
+pwsh -File <skill>/scripts/capture-screens.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app> -Page home,profile,dashboard -Width 1280 -Height 900 -Out <AppFolder>\ux-review\screens\desktop
+pwsh -File <skill>/scripts/capture-screens.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app> -Page home,profile,dashboard -Width 390 -Height 844 -Out <AppFolder>\ux-review\screens\phone
 ```
 
 Use the contracted viewport when the user specifies one. Add tablet or 200% zoom evidence when the page

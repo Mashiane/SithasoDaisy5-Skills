@@ -25,7 +25,7 @@ REFERENCE SCREEN (image / URL / wireframe)
    ↓
  6. SCREEN CONTRACT   — fill screen-contract.template.md (L5 gate)
    ↓
- 7. IMPLEMENT         — sithasodaisy5 6-stage workflow (Stages 1–4)
+ 7. IMPLEMENT         — sithasodaisy5 component/bootstrap workflow, followed by G0-G8 orchestrator gates
    ↓
  8. BUILD + CAPTURE   — orchestrator Stages 5–8 (pre-scan, conformance, build, capture)
    ↓
@@ -91,10 +91,9 @@ Run `../sithasodaisy5/references/daisyui-compatibility.md` §0.1 (discovery prot
 
 ### 5. TOKEN & STYLE EXTRACTION
 Map forensic samples to the channel policy (`../sithasodaisy5/references/design-tokens.md` §1.1) — in this priority order:
-1. **Theme check** — read the host theme; do not select or apply one (RULE-THEME-001).
-2. **Brand colors** — semantic tokens and accent classes; do not activate an app theme (RULE-THEME-001).
-3. **Channels** — use `.Color` for documented component color inputs, including supported hex values. Use `.Classes` for arbitrary Tailwind/daisyUI values, gradient props, and `.Styles`; use custom CSS as the visual brief requires.
-   Check the component setter to confirm the target. Prefer semantic tokens for named daisyUI variants and theme-adaptive roles.
+1. **Theme approximation** — does a `THEME_*` constant (design-tokens §6) carry the palette? Prefer it.
+2. **Custom theme** — brand identity colors → daisyUI CSS vars + `app.SetTheme("<custom>")`.
+3. **Channels** — accents/decorative: `.Classes` arbitrary values, gradient props, component color props, `.Styles`. Never `.Color`.
 - Typography → Tailwind size/weight classes; density → spacing step; effects → `glass` utility, gradient props, `SDUI5Aura`.
 - **Assets**: a reference image shows an asset; it does not provide the file or the right to use it. Verify origin, availability, licence/attribution, and suitability at the displayed size. If a font, image, or icon is unavailable, substitute it and record the substitution as a declared deviation.
 - Unsupported styles (skeuomorphic chrome, overlap chaos) → style-tier policy: approximate + declare.
@@ -108,7 +107,7 @@ Fill `../sd5-web-orchestrator/references/screen-contract.template.md` from the f
 No contract → no generation.
 
 ### 7. IMPLEMENT
-Run the `sithasodaisy5` 6-stage workflow Stages 1–4 (bootstrap → rules → architecture → synthesis) exactly as the orchestrator defines. Component selection is already done — Stage 4 becomes verification of mount sequences and demo citations.
+Apply the `sithasodaisy5` component workflow: bootstrap/rules → architecture → implementation → mount/API verification. Component selection is already done; this stage becomes verification of mount sequences and demo citations, followed by G0-G8 orchestrator gates.
 
 ### 8. BUILD + CAPTURE
 Orchestrator Stages 5–8: pre-scan → verify-conformance → build + build-watch → `capture-screens.ps1`. Same gates, no shortcuts.
@@ -160,7 +159,6 @@ Batch related corrections into one pass. Diagnose each mismatch (cite DI-*/NEG-*
 - `../sithasodaisy5/references/design-tokens.md` — §1.1 channels, §6 themes, §14 style tiers
 - `../sithasodaisy5/references/negative-knowledge.md` — NEG-036 + full anti-pattern catalog
 - `../sithasodaisy5/references/prompt-contracts.md` — if the reference has a known style, the matching contract may pre-solve Stage 5
-- `../sithasodaisy5/chapters/ch07-recipes.md` — common page patterns and SDUI5 composition when the reference matches one
 - `../sd5-web-orchestrator/SKILL.md` — Stages 5–9 gates + release bundle
 - `../sd5-web-orchestrator/references/screen-contract.template.md` — Stage 6 artifact
 - `../sd5-web-orchestrator/references/ux-review.md` — Stage 9 severity + critic

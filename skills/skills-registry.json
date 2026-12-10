@@ -12,12 +12,13 @@
                        "entry":  "skills/sd5-application-planner/SKILL.md",
                        "id":  "sd5-application-planner",
                        "keywords":  [
-                                        "build an app",
-                                        "create a web app",
-                                        "plan a SithasoDaisy5 app",
+                                        "build app",
+                                        "create web app",
+                                        "plan app",
                                         "dashboard prompt",
                                         "app requirements",
-                                        "screen contracts"
+                                        "screen contracts",
+                                        "plan sithasodaisy5"
                                     ],
                        "name":  "sd5-application-planner",
                        "platforms":  [
@@ -28,11 +29,11 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "id":  "sd5-code-smells",
-                       "version":  "0.93",
+                       "version":  "0.94",
                        "entry":  "skills/sd5-code-smells/SKILL.md",
                        "recommends":  [
                                           "sd5-web-verify"
@@ -48,7 +49,7 @@
                                          "json"
                                      ],
                        "name":  "sd5-code-smells",
-                       "description":  "Detect and remediate code smells from codesmells.org catalog across SithasoDaisy5 skills — markdown, B4J code, Python scripts, JSON configs",
+                       "description":  "Review and remediate code smells in SithasoDaisy5 skills, B4J/BANano samples, Python scripts, and JSON configuration. Use the advisory validator for executable-source triage, not as a complete smell catalog or a hard gate.",
                        "status":  "stable",
                        "keywords":  [
                                         "code-smell",
@@ -74,11 +75,12 @@
                        "entry":  "skills/sd5-feature-engineer/SKILL.md",
                        "id":  "sd5-feature-engineer",
                        "keywords":  [
-                                        "implement a feature",
-                                        "build this dashboard",
-                                        "add a page",
-                                        "compose a screen",
-                                        "implement a SithasoDaisy5 feature"
+                                        "implement feature",
+                                        "build dashboard",
+                                        "add page",
+                                        "compose screen",
+                                        "vertical slice",
+                                        "sithasodaisy5 feature"
                                     ],
                        "name":  "sd5-feature-engineer",
                        "platforms":  [
@@ -89,7 +91,7 @@
                                       ],
                        "risk":  "code-generation",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "authority":  4,
@@ -101,12 +103,14 @@
                        "entry":  "skills/sd5-project-bootstrap/SKILL.md",
                        "id":  "sd5-project-bootstrap",
                        "keywords":  [
-                                        "new SithasoDaisy5 app",
-                                        "B4J BANano scaffold",
-                                        "project bootstrap",
-                                        "add page module",
-                                        "wire pgIndex",
-                                        "app entry point"
+                                        "new app",
+                                        "new project",
+                                        "scaffold app",
+                                        "bootstrap b4j",
+                                        "banano scaffold",
+                                        "pgindex",
+                                        "page module",
+                                        "greenfield app"
                                     ],
                        "name":  "sd5-project-bootstrap",
                        "platforms":  [
@@ -118,7 +122,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "authority":  3,
@@ -131,13 +135,12 @@
                        "id":  "sd5-visual-analysis",
                        "keywords":  [
                                         "screenshot to code",
-                                        "replicate this design",
-                                        "copy this screen",
+                                        "replicate design",
                                         "mockup to app",
                                         "wireframe to code",
                                         "visual forensics",
                                         "design reference",
-                                        "rebuild this UI"
+                                        "rebuild UI"
                                     ],
                        "name":  "sd5-visual-analysis",
                        "platforms":  [
@@ -150,43 +153,14 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
-                       "authority":  4,
-                       "category":  "visualization",
-                       "depends":  [
-                                       "sithasodaisy5"
-                                   ],
-                       "description":  "Build, style, audit, and troubleshoot interactive web charts in B4J/BANano with SithasoDaisy5 SDUI5WebChart (SithasoWebCharts 2.0 / Chart.js 4.6.3). Use for line, area, column, bar, pie/donut, scatter, bubble, radar, combo, candlestick, polar-area, and radial gauge charts.",
-                       "entry":  "skills/sd5-web-chart/SKILL.md",
                        "id":  "sd5-web-chart",
-                       "keywords":  [
-                                        "SDUI5WebChart",
-                                        "sithasowebcharts",
-                                        "web chart",
-                                        "chartkick",
-                                        "banano chart",
-                                        "chartjs",
-                                        "line chart",
-                                        "column chart",
-                                        "bar chart",
-                                        "pie chart",
-                                        "donut chart",
-                                        "radial gauge"
-                                    ],
                        "name":  "sd5-web-chart",
-                       "platforms":  [
-                                         "web",
-                                         "b4j",
-                                         "banano"
-                                     ],
-                       "recommends":  [
-                                          "sd5-web-verify"
-                                      ],
-                       "risk":  "code-generation",
-                       "status":  "stable",
-                       "version":  "0.93"
+                       "entry":  "skills/sd5-web-chart/SKILL.md",
+                       "version":  "0.94",
+                       "description":  "Build, style, audit, and troubleshoot source-backed interactive charts with SDUI5WebChart in B4J/BANano."
                    },
                    {
                        "authority":  4,
@@ -203,11 +177,14 @@
                        "entry":  "skills/sd5-web-orchestrator/SKILL.md",
                        "id":  "sd5-web-orchestrator",
                        "keywords":  [
-                                        "build a complete app",
-                                        "create app from prompt",
-                                        "end-to-end SithasoDaisy5",
-                                        "ship a screen",
-                                        "release gate"
+                                        "orchestrate",
+                                        "release gate",
+                                        "first-time-right",
+                                        "ship app",
+                                        "build full app",
+                                        "end-to-end",
+                                        "screen contract",
+                                        "prompt to app"
                                     ],
                        "name":  "sd5-web-orchestrator",
                        "platforms":  [
@@ -218,7 +195,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "authority":  4,
@@ -231,11 +208,12 @@
                        "id":  "sd5-web-regression",
                        "keywords":  [
                                         "regression",
-                                        "change existing SithasoDaisy5 app",
+                                        "modify existing app",
                                         "refactor",
                                         "bug fix",
                                         "impact analysis",
-                                        "release regression"
+                                        "release regression",
+                                        "change feature"
                                     ],
                        "name":  "sd5-web-regression",
                        "platforms":  [
@@ -246,7 +224,7 @@
                                       ],
                        "risk":  "safe",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "authority":  4,
@@ -254,16 +232,20 @@
                        "depends":  [
                                        "sithasodaisy5"
                                    ],
-                       "description":  "Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G5/G6/G8.",
+                       "description":  "Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G6/G8.",
                        "entry":  "skills/sd5-web-verify/SKILL.md",
                        "id":  "sd5-web-verify",
                        "keywords":  [
-                                        "verify",
-                                        "scan",
+                                        "verify app",
+                                        "conformance check",
+                                        "pre-scan",
                                         "gate",
-                                        "hard gate",
-                                        "conformance",
-                                        "lint"
+                                        "coverage contract",
+                                        "lifecycle",
+                                        "build watch",
+                                        "capture screens",
+                                        "laragon",
+                                        "localhost"
                                     ],
                        "name":  "sd5-web-verify",
                        "platforms":  [
@@ -274,7 +256,7 @@
                                       ],
                        "risk":  "file-mutation",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    },
                    {
                        "authority":  2,
@@ -288,13 +270,15 @@
                        "keywords":  [
                                         "sithasodaisy5",
                                         "sdui5",
-                                        "sdui5 component",
                                         "b4j component",
                                         "banano",
-                                        "b4j web app",
                                         "daisyui native",
+                                        "form",
+                                        "dashboard",
+                                        "navbar",
+                                        "modal",
                                         "component recipe",
-                                        "sd5 theme",
+                                        "theme",
                                         "uses loader"
                                     ],
                        "name":  "sithasodaisy5",
@@ -306,7 +290,7 @@
                                       ],
                        "risk":  "code-generation",
                        "status":  "stable",
-                       "version":  "0.93"
+                       "version":  "0.94"
                    }
                ]
 }

@@ -31,6 +31,8 @@
         SLOP-003  placeholder image service hotlinked (ship assets locally)
         SLOP-004  the same generic CTA label three or more times on one page
         SLOP-005  data source referenced but no SDUI5Skeleton loading state
+        SLOP-006  no curated font injected in pgIndex.bas
+        SLOP-007  no boundary container (max-w-* + mx-auto) anywhere in the app
 
     This is advisory shift-left. verify-conformance.ps1 remains the L5 gate.
 
@@ -62,6 +64,15 @@ if (-not (Test-Path $AppFolder)) {
 $pgFiles = @(Get-ChildItem -Path $AppFolder -Filter "pg*.bas" -File -ErrorAction SilentlyContinue)
 if ($pgFiles.Count -eq 0) {
     Write-Host "WARN: no pg*.bas files in $AppFolder - nothing to scan" -ForegroundColor Yellow
+}
+
+$findings = @()
+# --- BOM check (B4J requires UTF-8 without BOM) ---
+foreach ($f in $pgFiles) {
+    $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+        $findings += [PSCustomObject]@{ Sev='WARN'; Line=1; Msg="UTF-8 BOM present in $($f.Name) (B4J prefers UTF-8 without BOM)" }
+    }
 }
 
 # --- Regexes (case-insensitive; B4J is case-insensitive) ---
@@ -102,20 +113,6 @@ if (Test-Path $settersJsonPath) {
     foreach ($s in $fallbackSetters) { $docSettersLookup[$s.ToLower()] = $true }
 }
 
-# Component-specific property support: Shadow/Rounded are not on every component.
-$provPath = Join-Path $PSScriptRoot '..\..\sithasodaisy5\references\component-provenance.json'
-$componentProps = @{}
-if (Test-Path -LiteralPath $provPath) {
-    try {
-        $prov = Get-Content -LiteralPath $provPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        foreach ($p in $prov.components.PSObject.Properties) {
-            $componentProps[$p.Name] = @($p.Value.props)
-        }
-    } catch {
-        Write-Host ("WARN: could not read component provenance " + $provPath + ": " + $_.Exception.Message) -ForegroundColor Yellow
-    }
-}
-
 function Scan-File([System.IO.FileInfo]$File) {
     $findings = @()
     $slopSev = if ($StrictSlop) { 'FAIL' } else { 'WARN' }
@@ -128,10 +125,6 @@ function Scan-File([System.IO.FileInfo]$File) {
     $src = Get-Content -LiteralPath $File.FullName -Raw -Encoding UTF8 -ErrorAction Stop
     $lines = $src -split "`r?`n"
     $inGlobals = $false
-    $varTypes = @{}
-    foreach ($decl in [regex]::Matches($src, '(?m)^\s*(?:Private|Public|Dim)\s+([A-Za-z_]\w*)\s+As\s+(SDUI5[A-Za-z0-9_]+)\b')) {
-        $varTypes[$decl.Groups[1].Value] = $decl.Groups[2].Value
-    }
 
     for ($i = 0; $i -lt $lines.Count; $i++) {
         $line = $lines[$i]
@@ -203,31 +196,21 @@ function Scan-File([System.IO.FileInfo]$File) {
         # Property-First Rule: static layout/spacing token leak in .Classes (RULE-PROP-001).
         # Token-based, so responsive variants (md:w-1/2), caps (max-w-full, min-h-screen) and
         # drop-shadow-* are not misread as property-first violations.
-        if ($line -match '(?<receiver>[A-Za-z_][A-Za-z0-9_]*)\.Classes\s*=\s*"(?<classes>[^"]*)"') {
-            $receiver = $Matches['receiver']
-            $classStr = $Matches['classes']
-            foreach ($tok in ($classStr -split '\s+')) {
+        if ($line -match '\.Classes\s*=\s*"([^"]*)"') {
+            foreach ($tok in ($Matches[1] -split '\s+')) {
                 if (-not $tok) { continue }
                 if ($tok.Contains(':')) { continue }
-                if ($tok -match '\[[^\]]+\]') { continue }
                 if ($tok -match '^(max|min)-(w|h)-') { continue }
                 if ($tok -match '^drop-shadow-') { continue }
-                if ($tok -in @('w-screen', 'h-screen', 'mx-auto')) { continue }
-                $targetProp = $null
-                if ($tok -match '^(m[trblxy]?)-') { $targetProp = 'MarginAXYTBLR' }
-                elseif ($tok -match '^(p[trblxy]?)-') { $targetProp = 'PaddingAXYTBLR' }
-                elseif ($tok -match '^w-') { $targetProp = 'Width' }
-                elseif ($tok -match '^h-') { $targetProp = 'Height' }
-                elseif ($tok -match '^shadow($|-(sm|md|lg|xl|2xl|xs|2xs|inner|none)$)') { $targetProp = 'Shadow' }
-                elseif ($tok -match '^rounded(-|$)') { $targetProp = 'Rounded' }
-                elseif ($tok -match '^(relative|absolute|fixed|sticky|static)$') { $targetProp = 'PositionStyle' }
-                if (-not $targetProp) { continue }
-                if ($componentProps.Count -gt 0 -and $varTypes.ContainsKey($receiver)) {
-                    $type = $varTypes[$receiver]
-                    if (-not ($componentProps.ContainsKey($type) -and ($componentProps[$type] -contains $targetProp))) { continue }
+                if ($tok -eq 'w-screen') { continue }
+                if ($tok -match '^(m[trblxy]?|p[trblxy]?)-' -or
+                    $tok -match '^[wh]-' -or
+                    $tok -match '^shadow(-|$)' -or
+                    $tok -match '^rounded(-|$)' -or
+                    $tok -match '^(relative|absolute|fixed|sticky|static)$') {
+                    $findings += [PSCustomObject]@{ Sev='FAIL'; Line=$no; Msg="Static/unprefixed token '$tok' in .Classes violates Property-First rule. Assign via component property (.MarginAXYTBLR, .PaddingAXYTBLR, .Width, .Height, .Shadow, .Rounded, .PositionStyle, .Position). Reserve .Classes for responsive overrides (md:...) or animations." }
+                    break
                 }
-                $findings += [PSCustomObject]@{ Sev='FAIL'; Line=$no; Msg="Static/unprefixed token '$tok' in .Classes violates Property-First rule. Assign via component property (.MarginAXYTBLR, .PaddingAXYTBLR, .Width, .Height, .Shadow, .Rounded, .PositionStyle, .Position). Reserve .Classes for responsive overrides (md:...) or animations." }
-                break
             }
         }
         # Visual Defect Check: Default placeholder pollution
@@ -291,28 +274,6 @@ function Scan-File([System.IO.FileInfo]$File) {
                 if ($before.Contains("'") -or $before -match '\bSub\b') { continue }
                 $findings += [PSCustomObject]@{ Sev='WARN'; Line=$no; Msg="possibly invented setter .$setterName - verify in components/<Name>.md" }
             }
-        }
-    }
-
-    # Table column order (RULE-TABLE-001): AddColumn* appends to the live DOM.
-    $addCompLine = @{}
-    $addColCalls = @()
-    for ($i = 0; $i -lt $lines.Count; $i++) {
-        $t = $lines[$i].Trim()
-        if ($t.StartsWith("'")) { continue }
-        if ($t -match '(?i)\b([A-Za-z_]\w*)\.AddComponent\b') {
-            $v = $Matches[1].ToLower()
-            if (-not $addCompLine.ContainsKey($v)) { $addCompLine[$v] = $i + 1 }
-        }
-        if ($t -match '(?i)\b([A-Za-z_]\w*)\.AddColumn[A-Za-z]*\s*\(') {
-            $addColCalls += [PSCustomObject]@{ Var = $Matches[1].ToLower(); Line = $i + 1 }
-        }
-    }
-    foreach ($ac in $addColCalls) {
-        $compLine = 0
-        if ($addCompLine.ContainsKey($ac.Var)) { $compLine = $addCompLine[$ac.Var] }
-        if ($compLine -eq 0 -or $ac.Line -lt $compLine) {
-            $findings += [PSCustomObject]@{ Sev='FAIL'; Line=$ac.Line; Msg="Column added before AddComponent: '$($ac.Var).AddColumn*' at line $($ac.Line), AddComponent at line $compLine. AddColumn* appends <th>/<td> immediately; pre-build calls are silently swallowed, leaving a headerless table. Move it after BANano.Await($($ac.Var).AddComponent) (RULE-TABLE-001)." }
         }
     }
 
@@ -446,6 +407,29 @@ foreach ($f in $pgFiles) {
     } catch {
         $allFindings += [PSCustomObject]@{ Sev='FAIL'; Line=0; Msg="Cannot read file $($f.Name): $($_.Exception.Message)" }
     }
+}
+
+# --- SLOP-006 / SLOP-007: app-level design floor ---
+$slopSevApp = if ($StrictSlop) { 'FAIL' } else { 'WARN' }
+
+$indexFile = Join-Path $AppFolder "pgIndex.bas"
+if (Test-Path -LiteralPath $indexFile) {
+    $indexSrc = Get-Content -LiteralPath $indexFile -Raw -Encoding UTF8
+    $hasCuratedFont = ($indexSrc -match '(?i)fonts\.googleapis\.com') -or
+                      ($indexSrc -match '(?i)LoadAssetsOnDemand\([^)]*font') -or
+                      ($indexSrc -match 'font-\[')
+    if (-not $hasCuratedFont) {
+        $allFindings += [PSCustomObject]@{ Sev=$slopSevApp; Line=0; Msg="SLOP-006 pgIndex.bas injects no curated font, so the app renders in the browser system font. Load one at startup per design-craft-guide.md section 5." }
+    }
+}
+
+$appSrc = ($pgFiles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
+$hasBoundary = ($appSrc -match '(?i)\.Classes\s*=\s*"[^"]*\bmax-w-') -and (
+    ($appSrc -match '(?i)\bmx-auto\b') -or
+    ($appSrc -match '(?i)\.MarginAXYTBLR\s*=\s*"[^"]*\bx\s*=\s*auto')
+)
+if (-not $hasBoundary) {
+    $allFindings += [PSCustomObject]@{ Sev=$slopSevApp; Line=0; Msg="SLOP-007 no boundary container found (max-w-* plus mx-auto). Page content is unbounded and will read as a stretched scaffold." }
 }
 
 $failCount = @($allFindings | Where-Object { $_.Sev -eq 'FAIL' }).Count

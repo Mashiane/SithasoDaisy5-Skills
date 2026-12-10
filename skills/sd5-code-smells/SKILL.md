@@ -1,153 +1,80 @@
 ---
 name: sd5-code-smells
-description: Detect and remediate code smells from codesmells.org catalog across SithasoDaisy5 skills — markdown, B4J code, Python scripts, JSON configs
+description: Review and remediate code smells in SithasoDaisy5 skills, B4J/BANano samples, Python scripts, and JSON configuration. Use the advisory validator for executable-source triage, not as a complete smell catalog or a hard gate.
 metadata:
   category: quality
-  triggers: code-smell, quality, refactoring, validation, clean-code, codesmells-org
+  triggers: code smell, quality, refactoring, clean code, validation, smell review
 ---
 
-# SithasoDaisy5 Code Smell Detection
+# SithasoDaisy5 Code Smell Review
 
-This skill detects and remediates code smells from the [Code Smells Catalog](https://www.codesmells.org/) across SithasoDaisy5-Skills repository — covering skill markdown files, B4J/BANano code samples, Python scripts, and JSON configuration.
+Use this skill to review code-smell risk in repository documentation and executable source. It complements, but does not replace, `sd5-web-verify`.
 
-## 🎯 Purpose
+## Scope
 
-Map the 56 peer-reviewed code smells to this project's artifacts and provide automated detection via the existing validation pipeline.
-
-## 📦 Scope
-
-| Artifact Type | Smell Categories |
+| Artifact | Primary review |
 |---|---|
-| Skill markdown (SKILL.md, references/*.md) | Lexical, Linguistic, Dispensables, Obfuscators |
-| B4J/BANano code samples (references/*.bas, *.b4j) | Bloaters, Object-Oriented Abusers, Change Preventers |
-| Python scripts (scripts/*.py) | Functional Abusers, Data Dealers, Couplers |
-| JSON configs (skills-registry.json, component-*.json, env.json) | Data Clumps, Primitive Obsession |
+| `SKILL.md` and reference Markdown | duplication, fallacious comments, inconsistent vocabulary, obfuscated instructions |
+| B4J/BANano `.bas` and `.b4j` files | bloated subs/classes, change preventers, weak names, coupling, invalid framework calls |
+| Python scripts | side effects, mutable globals, long functions, data/coupling issues |
+| JSON and registry files | duplicate data, primitive data clumps, inconsistent keys and versions |
 
-> The catalog applies to every artifact type above. The automated `-CodeSmells` scan is limited to `.py` and `.bas`; markdown and JSON stay manual-review only to avoid false positives.
+## Review Classes
 
-## 🔍 Detection Rules
+Apply established smell categories only where the evidence is meaningful:
 
-### 1. Lexical Abusers (Markdown/Documentation)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Fallacious Comment** | Comment contradicts code behavior | Update or remove |
-| **Fallacious Method Name** | Method name doesn't match behavior | Rename to match |
-| **Uncommunicative Name** | Single-letter or abbreviated names | Use intention-revealing names |
-| **Inconsistent Names** | Same concept, different terms | Standardize vocabulary |
-| **Type Embedded in Name** | `varString`, `listItems` | Remove type from name |
-| **What Comment** | Comments narrating what code does | Extract to well-named function |
+- **Bloaters:** long method, large class, long parameter list, data clump, primitive obsession
+- **Object-orientation abuse:** feature envy, data class, inappropriate static behavior
+- **Change preventers:** shotgun surgery, divergent change
+- **Dispensables:** duplicated code, dead code, speculative generality, lazy element
+- **Couplers:** message chain, middle man, insider trading
+- **Obfuscators:** complicated Boolean, magic number, vertical separation, inconsistent style
+- **Functional/Python:** side effects, mutable global state, imperative loop where a clearer transformation exists
 
-### 2. Bloaters (B4J Code / Python)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Long Method** | > 30 lines / > 100 chars wide | Extract method |
-| **Large Class** | > 500 lines / > 20 methods | Split by responsibility |
-| **Long Parameter List** | > 4 parameters | Introduce parameter object |
-| **Data Clump** | Same 3+ params travel together | Create object/DTO |
-| **Primitive Obsession** | Phone as string, price as float | Create domain types |
+Do not infer a smell from a filename or one regex match. Confirm intent and behavior before recommending a change.
 
-### 3. Object-Oriented Abusers (B4J / Skill Structure)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Feature Envy** | Method uses another class's data more than own | Move method |
-| **Data Class** | Class holds data, no behavior | Add behavior or make struct |
-| **Refused Bequest** | Subclass throws NotImplemented | Favor composition |
-| **Inappropriate Static** | Static method hard to mock | Instance method + DI |
-
-### 4. Change Preventers (Cross-file)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Shotgun Surgery** | One change → many files | Consolidate related logic |
-| **Divergent Change** | Class changes for multiple reasons | Split by reason |
-| **Parallel Inheritance** | Add subclass A → must add subclass B | Flatten hierarchy |
-
-### 5. Dispensables (All)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Duplicated Code** | Same logic in 3+ places | Extract common function |
-| **Dead Code** | Unreachable / unreferenced | Delete |
-| **Speculative Generality** | Unused abstraction for "future" | YAGNI — remove |
-| **Lazy Element** | Class with 1 method delegating | Inline |
-
-### 6. Couplers (Cross-boundary)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Message Chain** | `a.getB().getC().doX()` | Hide delegation |
-| **Middle Man** | Class only delegates | Remove indirection |
-| **Insider Trading** | Classes share private details | Define clear interface |
-
-### 7. Obfuscators (Readability)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Complicated Boolean** | Nested &&/||/! hard to parse | Extract predicate method |
-| **Magic Number** | Bare literal (86400, 1024) | Named constant |
-| **Vertical Separation** | Declaration far from use | Move declaration down |
-| **Inconsistent Style** | Mixed formatting conventions | Auto-format |
-
-### 8. Functional Abusers (Python / Scripts)
-| Smell | Detection | Fix |
-|---|---|---|
-| **Side Effects** | Function modifies global state | Return value instead |
-| **Mutable Data** | Global variables modified anywhere | Encapsulate + immutability |
-| **Imperative Loops** | Manual index tracking | Use comprehensions/generators |
-
-## 🛠️ Integration: current validator
-
-`tools/validate-skills.ps1` owns the advisory smell scan. It is opt-in and scoped to executable source:
+## Advisory Validator
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/validate-skills.ps1 -CodeSmells
 ```
 
-- The default run validates manifests, frontmatter, and registry consistency; it does not scan prose.
-- `-CodeSmells` scans `.py` and `.bas` only. `.md`, `.json`, and `.b4j` metadata are excluded to avoid false positives.
-- Findings are advisory (`WARN`) and never change the PASS/FAIL result.
-- The canonical pattern list lives in the script. This skill explains the catalog and remediation; it does not keep a second copy of the regex list.
+The validator is intentionally advisory:
 
-## 📋 Usage
+- It scans shipped `.py` and `.bas` files only.
+- Markdown and JSON remain manual-review artifacts.
+- Findings never change PASS/FAIL.
+- Regex findings are triage signals, not confirmed defects.
+- Every real finding must include file, line/location, smell class, evidence, impact, and a manual review decision.
 
-```powershell
-# Manifest + structure validation (default)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/validate-skills.ps1
+The current implementation is a small heuristic set for common risks. It does not claim complete coverage of any external 56-smell catalog.
 
-# Add the advisory code-smell scan
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/validate-skills.ps1 -CodeSmells
-```
+## Remediation Rules
 
-## 🧹 Auto-Fix Common Smells
+- Extract duplication only after responsibility is clear.
+- Rename only when behavior and domain language support the new name.
+- Remove dead code only after confirming reachability and external configuration.
+- Split large classes or methods only along stable responsibilities.
+- Preserve public framework APIs and existing app behavior.
+- Keep generated and framework-source files out of app-building changes.
+- Re-run `validate-skills.ps1`, documentation structure validation, and the applicable package gate after remediation.
 
-| Smell | Auto-Fix |
-|---|---|
-| Trailing whitespace | PowerShell: `(Get-Content file) \| ForEach-Object { $_.TrimEnd() } \| Set-Content file` |
-| Magic numbers -> constants | Manual (requires intent) |
-| Long lines | Reflow prose or split the function; do not blanket-wrap code |
-| Inconsistent headers | Normalize to ATX `#` |
-
-## 📚 Reference
-
-- [Code Smells Catalog](https://www.codesmells.org/) — 56 smells, 10 categories, Springer Nature research
-- [Clean Code](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-code.html) — Uncle Bob
-- [Refactoring.Guru Smells](https://refactoring.guru/refactoring/smells) — Visual catalog
-
-## 📝 Skill Metadata
+## Metadata
 
 ```yaml
 name: sd5-code-smells
-description: Detect and remediate code smells from codesmells.org catalog across SithasoDaisy5 skills
+description: Advisory code-smell review for SithasoDaisy5 repository artifacts
 category: quality
 depends: []
 recommends: [sd5-web-verify]
 risk: safe
 status: stable
-version: 0.90
+version: 0.93
 authority: 4
 platforms: [web, b4j, banano, python, markdown, json]
-keywords: [code-smell, quality, refactoring, validation, clean-code, codesmells-org]
 ```
 
-## 🔗 Related Skills
+## Related
 
-- `sd5-web-verify` — Pre-scan and conformance gate
-- `sd5-web-regression` — Regression testing
-- `clean-code` — General clean code principles
-- `code-refactoring-refactor-clean` — Refactoring expertise
+- `sd5-web-verify` - static conformance and package gates
+- `sd5-web-regression` - impact and baseline review

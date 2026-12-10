@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceDigest": {
+    "algorithm": "sha256",
+    "hash": "<current source digest>"
+  },
+  "baseline": "<revision or GREENFIELD>",
+  "scope": [
+    "DIRECT:pgExample.bas",
+    "DEPENDENT:pgIndex.bas"
+  ],
+  "journeys": [
+    {
+      "id": "JRN-001",
+      "status": "PASS",
+      "classification": "unchanged",
+      "evidence": [
+        "ux-review/BUILD-WATCH-<stamp>.md"
+      ]
+    }
+  ],
+  "failures": {
+    "introduced": [],
+    "fixed": [],
+    "pre_existing": [],
+    "unverified": []
+  },
+  "verdict": "PASS"
+}

@@ -14,8 +14,7 @@ Sub BuildKpiRow(ParentContainer As SDUI5Container)
     Dim rowKpi As SDUI5Row
     rowKpi.Initialize(Me, "rowKpi", "rowKpi")
     rowKpi.ParentID = ParentContainer.ID
-    rowKpi.MarginAXYTBLR = "b=8"
-    rowKpi.Classes = "gap-4"
+    rowKpi.Classes = "gap-4 mb-8"
     BANano.Await(rowKpi.AddComponent)
 
     ' 4 KPI Cards: 12 cols on mobile, 6 on tablet, 3 on desktop
@@ -39,9 +38,7 @@ Sub CreateKpiCard(ParentRowID As String, ColID As String, CardID As String, Titl
     card.ParentID = col.ID
     card.Border = False
     card.Shadow = "none"
-    card.PaddingAXYTBLR = "a=5"
-    card.Rounded = "2xl"
-    card.Classes = "bg-base-100 border border-base-200/80 hover:shadow-md hover:border-base-300 transition-[transform,box-shadow] duration-200"
+    card.Classes = "bg-base-100 border border-base-200/80 rounded-2xl p-5 hover:shadow-md hover:border-base-300 transition-[transform,box-shadow] duration-200"
     ' Clear framework defaults so no "Card Title" / "Card Content" renders
     card.Title = ""
     card.Content = ""
@@ -62,8 +59,7 @@ Sub CreateKpiCard(ParentRowID As String, ColID As String, CardID As String, Titl
     lblVal.ParentID = card.ID
     lblVal.ApplyDefaults = False
     lblVal.Text = Value
-    lblVal.MarginAXYTBLR = "t=1; b=3"
-    lblVal.Classes = "text-3xl font-extrabold tracking-tight text-base-content"
+    lblVal.Classes = "text-3xl font-extrabold tracking-tight text-base-content mt-1 mb-3"
     BANano.Await(lblVal.AddComponent)
 
     ' Trend Delta Badge Pill
@@ -91,8 +87,7 @@ Sub BuildAnalyticsSplit(ParentContainer As SDUI5Container)
     Dim rowSplit As SDUI5Row
     rowSplit.Initialize(Me, "rowSplit", "rowSplit")
     rowSplit.ParentID = ParentContainer.ID
-    rowSplit.MarginAXYTBLR = "b=8"
-    rowSplit.Classes = "gap-6"
+    rowSplit.Classes = "gap-6 mb-8"
     BANano.Await(rowSplit.AddComponent)
 
     ' Left Column: Main Chart Card (8 cols)
@@ -108,10 +103,7 @@ Sub BuildAnalyticsSplit(ParentContainer As SDUI5Container)
     cardChart.ParentID = colChart.ID
     cardChart.Border = False
     cardChart.Shadow = "none"
-    cardChart.PaddingAXYTBLR = "a=6"
-    cardChart.Rounded = "2xl"
-    cardChart.Shadow = "sm"
-    cardChart.Classes = "bg-base-100 border border-base-200/80"
+    cardChart.Classes = "bg-base-100 border border-base-200/80 rounded-2xl p-6 shadow-sm"
     cardChart.Title = ""
     cardChart.Content = ""
     BANano.Await(cardChart.AddComponent)
@@ -120,8 +112,7 @@ Sub BuildAnalyticsSplit(ParentContainer As SDUI5Container)
     Dim rowChartHeader As SDUI5Row
     rowChartHeader.Initialize(Me, "rowChartHeader", "rowChartHeader")
     rowChartHeader.ParentID = cardChart.ID
-    rowChartHeader.MarginAXYTBLR = "b=6"
-    rowChartHeader.Classes = "items-center justify-between"
+    rowChartHeader.Classes = "items-center justify-between mb-6"
     BANano.Await(rowChartHeader.AddComponent)
 
     Dim lblChartTitle As SDUI5Text
@@ -145,10 +136,7 @@ Sub BuildAnalyticsSplit(ParentContainer As SDUI5Container)
     cardFeed.ParentID = colFeed.ID
     cardFeed.Border = False
     cardFeed.Shadow = "none"
-    cardFeed.PaddingAXYTBLR = "a=6"
-    cardFeed.Rounded = "2xl"
-    cardFeed.Shadow = "sm"
-    cardFeed.Classes = "bg-base-100 border border-base-200/80"
+    cardFeed.Classes = "bg-base-100 border border-base-200/80 rounded-2xl p-6 shadow-sm"
     cardFeed.Title = ""
     cardFeed.Content = ""
     BANano.Await(cardFeed.AddComponent)

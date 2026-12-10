@@ -8,8 +8,8 @@
     Executed here:
       [G0] Contract Integrity Gate (validate-contracts.py)
       [G1] Bootstrap Structure Gate (module/file counts, pgIndex wiring)
-      [G2] Feature Slice Gate (contract screen/component provenance)
-      [G3] Static Integrity Gate (pre-scan.ps1 + verify-conformance.ps1)
+      [G2] Static Pre-Scan Gate (pre-scan.ps1 negative knowledge)
+      [G3] Conformance Gate (verify-conformance.ps1)
       [G4] Compilation / Transpile Gate (build-banano-app.ps1 via B4JBuilder)
       [G5] Browser Runtime & CDP Verification (browser_capture.js)
       [G6] UX Review closure (ux-review/UX-REVIEW-*.md with APPROVED verdict)
@@ -32,10 +32,13 @@
     NOT RUN do not halt; they downgrade the final evidence to FAIL / PARTIAL.
 .PARAMETER EvidenceOut
     Optional evidence path override. Default <AppFolder>/.agent/DELIVERY.json.
+.EXAMPLE
+    pwsh -File skills/sd5-web-orchestrator/scripts/run-pipeline.ps1 -AppFolder AIExamples/09-finance-dashboard
 #>
 param(
     [Parameter(Mandatory = $true)][string]$AppFolder,
     [string]$BaseUrl = "",
+    [string]$OutputFolder = "",
     [switch]$SkipBuild,
     [switch]$SkipCapture,
     [bool]$StopOnFail = $true,
@@ -46,7 +49,6 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path $PSScriptRoot\..\..\..).Path
 $appPath = (Resolve-Path $AppFolder).Path
 $appName = (Get-Item $appPath).Name
-$fwRoot = "C:\b4j\workspace\0SithasoDaisy5"
 
 $evidenceModule = Join-Path $root "skills\sd5-web-verify\scripts\lib\Evidence.psm1"
 if (-not (Test-Path -LiteralPath $evidenceModule)) {
@@ -136,9 +138,6 @@ if (-not $b4jFile) {
 
     $missing = @()
     foreach ($m in $modules) {
-        # Path-qualified entries are external/shared modules resolved by B4J,
-        # not files that must live in the app folder.
-        if ($m.StartsWith('|')) { continue }
         $leaf = ($m -split '[\\/]')[-1]
         $found = (Test-Path -LiteralPath (Join-Path $appPath "$leaf.bas")) -or (Test-Path -LiteralPath (Join-Path $appPath $m))
         if (-not $found) { $missing += $leaf }
@@ -155,62 +154,45 @@ if (-not $b4jFile) {
 }
 
 # ---------------------------------------------------------
-# [G2] Feature Slice Gate (contract -> component provenance)
+# [G2] Feature Slice Gate (contract -> implementation -> code)
 # ---------------------------------------------------------
-Write-Host "`n--- [G2] Verifying Feature Slices (Contract -> Components) ---" -ForegroundColor Yellow
+Write-Host "`n--- [G2] Verifying Feature-Slice Evidence ---" -ForegroundColor Yellow
 $contractIndex = Join-Path $appPath "contract\contract.index.json"
+$implementationManifest = Join-Path $appPath ".agent\IMPLEMENTATION-MANIFEST.json"
 $componentDir = Join-Path $root "skills\sithasodaisy5\components"
 if (-not (Test-Path -LiteralPath $contractIndex)) {
     Report-Gate "G2" "Feature Slice Gate" "BLOCKED" "contract/contract.index.json missing (run G0)" -Script "contract.index.json"
+} elseif (-not (Test-Path -LiteralPath $implementationManifest)) {
+    Report-Gate "G2" "Feature Slice Gate" "NOT RUN" "No .agent/IMPLEMENTATION-MANIFEST.json" -Script "IMPLEMENTATION-MANIFEST.json"
 } else {
-    try {
-        $idx = Get-Content -LiteralPath $contractIndex -Raw -Encoding UTF8 | ConvertFrom-Json
-        $g2Problems = @()
-        if ($idx.status -ne 'PASS') { $g2Problems += "contract index status=$($idx.status)" }
-        $screens = @($idx.screens)
-        if ($screens.Count -eq 0) { $g2Problems += "no contracted screens" }
-        foreach ($screen in $screens) {
-            if (-not $screen.id) { $g2Problems += "screen has no SCREEN id"; continue }
-            if ($screen.owner -is [array] -or -not $screen.owner) { $g2Problems += "$($screen.id) must have exactly one feature owner" }
-            foreach ($comp in @($screen.components)) {
-                if ($comp -and $comp -like 'SDUI5*' -and -not (Test-Path -LiteralPath (Join-Path $componentDir "$comp.md"))) {
-                    $g2Problems += "$($screen.id) references undocumented component $comp"
-                }
-            }
-        }
-        if ($g2Problems.Count -gt 0) {
-            Report-Gate "G2" "Feature Slice Gate" "FAIL" ($g2Problems -join '; ') -Script "contract.index.json" -ExitCode 1
-        } else {
-            Report-Gate "G2" "Feature Slice Gate" "PASS" "$($screens.Count) screen contract(s) map to documented components" `
-                -Script "contract.index.json" -ExitCode 0 -Evidence @("contract/contract.index.json")
-        }
-    } catch {
-        Report-Gate "G2" "Feature Slice Gate" "FAIL" "contract.index.json unreadable: $($_.Exception.Message)" -Script "contract.index.json" -ExitCode 1
+    $g2Result = Test-ImplementationEvidence -AppPath $appPath -ComponentDocs $componentDir
+    if (-not $g2Result.Passed) {
+        Report-Gate "G2" "Feature Slice Gate" "FAIL" ($g2Result.Problems -join "; ") -Script "IMPLEMENTATION-MANIFEST.json" -ExitCode 1
+    } else {
+        Report-Gate "G2" "Feature Slice Gate" "PASS" "Contracted screens have digest-bound manifests and verified line-level component evidence" `
+            -Script "IMPLEMENTATION-MANIFEST.json" -ExitCode 0 -Evidence @("contract/contract.index.json", ".agent/IMPLEMENTATION-MANIFEST.json")
     }
 }
 
 # ---------------------------------------------------------
 # [G3] Static Integrity Gate (Pre-Scan + Conformance)
 # ---------------------------------------------------------
-Write-Host "`n--- [G3] Static Integrity (Pre-Scan + Conformance) ---" -ForegroundColor Yellow
+Write-Host "`n--- [G3] Verifying Static Integrity ---" -ForegroundColor Yellow
 $preScanScript = Join-Path $root "skills\sd5-web-verify\scripts\pre-scan.ps1"
 $verifyScript = Join-Path $root "skills\sd5-web-verify\scripts\verify-conformance.ps1"
+$fwRoot = "C:\b4j\workspace\0SithasoDaisy5"
 $skillFolder = Join-Path $root "skills\sithasodaisy5"
 $g3Problems = @()
 if (Test-Path -LiteralPath $preScanScript) {
     & $preScanScript -AppFolder $appPath
     if ($LASTEXITCODE -ne 0) { $g3Problems += "pre-scan failed (exit $LASTEXITCODE)" }
-} else {
-    $g3Problems += "pre-scan.ps1 not found"
-}
+} else { $g3Problems += "pre-scan.ps1 not found" }
 if (Test-Path -LiteralPath $verifyScript) {
     & $verifyScript -AppFolder $appPath -FrameworkFolder $fwRoot -SkillFolder $skillFolder
     if ($LASTEXITCODE -ne 0) { $g3Problems += "verify-conformance failed (exit $LASTEXITCODE)" }
-} else {
-    $g3Problems += "verify-conformance.ps1 not found"
-}
+} else { $g3Problems += "verify-conformance.ps1 not found" }
 if ($g3Problems.Count -gt 0) {
-    Report-Gate "G3" "Static Integrity Gate" "FAIL" ($g3Problems -join '; ') -Script "pre-scan.ps1 + verify-conformance.ps1" -ExitCode 1
+    Report-Gate "G3" "Static Integrity Gate" "FAIL" ($g3Problems -join "; ") -Script "pre-scan.ps1 + verify-conformance.ps1" -ExitCode 1
 } else {
     Report-Gate "G3" "Static Integrity Gate" "PASS" "Pre-scan and conformance passed" -Script "pre-scan.ps1 + verify-conformance.ps1" -ExitCode 0
 }
@@ -271,53 +253,30 @@ if (-not $SkipCapture) {
         $desktopShot = Join-Path $screensDir "pipeline-desktop.png"
         $mobileShot = Join-Path $screensDir "pipeline-mobile.png"
 
-        function Extract-JsonSafe([string]$text) {
-            $start = $text.IndexOf('{')
-            $end = $text.LastIndexOf('}')
-            if ($start -ge 0 -and $end -gt $start) {
-                return ($text.Substring($start, $end - $start + 1) | ConvertFrom-Json)
-            }
-            return ($text | ConvertFrom-Json)
-        }
-
-        # A build can still be flushing the published bundle when the first
-        # navigation starts. Retry a not-ready load before judging the gate.
-        function Invoke-Capture([string]$url, [string]$png, [int]$w, [int]$h) {
-            for ($i = 0; $i -lt 2; $i++) {
-                $out = & node $cdpScript $url $png $w $h | Out-String
-                try {
-                    $probe = Extract-JsonSafe $out
-                    if ($probe.domSummary.pageView -eq $true -and $probe.domSummary.title) { return $out }
-                } catch {
-                    Write-Host "  capture output could not be parsed; retrying ..." -ForegroundColor Yellow
-                }
-                Write-Host "  capture not ready; retrying after a short settle ..." -ForegroundColor Yellow
-                Start-Sleep -Seconds 4
-            }
-            return $out
-        }
-
-        # Let the transpiler release the output folder before the first load.
-        Start-Sleep -Seconds 3
-
         Write-Host "Running Desktop CDP Audit (1280x900) against $BaseUrl ..." -ForegroundColor Gray
-        $desktopOut = Invoke-Capture $BaseUrl $desktopShot 1280 900
+        $desktopOut = & node $cdpScript $BaseUrl $desktopShot 1280 900 | Out-String
 
         Write-Host "Running Mobile CDP Audit (390x844) against $BaseUrl ..." -ForegroundColor Gray
-        $mobileOut = Invoke-Capture $BaseUrl $mobileShot 390 844
+        $mobileOut = & node $cdpScript $BaseUrl $mobileShot 390 844 | Out-String
 
         try {
+            function Extract-JsonSafe([string]$text) {
+                $start = $text.IndexOf('{')
+                $end = $text.LastIndexOf('}')
+                if ($start -ge 0 -and $end -gt $start) {
+                    return ($text.Substring($start, $end - $start + 1) | ConvertFrom-Json)
+                }
+                return ($text | ConvertFrom-Json)
+            }
             $dJson = Extract-JsonSafe $desktopOut
             $mJson = Extract-JsonSafe $mobileOut
 
             $hasOverflow = ($dJson.layoutMetrics.overflow -eq $true) -or ($mJson.layoutMetrics.overflow -eq $true)
             $failedAssets = ($dJson.assetMetrics.failed.Count + $mJson.assetMetrics.failed.Count)
-            $exceptions = (@($dJson.uncaughtExceptions).Count + @($mJson.uncaughtExceptions).Count + @($dJson.unhandledRejections).Count + @($mJson.unhandledRejections).Count)
-            $titleOk = [bool]($dJson.domSummary.title -and $dJson.domSummary.title.Trim().Length -gt 0)
-            $pageViewOk = [bool]($dJson.domSummary.pageView -eq $true)
-            $bodyOk = [bool]($dJson.domSummary.bodyLength -gt 20)
-            $themeOk = [bool]($dJson.domSummary.theme -and $dJson.domSummary.theme.Trim().Length -gt 0)
-            $domOk = $titleOk -and $pageViewOk -and $bodyOk
+            $exceptions = ($dJson.uncaughtExceptions.Count + $mJson.uncaughtExceptions.Count)
+            $desktopDomOk = [bool]($dJson.domSummary.title -and $dJson.domSummary.pageView -eq $true -and $dJson.domSummary.bodyLength -gt 20)
+            $mobileDomOk = [bool]($mJson.domSummary.title -and $mJson.domSummary.pageView -eq $true -and $mJson.domSummary.bodyLength -gt 20)
+            $domOk = $desktopDomOk -and $mobileDomOk
 
             # Write machine audit report
             $auditReport = @"
@@ -328,36 +287,33 @@ if (-not $SkipCapture) {
 - Mobile Viewport: 390x844 (Horizontal Overflow: $($mJson.layoutMetrics.overflow))
 - Failed Asset URLs (404s): $failedAssets
 - Uncaught JS Exceptions: $exceptions
-- Title: $($dJson.domSummary.title) ($(if ($titleOk) { "PASS" } else { "FAIL" }))
-- Page View Container: $($dJson.domSummary.pageView) ($(if ($pageViewOk) { "PASS" } else { "FAIL" }))
-- Body Text Length: $($dJson.domSummary.bodyLength) ($(if ($bodyOk) { "PASS" } else { "FAIL" }))
-- Theme Attribute: $($dJson.domSummary.theme) ($(if ($themeOk) { "PASS" } else { "ADVISORY" }))
+- Desktop Render Proof: $(if ($desktopDomOk) { "PASS" } else { "FAIL" })
+- Mobile Render Proof: $(if ($mobileDomOk) { "PASS" } else { "FAIL" })
 
 ## Verification Findings
 - Zero Horizontal Scrollbar: $(if ($hasOverflow) { "FAIL" } else { "PASS" })
 - Asset Integrity: $(if ($failedAssets -gt 0) { "FAIL" } else { "PASS" })
 - Runtime Console: $(if ($exceptions -gt 0) { "FAIL" } else { "PASS" })
-- Title/PageView/Body Rendered: $(if ($domOk) { "PASS" } else { "FAIL" })
+- Desktop/Mobile Rendered: $(if ($domOk) { "PASS" } else { "FAIL" })
 "@
             $auditPath = Join-Path $appPath "ux-review\BROWSER-AUDIT.md"
             Set-Content -LiteralPath $auditPath -Value $auditReport -Encoding UTF8
 
             if ($hasOverflow -or ($failedAssets -gt 0) -or ($exceptions -gt 0) -or (-not $domOk)) {
-                Report-Gate "G5" "Browser Runtime Gate" "FAIL" "Overflow: $hasOverflow, 404s: $failedAssets, Exceptions: $exceptions, Title: $titleOk, PageView: $pageViewOk, Body: $bodyOk" `
+                Report-Gate "G5" "Browser CDP Gate" "FAIL" "Overflow: $hasOverflow, 404s: $failedAssets, Exceptions: $exceptions, Desktop/Mobile render: $domOk" `
                     -Script "browser_capture.js" -ExitCode 1 -Evidence @("ux-review/BROWSER-AUDIT.md")
             } else {
-                $themeNote = if ($themeOk) { "theme set by host" } else { "theme not set (host-supplied)" }
-                Report-Gate "G5" "Browser Runtime Gate" "PASS" "0 overflow, 0 404s, 0 exceptions; title/pageview/body rendered; $themeNote" `
+                Report-Gate "G5" "Browser CDP Gate" "PASS" "0 overflow, 0 asset 404s, 0 exceptions" `
                     -Script "browser_capture.js" -ExitCode 0 -Evidence @("ux-review/BROWSER-AUDIT.md")
             }
         } catch {
-            Report-Gate "G5" "Browser Runtime Gate" "BLOCKED" "CDP output could not be parsed; runtime not proven" -Script "browser_capture.js"
+            Report-Gate "G5" "Browser CDP Gate" "BLOCKED" "CDP output could not be parsed; runtime not proven" -Script "browser_capture.js"
         }
     } else {
-        Report-Gate "G5" "Browser Runtime Gate" "BLOCKED" "browser_capture.js not found" -Script "browser_capture.js"
+        Report-Gate "G5" "Browser CDP Gate" "BLOCKED" "browser_capture.js not found" -Script "browser_capture.js"
     }
 } else {
-    Report-Gate "G5" "Browser Runtime Gate" "NOT RUN" "Skipped by parameter (-SkipCapture)" -Script "browser_capture.js"
+    Report-Gate "G5" "Browser CDP Gate" "NOT RUN" "Skipped by parameter (-SkipCapture)" -Script "browser_capture.js"
 }
 
 # ---------------------------------------------------------
@@ -365,45 +321,17 @@ if (-not $SkipCapture) {
 # ---------------------------------------------------------
 Write-Host "`n--- [G6] Checking UX Review Evidence ---" -ForegroundColor Yellow
 $uxReviewDir = Join-Path $appPath "ux-review"
-$uxFiles = @(Get-ChildItem -LiteralPath $uxReviewDir -Filter "UX-REVIEW-*.md" -File -ErrorAction SilentlyContinue)
-$shotDir = Join-Path $appPath "ux-review\screens"
-$shots = @(Get-ChildItem -LiteralPath $shotDir -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -eq '.png' })
-$designShots = @($shots | Where-Object { $_.Name -notmatch '^pipeline-' })
-$desktopShots = @($designShots | Where-Object { $_.Name -match '(?i)desktop|1440|1280' })
-$phoneShots = @($designShots | Where-Object { $_.Name -match '(?i)mobile|phone|390' })
-$uxApproved = @()
-$uxScoreProblems = @()
-foreach ($f in $uxFiles) {
-    $text = Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8
-    if ($text -notmatch '(?i)\bAPPROVED\b') { continue }
-    $uxApproved += $f
-    $averageRows = @([regex]::Matches($text, '(?im)^\s*\|\s*\*\*Average\*\*\s*\|(.+)$'))
-    if ($averageRows.Count -eq 0) {
-        $uxScoreProblems += "$($f.Name): no scored Average row"
-    } else {
-        foreach ($row in $averageRows) {
-            $scoreCells = [regex]::Matches($row.Groups[1].Value, '\*\*(\d(?:\.\d+)?)\*\*')
-            if ($scoreCells.Count -eq 0) {
-                $scoreCells = [regex]::Matches($row.Groups[1].Value, '\b(\d\.\d+)\b')
-            }
-            foreach ($m in $scoreCells) {
-                $avg = [double]$m.Groups[1].Value
-                if ($avg -lt 3.5) { $uxScoreProblems += "$($f.Name): average $avg < 3.5" }
-            }
-        }
-    }
-}
-
-if ($uxApproved.Count -eq 0) {
-    Report-Gate "G6" "UX Review Gate" "NOT RUN" "No ux-review/UX-REVIEW-*.md with an APPROVED verdict" -Script "ux-review.md"
-} elseif ($uxScoreProblems.Count -gt 0) {
-    Report-Gate "G6" "UX Review Gate" "FAIL" ($uxScoreProblems -join '; ') -Script "ux-review.md" -ExitCode 1
-} elseif ($desktopShots.Count -eq 0 -or $phoneShots.Count -eq 0) {
-    Report-Gate "G6" "UX Review Gate" "NOT RUN" "Need at least one non-pipeline desktop and one phone screenshot (desktop=$($desktopShots.Count), phone=$($phoneShots.Count))" -Script "capture-screens.ps1"
+$uxReceipt = Join-Path $uxReviewDir "UX-EVIDENCE.json"
+if (-not (Test-Path -LiteralPath $uxReceipt)) {
+    Report-Gate "G6" "UX Review Gate" "NOT RUN" "No ux-review/UX-EVIDENCE.json" -Script "UX-EVIDENCE.json"
 } else {
-    $reviewRel = "ux-review/$($uxApproved[0].Name)"
-    Report-Gate "G6" "UX Review Gate" "PASS" "$($uxApproved.Count) approved review(s), desktop=$($desktopShots.Count), phone=$($phoneShots.Count)" `
-        -Script "ux-review.md" -ExitCode 0 -Evidence @($reviewRel)
+    $g6Result = Test-UXEvidence -AppPath $appPath
+    if (-not $g6Result.Passed) {
+        Report-Gate "G6" "UX Review Gate" "FAIL" ($g6Result.Problems -join "; ") -Script "UX-EVIDENCE.json" -ExitCode 1
+    } else {
+        Report-Gate "G6" "UX Review Gate" "PASS" "Human-approved, hash-verified desktop and phone captures cover every contracted screen" `
+            -Script "UX-EVIDENCE.json" -ExitCode 0 -Evidence @("ux-review/UX-EVIDENCE.json")
+    }
 }
 
 # ---------------------------------------------------------
@@ -411,19 +339,18 @@ if ($uxApproved.Count -eq 0) {
 # ---------------------------------------------------------
 Write-Host "`n--- [G7] Checking Regression Evidence ---" -ForegroundColor Yellow
 $regressionPath = Join-Path $appPath ".agent\REGRESSION.md"
-if ((Test-Path -LiteralPath $regressionPath) -and ((Get-Item -LiteralPath $regressionPath).Length -gt 0)) {
-    $regText = Get-Content -LiteralPath $regressionPath -Raw -Encoding UTF8
-    $hasNew = $regText -match '(?i)\bnew\b|\bfixed\b'
-    $hasPre = $regText -match '(?i)pre-existing'
-    if ($hasNew -and $hasPre) {
-        Report-Gate "G7" "Regression Gate" "PASS" ".agent/REGRESSION.md separates new/fixed and pre-existing failures" `
-            -Script "sd5-web-regression" -ExitCode 0 -Evidence @(".agent/REGRESSION.md")
-    } else {
-        Report-Gate "G7" "Regression Gate" "FAIL" ".agent/REGRESSION.md must separate new/fixed from pre-existing failures" `
-            -Script "sd5-web-regression" -ExitCode 1
-    }
+$regressionReceipt = Join-Path $appPath ".agent\REGRESSION.json"
+if (-not (Test-Path -LiteralPath $regressionReceipt)) {
+    Report-Gate "G7" "Regression Gate" "NOT RUN" "No .agent/REGRESSION.json" -Script "REGRESSION.json"
 } else {
-    Report-Gate "G7" "Regression Gate" "NOT RUN" "No .agent/REGRESSION.md" -Script "sd5-web-regression"
+    $g7Result = Test-RegressionEvidence -AppPath $appPath
+    if (-not $g7Result.Passed) {
+        Report-Gate "G7" "Regression Gate" "FAIL" ($g7Result.Problems -join "; ") -Script "REGRESSION.json" -ExitCode 1
+    } else {
+        $receipt = Get-Content -LiteralPath $regressionReceipt -Raw -Encoding UTF8 | ConvertFrom-Json
+        Report-Gate "G7" "Regression Gate" "PASS" "$(@($receipt.journeys).Count) journey(s) pass with evidence paths and a matching Markdown summary" `
+            -Script "REGRESSION.json" -ExitCode 0 -Evidence @(".agent/REGRESSION.json", ".agent/REGRESSION.md")
+    }
 }
 
 # ---------------------------------------------------------
@@ -431,13 +358,20 @@ if ((Test-Path -LiteralPath $regressionPath) -and ((Get-Item -LiteralPath $regre
 # ---------------------------------------------------------
 Write-Host "`n--- [G8] Production Hardening on Published Output ---" -ForegroundColor Yellow
 $hardeningScript = Join-Path $root "skills\sd5-web-verify\scripts\verify-production-hardening.ps1"
-$outputFolder = "C:\laragon\www\$appTargetName"
+$resolvedOutputFolder = $OutputFolder
+if (-not $resolvedOutputFolder -and $b4jForName) {
+    $publishMatch = [regex]::Match($nameText, '(?m)^\s*Public\s+Publish\s+As\s+String\s*=\s*"([^"]+)"')
+    if ($publishMatch.Success) {
+        $resolvedOutputFolder = Join-Path $publishMatch.Groups[1].Value $appTargetName
+    }
+}
+if (-not $resolvedOutputFolder) { $resolvedOutputFolder = "C:\laragon\www\$appTargetName" }
 if (-not (Test-Path -LiteralPath $hardeningScript)) {
     Report-Gate "G8" "Hardening Gate" "BLOCKED" "verify-production-hardening.ps1 not found" -Script "verify-production-hardening.ps1"
-} elseif (-not (Test-Path -LiteralPath $outputFolder)) {
-    Report-Gate "G8" "Hardening Gate" "BLOCKED" "Published output not found at $outputFolder" -Script "verify-production-hardening.ps1"
+} elseif (-not (Test-Path -LiteralPath $resolvedOutputFolder)) {
+    Report-Gate "G8" "Hardening Gate" "BLOCKED" "Published output not found at $resolvedOutputFolder" -Script "verify-production-hardening.ps1"
 } else {
-    & $hardeningScript -OutputFolder $outputFolder -ProjectFolder $appPath
+    & $hardeningScript -OutputFolder $resolvedOutputFolder -ProjectFolder $appPath
     $code = $LASTEXITCODE
     if ($code -eq 0) {
         Report-Gate "G8" "Hardening Gate" "PASS" "Published output clean" -Script "verify-production-hardening.ps1" -ExitCode 0

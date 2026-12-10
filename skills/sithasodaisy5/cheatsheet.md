@@ -66,7 +66,7 @@ Decision rules, not term definitions (see glossary.md for terms). Pick by what y
 
 `THEME_LIGHT`, `THEME_DARK`, `THEME_CUPCAKE`, `THEME_BUMBLEBEE`, `THEME_EMERALD`, `THEME_CORPORATE`, `THEME_SYNTHWAVE`, `THEME_RETRO`, `THEME_CYBERPUNK`, `THEME_VALENTINE`, `THEME_HALLOWEEN`, `THEME_GARDEN`, `THEME_FOREST`, `THEME_AQUA`, `THEME_LOFI`, `THEME_PASTEL`, `THEME_FANTASY`, `THEME_WIREFRAME`, `THEME_BLACK`, `THEME_LUXURY`, `THEME_DRACULA`, `THEME_CMYK`, `THEME_AUTUMN`, `THEME_BUSINESS`, `THEME_ACID`, `THEME_LEMONADE`, `THEME_NIGHT`, `THEME_COFFEE`, `THEME_WINTER`, `THEME_DIM`, `THEME_NORD`, `THEME_SUNSET`, `THEME_CARAMELLATTE`, `THEME_ABYSS`, `THEME_SILK`.
 
-Do not apply a theme (RULE-THEME-001); the host supplies `data-theme`. Detect dark mode: `app.IsDarkMode`.
+Apply: `app.SetTheme(THEME_NORD)`. Detect dark mode: `app.IsDarkMode`.
 
 ## Asset registration (SithasoDaisy5.b4j)
 
@@ -86,7 +86,7 @@ Whenever a Designer Key begins with `Raw`, the B4X code property is ALWAYS strip
 | `RawChildKeys` | `.ChildKeys` | `setChildKeys` | `speeddial.ChildKeys = "edit;delete;share"` |
 | `RawChildIcons` | `.ChildIcons` | `setChildIcons` | `speeddial.ChildIcons = "pencil;trash;share"` |
 | `RawImages` | `.Images` | `setImages` | `avatargroup.Images = "img1.jpg;img2.jpg"` |
-| `RawClasses` | `.Classes` | `setClasses` | `btn.Classes = "overflow-hidden"` |
+| `RawClasses` | `.Classes` | `setClasses` | `btn.Classes = "shadow-lg"` |
 | `RawStyles` | `.Styles` | `setStyles` | `btn.Styles = "z-index: 10;"` |
 | `RawAttributes` | `.Attributes` | `setAttributes` | `btn.Attributes = "data-test=cta"` |
 

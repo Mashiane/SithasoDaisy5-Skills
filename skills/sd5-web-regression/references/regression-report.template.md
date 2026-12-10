@@ -5,6 +5,13 @@
 - Change:
 - Decision: PASS | FAIL | OPEN
 
+<!-- regression-evidence-summary:v1 -->
+Decision: <receipt.verdict>
+Baseline: <receipt.baseline>
+Journeys: <id=status:classification; ...>
+Failures: introduced=<count>; fixed=<count>; pre_existing=<count>; unverified=<count>
+<!-- /regression-evidence-summary -->
+
 | Check | Scope | Result | Evidence |
 |---|---|---|---|
 | Acceptance tests | ... | PASS / FAIL / NOT RUN | path |

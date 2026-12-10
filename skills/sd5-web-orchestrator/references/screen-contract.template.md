@@ -34,21 +34,19 @@ description: Per-page contract template. Filled in Stage 0 of the orchestrator w
 
 ## Design Direction (from `creative-director.md`)
 
-- **Relationship to app system**: inherit | extend | redesign — <name the approved app route or source screen; redesign only when requested or approved>
-- **Routes considered** (new app direction only): <three short product-specific routes that differ in composition or other structural choices, not palette alone; otherwise link the inherited route>
-- **Chosen route and reason**: <recommended route and why it fits the product, audience, and task>
 - **Product / audience**: <who this is for and what context they are in>
 - **Visual thesis**: <one sentence: what this experience should feel like and why it fits the product>
 - **Character**: <three concrete adjectives>
-- **Hero moment**: <memorable first-view element or interaction that communicates value or makes the main task satisfying>
 - **Reference evidence**: <user-provided reference, named category, or original direction>
 - **Signature move**: <one restrained, repeatable visual detail specific to this product>
-- **Composition**: <focal point, supporting regions, and deliberate contrast in scale, color, shape, density, imagery, or surface>
 - **Hierarchy**: <page title, key content, primary action, supporting information>
-- **Visual direction**: <approved product-specific route and its visible composition; include a signature move or hero moment for a new product>
-- **Density**: Hero | Comfortable | High (DI-6), with a short reason tied to content and task
-- **Typography system**: <type roles and an available local, system, or loaded font; optional tracking or emphasis choices>
-- **Theme**: inherited host `html data-theme`; apps do not call `app.SetTheme` or write `data-theme` (RULE-THEME-001)
+- **Density**: Hero | Comfortable | High (DI-6)
+- **3 Design Dials Calibration** (from `design-craft-guide.md`):
+  - **Visual Density Dial [1-10]**: <e.g. 8 (Compact) | 5 (Balanced) | 2 (Spacious)> -> dictates padding/gap rhythm (`p-3 gap-3` vs `p-6 gap-6` vs `p-8 gap-8`)
+  - **Design Variance Dial [1-10]**: <e.g. 8 (Expressive Bento) | 5 (Modern split) | 2 (Formal symmetrical)> -> dictates layout composition & column rhythm
+  - **Motion Intensity Dial [1-10]**: <e.g. 7 (Tactile/Physical hover elevation + active click depression) | 2 (Subtle/Restrained)>
+- **Typography System & Google Font**: <e.g. Plus Jakarta Sans (`https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap`) with `tracking-tight font-extrabold` headings>
+- **Theme**: `app.THEME_<X>` (picked in Stage 3) or custom brand theme
 - **Colors**: Semantic tokens (`primary`, etc.) or custom hex colors (`#hex`) — hex colors are fully allowed across `.Color`, `.BackgroundColor`, `.Classes`, and `.Styles`
 - **Primary CTA color**: `primary` | custom hex/brand override
 - **Visual tokens**: <type roles + verified font, spacing rhythm, surface/border/shadow/radius>
@@ -56,9 +54,8 @@ description: Per-page contract template. Filled in Stage 0 of the orchestrator w
 - **Interaction tone**: <feedback, transitions, motion preference>
 - **Explicit exclusions**: <styles, patterns, or components that clash with product intent>
 - **Style tier** (design-tokens.md §14): ✅ Sanctioned | 🧪 Experimental (declare trade-offs) | ⛔ Unsupported (approximate + document)
-- **Channels used** (design-tokens.md §1.1): <tokens / .Classes / .Styles / gradient props / documented component color props>
-- **Page structure**: <`ARCH-<N>` if a pattern helps, or a short description of the task-specific regions>
-- **Distinctness check**: <what makes this product recognizable beyond its palette; for an existing app, how this screen remains coherent while fitting its specific task>
+- **Channels used** (design-tokens.md §1.1): <tokens / .Classes arbitrary / .Styles / gradient props / component color props / custom theme>
+- **Page architecture**: `ARCH-<N>` from `page-architectures.md`
 
 For a new screen or a visual redesign, complete the Creative Brief in [design-quality-playbook.md](../../sithasodaisy5/references/design-quality-playbook.md). For a bounded edit, inherit the established direction and record only intentional changes.
 

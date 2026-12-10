@@ -9,7 +9,7 @@ metadata:
 # SithasoDaisy5
 
 **Kind**: B4J/BANano UI framework (transpiles to JS) | **UI components**: 143 | **Support modules**: 20
-**Source**: [SithasoDaisy5 GitHub repository](https://github.com/Mashiane/SithasoDaisy5) (local checkout: `C:\b4j\workspace\0SithasoDaisy5`) | **Last refreshed**: 2026-11-10
+**Source**: [SithasoDaisy5 GitHub repository](https://github.com/Mashiane/SithasoDaisy5) (local checkout: `C:\b4j\workspace\0SithasoDaisy5`) | **Last refreshed**: 2026-11-02
 
 ## How to Use This Skill
 
@@ -17,17 +17,14 @@ metadata:
 - **With a component name** — ask `SDUI5Button` or `modal`; I read `components/<Name>.md` and answer props/events/setters/emitted-classes/usage.
 - **With a goal** — "build a login form", "make a dashboard"; I compose components per `patterns.md`.
 - **Browse** — "which components do X?" → I use the component index in [references/component-index.md](references/component-index.md).
-- **Need one section of a large doc?** Run `python scripts/component_sections.py <Name> --list`, then `--get "<section>"`. The compact [component summary](references/component-summary.json) has status, counts, and descriptions.
 
 For every new screen, or a screen whose visual direction is changing, consult:
-1. **[Design Craft Guide](references/design-craft-guide.md)** — Optional typography, surface, composition, accent, and interaction techniques; select only what supports the product's chosen visual route.
+1. **[Design Craft Guide](references/design-craft-guide.md)** — Mandatory typography pairings, surface elevation, glassmorphism, Bento grid composition, accent rarity, and micro-interactions.
 2. **[Layout Mechanics](references/layout-mechanics.md)** — The 3 Golden Layout Rules (Anti-Scrollbar, Boundary Container, and Column-Child Override), Dual-Mode Ergonomics, and Bento Grids.
 3. **[4-State UI Recipes](references/state-recipes.md)** — Copy-ready B4J patterns for Loading Skeletons, Populated, Illustrated Empty, and Error recovery states.
 4. **[Scenario Blueprints](chapters/)** — Canonical B4J layout recipes:
    [dashboards](chapters/ch01-dashboards.md), [interactive forms](chapters/ch02-interactive-forms.md), [navigation](chapters/ch03-navigation.md),
-   [feedback](chapters/ch04-feedback.md), [media cards](chapters/ch05-media-cards.md), [data display](chapters/ch06-data-display.md),
-   [recipe crosswalk](chapters/ch07-recipes.md).
-   The crosswalk adapts 20 DaisyUI MCP recipes into SDUI5 guidance with accessibility notes and provenance; it is not raw HTML.
+   [feedback](chapters/ch04-feedback.md), [media cards](chapters/ch05-media-cards.md), [data display](chapters/ch06-data-display.md).
 5. **[Design Quality Playbook](references/design-quality-playbook.md)** — The Creative Brief and rendered quality bar (G6 release gate). API conformance alone is not a visual-quality pass.
 6. **[Navigation & State](references/navigation-and-state.md)** — Page vs modal vs overlay, history and Back rules, state ownership by lifetime, and refresh behaviour. Consult whenever adding pages, dialogs, wizards, auth or onboarding flows.
 
@@ -48,7 +45,7 @@ Initialize(Callback, Name, EventName)   ' sets mCallBack/mName/mEventName, UI.In
 ParentID (property / setParentID)        ' attach point in the DOM
 AddComponent                             ' resolves "#ParentID" then calls DesignerCreateView internally — THE app-facing mount call
 DesignerCreateView(Target, Props)        ' INTERNAL — parse CustProps → push daisyUI classes via UI.AddClassDT/AddColorDT/AddRoundedDT/AddShadowDT → append [BANCLEAN]<tag id="{name}">… → UI.OnEvent. Never call from app code.
-setX(value) / getX                       ' B4J property accessors — assign with x.X = value (never .setX(...) or .SetX(...))
+setX(value) / getX                       ' live DOM mutation via UI.*ByID("{name}_child")
 Remove()                                 ' mElement.remove + BANano.SetMeToNull
 ```
 
@@ -57,28 +54,27 @@ Remove()                                 ' mElement.remove + BANano.SetMeToNull
 Dim x As SDUI5X
 x.Initialize(Me, "x", "x")
 x.ParentID = "host"
-x.Text = "..."                 ' assign single-argument properties with = before and after AddComponent
+x.Text = "..."                 ' properties before AddComponent are baked in via CustProps
 BANano.Await(x.AddComponent)   ' DesignerCreateView runs internally
 ```
-Setters after `AddComponent` mutate the live DOM via the same `.Property = value` assignment (reserve `obj.Method(...)` strictly for multi-argument setters and action/data methods). Wire events as `Sub x_click(e As BANanoEvent)`
+Setters after `AddComponent` mutate the live DOM. Wire events as `Sub x_click(e As BANanoEvent)`
 (handler = `${mEventName}_<event>`). Never call `DesignerCreateView` from app code.
 
 ### The Three Layers
 
 1. **modSD5.bas** — static helpers (`CStr`, `CInt`, `CleanID`, `Val`, `PadRight`), `ColorMap`, `Months`/`Days`/`Countries`/`Languages`, global `#if css` (scrollbar-gutter, `.input-group`, `.flatpickr-wrapper`).
 2. **UIShared (external, `C:\b4j\shared\UIShared`)** — the DOM engine every component holds as `Public UI As UIShared`. All `UI.AddClassDT/BuildExClass/SetColor/OnEvent/LoadAssetsOnDemand` route here. Single source of truth for class/style/attr assembly.
-3. **SDUI5App.bas** — app shell: `#body`, loader, color/month/day maps, online/offline and dark-mode listeners, toasts, Swal wrappers, drawer helpers, and 35+ daisyUI theme constants.
-   Theme application is host-owned: `html data-theme=` is set by the page/user, never by app code (RULE-THEME-001).
-   `UsesX` lazy-loaders (`UsesWebCharts`, `UsesPocketBase`, `UsesExcel`, `UsesQuill`, `UsesLeaflet`, `UsesDatePicker`, `UsesKanBan`, `UsesSignaturePad`, `UsesQRCode`, `UsesVideoAudioPlayer`, `UsesOfficeRibbon`, ...) call `UI.LoadAssetsOnDemand`.
+3. **SDUI5App.bas** — app shell. Initializes `#body`, loader, color/month/day maps, online/offline and dark-mode listeners, toast (`SDUI5MDToast`), Swal wrappers, drawer helpers, theme application (`html data-theme=`), and 35+ daisyUI theme constants.
+   `UsesX` lazy-loaders (`UsesPocketBase`, `UsesExcel`, `UsesQuill`, `UsesLeaflet`, `UsesDatePicker`, `UsesKanBan`, `UsesSignaturePad`, `UsesQRCode`, `UsesVideoAudioPlayer`, `UsesOfficeRibbon`, ...) call `UI.LoadAssetsOnDemand`.
 
 ### Styling Strategy
 
 Output uses daisyUI component classes (`btn`, `card`, `modal`, `alert`, `tabs`, `menu`, `drawer`, `badge`, `stats`, `timeline`, `hero`, `navbar`, `carousel`, `skeleton`, `tooltip`, ...), Tailwind utilities, and responsive prefixes (`lg:`/`md:`/`sm:`/`xl:`).
-Designer properties and the `CustProps` map provide the framework defaults, not a styling ceiling. Use `.Classes`, `.Styles`, and app-level custom CSS as needed to realize the approved visual direction. Custom CSS is appropriate for reusable tokens, selectors, pseudo-states, media queries, keyframes, and effects that are awkward or impossible to express as utility classes. Keep the implementation source-backed and B4J/BANano-based; do not emit raw HTML.
+All classes are generated from B4J designer properties and the `CustProps` map. No custom CSS.
 
 #### Styling rules (canonical)
 
-Use designer properties for documented component behavior; use `.Classes` for daisyUI/Tailwind utilities including color, typography, surfaces, borders, responsive variants, layout, and motion. Use `.Styles` for direct CSS declarations and app-level custom CSS for reusable or selector-based styling.
+Use designer properties first; reserve `.Classes` for responsive, animation and flex/grid tokens.
 Size and elevation values are suffix-only because the framework prepends the utility prefix.
 
 | Property | Correct values | Never |
@@ -89,22 +85,16 @@ Size and elevation values are suffix-only because the framework prepends the uti
 | `Rounded` | `"box"`, `"lg"`, `"rounded-full"` | `"rounded-box"` |
 
 Full rule: [RULE-PROP-001 and RULE-PROP-002](references/rules-enforcer.md#rule-prop-001).
-Assign `.Classes`, `.Styles`, `.Attributes` in B4J code (never `Raw*`).
-Base spacing/positioning use compact DSL strings (`MarginAXYTBLR = "b=4"`, `Position = "t=0; r=0"`):
-see [base-properties-dsl.md](references/base-properties-dsl.md).
-Never call capital `Set*` or lowercase single-argument `set*` methods; assign `.Property = value` (use method syntax only for multi-argument setters and action methods like `SetDataSetColors(ds, colors)` or `AddDataSet(...)`).
+Never call capital `Set*` methods; assign `.Property = value`.
 `SDUI5Button` uses `.Shape`, not `.Rounded`.
 
 ### Theming
 
-Theme selection is host-owned: the page or user sets `html data-theme=`. Apps must not activate a theme; use semantic tokens so the app works under any active theme.
-Rule: [RULE-THEME-001](references/rules-enforcer.md#rule-theme-001). Theme constants (`THEME_*`) exist for reference only; do not apply one.
-Colors: `COLOR_PRIMARY/SECONDARY/ACCENT/NEUTRAL/INFO/SUCCESS/WARNING/ERROR/GHOST` plus palette (`COLOR_EMERALD`, `COLOR_SKY`, `COLOR_ROSE`, …) with `INTENSITY_50…900`.
-Color properties are component-specific; use the exact Designer Properties list and [color channel guide](references/design-tokens.md#11-color-channels) before assigning a value.
+`app.SetTheme("dark")` → sets `html data-theme=`. 35+ themes defined as constants in SDUI5App (`THEME_LIGHT`, `THEME_DARK`, `THEME_CUPCAKE`, `THEME_SYNTHWAVE`, `THEME_DRACULA`, `THEME_NORD`, `THEME_ABYSS`, `THEME_SILK`, …). Colors: `COLOR_PRIMARY/SECONDARY/ACCENT/NEUTRAL/INFO/SUCCESS/WARNING/ERROR/GHOST` + palette (`COLOR_EMERALD`, `COLOR_SKY`, `COLOR_ROSE`, …) with intensities `INTENSITY_50…900`. **Color properties are component-specific**; use the exact Designer Properties list and [color channel guide](references/design-tokens.md#11-color-channels) before assigning a value.
 
 ### Asset Registration
 
-External JS/CSS lives in `Files/` (251 assets) and is registered in `SithasoDaisy5.b4j` via `BANano.Header.AddJavascriptFile[ForLater]` / `AddCSSFile[ForLater]`. "For later" = lazy via the matching `UsesX` call in SDUI5App at runtime.
+External JS/CSS lives in `Files/` (252 assets) and is registered in `SithasoDaisy5.b4j` via `BANano.Header.AddJavascriptFile[ForLater]` / `AddCSSFile[ForLater]`. "For later" = lazy via the matching `UsesX` call in SDUI5App at runtime.
 
 ### Icon & Image Asset References (STRICT)
 
@@ -158,7 +148,6 @@ Before composing, audit [component-default-setters.md](references/component-defa
 - placeholder options in `SDUI5Select` and `SDUI5RadioGroup`.
 
 Full rule: [RULE-DEFAULTS-001](references/rules-enforcer.md#rule-defaults-001).
-Silent text/structure defaults (Card "Card Content", Divider "Divider", Tabs "<Tab> Content", FieldSet 320px, Timeline joins off, soft alerts): [component-default-traps.md](references/component-default-traps.md).
 Container-context overrides: [context-aware-defaults.md](references/context-aware-defaults.md).
 
 ## Component Index
@@ -172,7 +161,7 @@ Load it only when discovering or comparing components; per-component API files s
 | SDUI5Container | 40 | 0 | page host, sections |
 | SDUI5Row | 38 | 0 | 12-column grid |
 | SDUI5Column | 44 | 0 | grid cell |
-| SDUI5Card | 47 | 1 | content surface |
+| SDUI5Card | 47 | 0 | content surface |
 | SDUI5Button | 74 | 1 | actions |
 | SDUI5Text | 46 | 6 | headings and copy |
 | SDUI5TextBox | 66 | 7 | text input |
@@ -191,9 +180,6 @@ Everything else: [component-index.md](references/component-index.md).
 - [cheatsheet.md](cheatsheet.md) — decision rules: pick component X when Y, color/size constants, theme list, asset registration
 - [glossary.md](glossary.md) — UIShared API surface, BANano transpile terms, CustProps, DesignerProperty
 - [references/component-index.md](references/component-index.md) — full inventory: 143 UI classes, 20 support modules, prop-to-component topic index (on demand)
-- [references/base-properties-dsl.md](references/base-properties-dsl.md) — base designer properties (PositionStyle, Position, Margin/PaddingAXYTBLR, Classes, Styles, Attributes), compact DSL syntax, and Raw* code mapping
-- [references/external-source-protocol.md](references/external-source-protocol.md) — upstream docs precedence, citations, and conflict rules
-- [references/framework-drift.md](references/framework-drift.md) — detect, classify, and refresh registry/provenance drift
 - [references/operating-principles.md](references/operating-principles.md) — canonical 7 truth-and-accuracy rules
 - [references/app-scaffolds.md](references/app-scaffolds.md) — app shell templates (§1a `.b4j` + §1b Files bundle)
 - [references/design-intelligence.md](references/design-intelligence.md) — framework-agnostic decision doctrine (DI-*): hierarchy, density, disclosure, ergonomics, anti-cargo-cult; shared-source with B4XDaisyUIKit-Skills
@@ -203,7 +189,6 @@ Everything else: [component-index.md](references/component-index.md).
 - [references/file-registry.b4j](references/file-registry.b4j) — matching `FileN=`/`FileGroupN=`/`NumberOfFiles` block
 - [references/component-manifest.md](references/component-manifest.md) — generated inventory of registered UI/support modules + demo evidence (authority for demo-backed status)
 - [references/component-provenance.json](references/component-provenance.json) — generated per-component provenance: source sha256, registry status, member lists, demo pages (authority for checksums/member lists; regen via `sd5-web-verify/scripts/generate_provenance.py`)
-- [references/component-summary.json](references/component-summary.json) — compact per-component status, counts, emitted classes, demo pages, and Core Idea description (generated by `scripts/component_summary.py`).
 - [references/banano-essentials.md](references/banano-essentials.md) — distilled BANano substrate facts (AppStart/BANano_Ready, ForLater assets, PWA) with page citations to `BANanoEssentialsV1.09.pdf`
 - [references/framework-internals.md](references/framework-internals.md) — read-only wrapper mechanics: .b4xlib build, SDUI5Button-traced anatomy, UIShared engine, UsesX bundles, daisyUI upstream mapping, gap protocol
 - [references/daisyui-mapping.md](references/daisyui-mapping.md) — study-to-wrapper record: name mapping, class-verification protocol with worked samples, upstream-skill observations

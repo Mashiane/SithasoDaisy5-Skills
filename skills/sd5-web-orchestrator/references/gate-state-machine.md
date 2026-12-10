@@ -7,21 +7,16 @@ This is the delivery contract for prompt-to-app work. It adapts the B4XDaisyUIKi
 | `REQUESTED → PLANNED` | plan | `sd5-application-planner` | `.agent/PLAN.md` and classified prompt requirements |
 | `PLANNED → CONTRACTED` | G0 requirements | planner + validator | contracts pass `validate-contracts.py --app-folder <AppFolder> --write-index`; `contract.index.json` written; critical REQ IDs have TEST IDs |
 | `CONTRACTED → BOOTSTRAPPED` | G1 architecture | `sd5-project-bootstrap` | `.b4j` module/file counts, registered page files, startup reaches `pgIndex` and requested page |
-| `BOOTSTRAPPED → IMPLEMENTED` | G2 feature slice | `sd5-feature-engineer` + `sithasodaisy5` | each requested requirement traces through screen/component/code; APIs verified against source/reference/demo; every inventory row provenance-checked (manifest + provenance lists + date) |
+| `BOOTSTRAPPED → IMPLEMENTED` | G2 feature slice | `sd5-feature-engineer` + `sithasodaisy5` | `.agent/IMPLEMENTATION-MANIFEST.json` is digest-bound; contracted screen modules exist; every contracted component has provenance/member verification and code evidence |
 | `IMPLEMENTED → STATIC_VERIFIED` | G3 source integrity | `sd5-web-verify` | pre-scan, registry coverage, lifecycle and conformance logs pass |
 | `STATIC_VERIFIED → BUILT` | G4 compilation | `build-banano-app.ps1` | B4JBuilder exit 0 + fresh BANano `index.html`/`scripts/app.js` + success marker; `BUILD-<stamp>.md` written; `Publish` path lands in the Laragon app folder |
 | `BUILT → RUNTIME_VERIFIED` | G5 browser runtime | build-watch/browser | app loads; no console/resource errors; contracted page, title, theme and content render |
-| `RUNTIME_VERIFIED → UX_VERIFIED` | G6 UX/design quality/accessibility | desktop + phone captures + UX review | every contracted screen has desktop and phone renders; each viewport passes the scored design gate, accessibility review, and has no release-blocking findings |
-| `UX_VERIFIED → REGRESSION_VERIFIED` | G7 regression | `sd5-web-regression` | changed and impacted checks pass; baseline failures are separately listed |
+| `RUNTIME_VERIFIED → UX_VERIFIED` | G6 UX/design quality/accessibility | desktop + phone captures + structured UX receipt | `ux-review/UX-EVIDENCE.json` is current-digest-bound, has reviewer identity/role, APPROVED verdict, and SHA-256 screenshots for desktop and phone |
+| `UX_VERIFIED → REGRESSION_VERIFIED` | G7 regression | `sd5-web-regression` | `.agent/REGRESSION.json` is current-digest-bound; changed journeys pass; introduced/unverified failures are empty; Markdown and JSON reports agree |
 | `REGRESSION_VERIFIED → RELEASE_CANDIDATE` | — (bundling) | orchestrator | G0–G7 evidence collected into the app folder |
 | `RELEASE_CANDIDATE → DELIVERED` | G8 evidence | orchestrator + `verify-production-hardening.ps1` | hardening PASS on published output + `check-delivery.ps1` exits 0 against `.agent/DELIVERY.json` (G0-G8 all PASS, digest matches current source) |
 
 ## Gate status vocabulary
-
-Before attempting tool-dependent gates, run `tools/preflight.ps1 -Json`.
-The preflight record names resolved tools and missing prerequisites. It does not
-close G4, G5, G6 or G8; only the corresponding gate evidence may change a gate
-from `BLOCKED` or `NOT RUN` to `PASS`.
 
 - `PASS`: the required artifact or behavior was checked and evidence is recorded.
 - `FAIL`: a check ran and its acceptance condition did not pass.
@@ -117,7 +112,8 @@ PASS). Bootstrap writes `FinanceDashboard.b4j` + `pgIndex` + page → G1.
 Feature-engineer composes Container/Text/Progress per contract → G2. Pre-scan
 CLEAN + conformance PASS → STATIC-VERIFIED (G3). B4J compile exit 0 + BANano
 transpile → BUILT (G4, `.agent/build/BUILD-20261010-030936.md`). BUILD-WATCH:
-no JS errors, no failed loads, title OK (warning: no data-theme is expected — the theme is host-supplied; `#financePage` id) → RUNTIME-VERIFIED (G5). Mobile screenshot captured;
+no JS errors, no failed loads, title OK (2 warnings: no data-theme,
+`#financePage` id) → RUNTIME-VERIFIED (G5). Mobile screenshot captured;
 human UX pass open → G6 pending. Regression: greenfield smoke path → G7.
 Bundle + per-gate status → DELIVERED (G8) once G6 closes.
 

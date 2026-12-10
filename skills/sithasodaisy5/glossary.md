@@ -52,7 +52,7 @@ Terms, engine API, and framework vocabulary. `(C = component, S = shell/static)`
 
 ## Theming & assets
 
-- **data-theme** — daisyUI theme attribute on `<html>`, set by the host page/user; apps must not call `app.SetTheme` (RULE-THEME-001).
+- **data-theme** — daisyUI theme attribute on `<html>`; set via `app.SetTheme(name)`.
 - **UsesX** — `SDUI5App` lazy-loader subs. Core set: `UsesPocketBase`, `UsesExcel`, `UsesQuill`,
   `UsesLeaflet`, `UsesDatePicker`, `UsesKanBan`, `UsesSignaturePad`, `UsesQRCode`, `UsesBarCodeReader`,
   `UsesDropZone`, `UsesVideoAudioPlayer`, `UsesOfficeRibbon`, `UsesCode`, `UsesMarkDownEditor`,

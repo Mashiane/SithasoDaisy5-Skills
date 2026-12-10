@@ -21,7 +21,6 @@ This skill handles project and page wiring. For visual composition read `../sith
 2. **Choose the smallest useful shell.** Decide which shell, routes, pages, components, assets, and optional dependencies the request needs. The demo app is a rich example, not a copy target.
 3. **Create or update project wiring.**
    - Keep B4J metadata and the embedded main entry in the `.b4j` file.
-   - Keep the `.b4j` metadata block contiguous through `@EndOfDesignText@`; do not insert blank lines inside the numbered `FileN` / `FileGroupN` entries.
    - Register each new page in `ModuleN=` and keep `NumberOfModules` consistent.
    - Preserve required library references from the scaffold or existing app.
    - Do not invent a separate `Main.bas` when the project uses the embedded entry point.
@@ -39,9 +38,6 @@ This skill handles project and page wiring. For visual composition read `../sith
    - Confirm every class and API in its component reference and `.bas` source.
    - Use a demo page to confirm instantiation, property assignment, event wiring, and mount points.
    - Await each `AddComponent` before mounting a child into its DOM node.
-   - If a component is read by a separate event handler or helper, declare it at module scope and initialize that same field. Do not initialize a local variable and then read a similarly named field in the handler.
-   - Set component properties that define initial content (for example `SDUI5Select.Options` and `Value`) before `AddComponent`; after building, confirm dynamic option changes in the browser if you use `AddOption`.
-   - For a component Boolean property derived from a comparison, compute a local Boolean with an `If` block and assign that variable. Do not inline a comparison in the property assignment: a generated app exposed `HasAddnew = (role = "Manager")` as a JavaScript assignment and changed app state on every redraw.
    - Propagate async work through every call level: if a helper awaits, call it as `BANano.Await(HelperSub)`.
    - `Show` must await each `Build*` helper; `pgIndex.Initialize` must await the first page's `Show`.
 7. **Wire files and optional libraries.**
@@ -54,7 +50,6 @@ This skill handles project and page wiring. For visual composition read `../sith
    - Component APIs are source-backed; asset and loader references are valid.
    - Run the applicable `sd5-web-verify` static gates.
    - For a runnable app, also run `build-banano-app.ps1` and record B4JBuilder and BANano outcomes.
-   - After serving the published folder, run the build-stage browser check and inspect the page at its Laragon URL. Confirm expected content and controls are present and check the browser console; a successful compile or HTTP 200 alone does not prove the app works.
    - Report build and runtime verification separately; a successful static scan does not prove either.
 
 ## Evidence rules

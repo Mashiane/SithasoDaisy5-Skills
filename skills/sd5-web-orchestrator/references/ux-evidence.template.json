@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceDigest": {
+    "algorithm": "sha256",
+    "hash": "<current source digest>"
+  },
+  "verdict": "APPROVED",
+  "review": {
+    "reviewer": "<reviewer name or stable agent id>",
+    "role": "human",
+    "method": "same-size desktop and phone comparison",
+    "approvedAt": "2026-12-10"
+  },
+  "screens": [
+    {
+      "id": "SCREEN-001",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 900,
+      "file": "ux-review/screens/example-desktop.png",
+      "sha256": "<sha256>"
+    },
+    {
+      "id": "SCREEN-001",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "file": "ux-review/screens/example-phone.png",
+      "sha256": "<sha256>"
+    }
+  ]
+}

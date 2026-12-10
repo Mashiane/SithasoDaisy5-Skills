@@ -14,10 +14,7 @@ Sub BuildModernTopNav(ParentID As String, PageTitle As String)
     Dim navbar As SDUI5NavBar
     navbar.Initialize(Me, "mainNav", "mainNav")
     navbar.ParentID = ParentID
-    navbar.PositionStyle = "sticky"
-    navbar.Position = "t=0"
-    navbar.PaddingAXYTBLR = "x=4; y=3"
-    navbar.Classes = "z-40 bg-base-100/80 backdrop-blur-md border-b border-base-200/80 lg:px-8"
+    navbar.Classes = "sticky top-0 z-40 bg-base-100/80 backdrop-blur-md border-b border-base-200/80 px-4 lg:px-8 py-3"
     BANano.Await(navbar.AddComponent)
 
     ' Left Brand / Title slot

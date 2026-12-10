@@ -233,8 +233,8 @@ Version=10
 
 ### RULE-CODE-003 — L4 — Use the Component's Color Contract
 
-**What**: `.Color` is component-specific, and hex values are supported color inputs through the framework's color handling. `UIShared.FixColor` converts `#hex` to an arbitrary Tailwind class (with button/badge colors mapped to background utilities). Use semantic values when you want the named daisyUI variant; check the component setter/reference to confirm which element/property `.Color` affects.
-Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers also transform values through `UIShared.FixColor`. That helper does not convert `rgb(...)`/`rgba(...)` into valid arbitrary-class syntax; use `.Styles` or custom CSS for those CSS color forms.
+**What**: `.Color` is component-specific. When its designer list enumerates semantic daisyUI variants, use one of those values (for example `SDUI5Button.Color = "primary"`). Do not pass hex/rgb to a variant property unless its component reference explicitly supports CSS colors.
+Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers transform values through `UIShared.FixColor`. That helper wraps `#hex` as an arbitrary Tailwind class but does not convert `rgb(...)`/`rgba(...)` into valid arbitrary-class syntax. Use documented raw CSS properties or `.Styles` for CSS color values.
 **Source**: framework component setters and `UIShared.FixColor`; see `design-tokens.md` §1.1.
 
 ### RULE-CODE-004 — L4 — Width/Height Use Units/Tokens, Not Bare Numbers
@@ -248,14 +248,11 @@ Shared `BackgroundColor`/`TextColor`/`BorderColor` helpers also transform values
 ### RULE-PROP-001 — L4 — Property-First Styling
 
 **What**: If a component exposes a designer property for layout, spacing, dimension, elevation, or positioning, assign it via that property.
-App code assigns `.Classes`, `.Styles`, `.Attributes` — never `RawClasses`, `RawStyles`, `RawAttributes` (which only exist as designer property keys, while classes expose `setClasses`, `setStyles`, `setAttributes`).
-Spacing and positioning properties use compact DSL strings (`MarginAXYTBLR = "b=4"`, `Position = "t=0; r=0"`), with question marks optional for unassigned sides. See [base-properties-dsl.md](base-properties-dsl.md).
 Never put static, unprefixed `m-*`, `p-*`, `w-*`, `h-*`, `shadow-*`, `rounded-*`, `relative`, or `absolute` tokens into `.Classes`.
-Never call capital `Set*` or lowercase single-argument `set*` setter methods on properties. For example, use `cardItem.Title = "..."`, `Chart.Title = "Line"` or `Chart.DrawValues = False`.
-Only call multi-argument methods and action/data methods such as `SetDataSetColors(ds, colors)`, `SetExtraOffsets(l, t, r, b)`, `AddDataSet(...)`, `BeginUpdate` and `EndUpdate`.
+Never call capital `Set*` methods on designer properties (`SetPosition`, `SetMarginAXYTBLR`, ...); use `.Property = value`.
 Reserve `.Classes` for responsive overrides (`md:*`), transitions/animations, flex/grid child tokens (`flex-1`, `grow`, `shrink-0`), and unmanaged visual utilities (`overflow-hidden`, `backdrop-blur-*`).
 **Why**: Property setters drive the framework's class/style assembly; leaking them into `.Classes` duplicates or bypasses that contract.
-**Source**: `pre-scan.ps1` property-first check; `references/base-properties-dsl.md`.
+**Source**: `pre-scan.ps1` property-first check.
 
 <a id="rule-prop-002"></a>
 ### RULE-PROP-002 — L4 — Suffix-Only Size and Elevation Values
@@ -273,30 +270,6 @@ Reserve `.Classes` for responsive overrides (`md:*`), transitions/animations, fl
 At minimum, check full-width sizing in columns, border, surface color, direction, and placeholder options.
 **Why**: Designer defaults are tuned for standalone canvas drops; they frequently contradict responsive or prompt-specific layouts.
 **Source**: `component-default-setters.md`, `context-aware-defaults.md`.
-
-<a id="rule-theme-001"></a>
-### RULE-THEME-001 — L2 — No App-Level Theme
-
-**What**: Do not call `app.SetTheme(...)`, do not write `data-theme` on `<html>`, and do not otherwise activate a theme from app code. The host page or user supplies the theme.
-**Why**: An app-level theme overrides the user's choice and makes the app non-portable; components must render correctly under any active theme.
-**Correct**: Build with semantic tokens (`primary`, `base-100`, `base-content`, …) and verify under the host theme. A theme switcher is a user control, not an app default.
-**Source**: `design-tokens.md` §6, `negative-knowledge.md` NEG-038.
-
-<a id="rule-table-001"></a>
-### RULE-TABLE-001 — L4 — Add table columns after AddComponent
-
-**What**: Call `AddColumn` / `AddColumn*` only after `BANano.Await(table.AddComponent)`.
-**Why**: Column methods append `<th>`/`<td>` immediately; before the table exists the append is silently swallowed, so rows render with no headers or column cells.
-**Correct**: Initialize → set properties → `AddComponent` → `AddColumn*` → `SetItems`.
-**Source**: `components/SDUI5Table.md`, `negative-knowledge.md` NEG-052.
-
-<a id="rule-modal-001"></a>
-### RULE-MODAL-001 — L4 — Modal body, actions, and colours
-
-**What**: Set `.Html` for body copy; implement `<modal>_<action>_click` handlers that call `Close`; use `neutral`/`success`/`error` with `*-content` text tokens; cap the box to the viewport on small screens.
-**Why**: `.Html` is empty by default, `CancelColor` defaults to `gray` (no daisyUI background), white on `bg-success` measures 1.96:1, and `setWidth` fixes `max-width` so the box clips on phones.
-**Correct**: Verify body text renders, Cancel closes the dialog, action contrast is >= 4.5:1, and `box.right <= innerWidth` at 390px.
-**Source**: NEG-053, NEG-054, `components/SDUI5Modal.md`.
 
 <a id="rule-asset-001"></a>
 ### RULE-ASSET-001 — L4 — Local Icon and Image Paths

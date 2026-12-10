@@ -17,12 +17,14 @@ Protect existing app behavior with a recorded baseline, explicit impact scope, t
 3. Create `.agent/impact-analysis.md` from [the template](references/impact-analysis.template.md). Map each impacted journey and contract requirement to the narrowest meaningful check. Widen scope when a shared module, component loader, theme, shell, or routing convention changes.
 4. Reproduce a reported defect when practical, then make the scoped change. Never "fix" the baseline record by overwriting prior failures.
 5. Run checks for the changed feature and impacted pages, then project wiring, `sd5-web-verify` pre-scan/conformance, build, browser runtime, and visual capture according to what the environment supports. State `NOT RUN` or `BLOCKED` with the exact reason when unavailable.
-6. Write `.agent/REGRESSION.md` using the template. Separate newly introduced failures, fixed failures, and pre-existing failures. A critical journey, G3 static gate, build, or runtime failure blocks release. Missing environment evidence means the corresponding gate remains open, not pass.
-
-## Review discipline
-
-Before merge, run the five-axis review in [review-checklist.md](references/review-checklist.md).
-Record the verdict and findings in `.agent/REVIEW.md`. A Critical or Required finding keeps the change open.
+6. Write `.agent/REGRESSION.json` from `references/regression-evidence.template.json` and `.agent/REGRESSION.md` using the Markdown template.
+Both must agree. The JSON receipt must contain the source digest, baseline/revision, direct/dependent/transitive scope,
+journey status, evidence paths, and separate introduced/fixed/pre-existing/unverified failure arrays. Copy the
+`regression-evidence-summary:v1` block into the Markdown report and replace its placeholders with values from the
+receipt; G7 rejects a missing, stale, or mismatched summary. Every journey evidence entry must resolve to an existing
+file inside the app folder.
+A critical journey, G3 static gate, build, or runtime failure blocks release.
+Missing environment evidence means the corresponding gate remains open, not pass.
 
 ## Risk-based scope
 

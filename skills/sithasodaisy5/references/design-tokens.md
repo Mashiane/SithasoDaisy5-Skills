@@ -7,7 +7,7 @@ description: SithasoDaisy5 design token vocabulary — common semantic colors, s
 
 The vocabulary of common values for `SDUI5*` properties. Prefer semantic theme tokens for ordinary UI colors, but treat every color property as component-specific: inspect its Designer Properties list and source behavior before choosing a value. A property called `Color` is not a universal API contract.
 
-> **Hex Colors Policy**: Hex colors (`#hex`, `#RRGGBB`) are supported color inputs, including `.Color` and the shared background/text/border color channels. `UIShared.FixColor` converts them to Tailwind arbitrary-value classes (for example `bg-[#1e293b]`); component setters determine which element/property receives that color. Semantic tokens remain preferable for theme-adaptive roles, but hex colors are valid for brand palettes, data visualizations, and bespoke art direction.
+> **Hex Colors Policy**: Hex colors (`#hex`, `#RRGGBB`) are **fully supported and allowed across all components**. They are converted cleanly by `UIShared.FixColor` into Tailwind arbitrary classes (e.g. `bg-[#1e293b]`, `text-[#3b82f6]`), inline `.Styles`, or component color properties. While semantic tokens (`primary`, `secondary`, `accent`, etc.) remain recommended when multi-theme switching is desired, hex colors are completely valid and never banned when implementing custom brand palettes, data visualization charts, or bespoke art direction.
 
 ---
 
@@ -38,13 +38,13 @@ Use semantic tokens for theme-aware UI. The property list in each component refe
 
 | Channel | Meaning and value rule |
 |---|---|---|
-| `.Color` | Hex colors are supported color inputs; semantic values create named daisyUI variants when the component supports them. `UIShared.FixColor` converts supported hex input to an arbitrary-value class (for example, button hex colors become a background utility). The effect still depends on the component setter: `.Color` may target a root element, nested control, HTML attribute, or CSS text color. Check the component reference/setter to confirm the target and use semantic tokens when the named variant is desired. |
+| `.Color` | Component-dependent. For designer properties with an explicit semantic `List` (e.g. `SDUI5Button.Color`), select only from that list; these values usually create a component variant class such as `btn-primary`. Other components use `.Color` differently (nested control, HTML `color` attribute, or CSS text color). Never assume hex/rgb or a semantic token is valid without checking that component's reference and setter. |
 | `.BackgroundColor`, `.TextColor`, `.BorderColor` | On shared color-helper components, these become `bg-*`, `text-*`, and `border-*` classes through `UIShared.FixColor`. DaisyUI semantic tokens, base tokens, known `ColorMap` values, and `#hex` values are transformed according to that helper. Hex becomes an arbitrary-value class such as `bg-[#1a2b3c]`; ensure the project’s Tailwind runtime/build supports the generated class. |
 | Other `*Color` properties | Component-specific. Some accept semantic tokens; others are literal CSS color strings, feed a JavaScript library, set an SVG/style value, or describe a chart/gradient channel. Follow the component reference and its implementation; do not generalize from the property name. |
 | `.Classes` | Tailwind/daisyUI classes, including semantic classes and supported arbitrary values such as `bg-[#FF6B35]`. Prefer theme tokens where the color should follow theme changes. |
 | `.Styles` / `.RawStyles` | Inline CSS declarations for one-off CSS values. Use this when the target property accepts CSS syntax and a component color helper cannot express the value. |
 | `.Attributes` / `.RawAttributes` | HTML attributes, not a general-purpose CSS color channel. Use only when the target component/library reads that attribute. |
-| Theme palettes | Theme selection is **host-owned**. Do not call `app.SetTheme` or write `data-theme`; use semantic tokens so any active theme applies. Brand hex belongs in accents via `.Classes`/`.Styles`, not a per-app theme (RULE-THEME-001). |
+| Theme palettes | Use `THEME_*` constants for built-in themes; define a custom palette with daisyUI CSS variables in the stylesheet and apply it with `app.SetTheme("<custom>")`. This is the preferred home for brand hex so the app can re-theme as a whole. |
 
 `UIShared.FixColor` has specific conversion behavior: semantic values receive the requested class prefix; `#hex` is wrapped as a Tailwind arbitrary-value class; palette names may be resolved through `ColorMap`. It does not turn CSS `rgb(...)`, `rgba(...)`, or `var(...)` strings into valid Tailwind arbitrary syntax. Use a component's documented raw CSS property or `.Styles` for those CSS values. `none` is a no-color sentinel only where that component documents it; an empty value is usually the safer way to leave an optional color unset.
 
@@ -162,18 +162,21 @@ Official daisyUI 5 card classes only — **`glass` is NOT a card class**. Froste
 **BAD**: numeric pixel values (`.Width = 320`)
 **GOOD**: `.Width = "full"` or compute from the parent
 
-If you need a specific supported size, use the component's `.Width` property. Reserve `.Classes` for constraints and responsive or visual utilities:
+If you need a specific pixel size, use the **Tailwind utility class** via `.Classes`:
 
 ```b4j
-btn.Width = "80"  ' 320px; confirm this token in the component's designer list
-btn.Classes = "max-w-sm min-w-32"
+btn.Classes = "w-80 max-w-sm min-w-32"  ' 320px / max-content-24rem / min-128px
 ```
 
 ---
 
 ## 6. Theme Tokens (35+ available)
 
-Themes are global and **host-owned**: the page or user sets `html data-theme=`. Apps must not call `app.SetTheme` (RULE-THEME-001); use semantic tokens so the app re-themes with the host. The constants below are reference-only.
+Themes are global; switching one updates `html data-theme=` and re-themes every component.
+
+```b4j
+app.SetTheme(app.THEME_NORD)   ' apply theme
+```
 
 Available constants (from `SDUI5App`):
 
@@ -184,9 +187,9 @@ Available constants (from `SDUI5App`):
 | **Colorful** | `THEME_LUXURY`, `THEME_CMYK`, `THEME_VALENTINE`, `THEME_HALLOWEEN`, `THEME_GARDEN`, `THEME_FOREST`, `THEME_AQUA`, `THEME_LOFI`, `THEME_PASTEL`, `THEME_FANTASY`, `THEME_WIREFRAME`, `THEME_BLACK`, `THEME_BUSINESS`, `THEME_ACID`, `THEME_LEMONADE`, `THEME_RETRO`, `THEME_CYBERPUNK`, `THEME_AUTUMN`, `THEME_SUNSET`, `THEME_WINTER` |
 | **Functional** | `THEME_SILK` |
 
-Source of truth: `SDUI5App.bas` `THEME_*` constants (34 — the full daisyUI 5 built-in set). **No GHOSTWIRE/CARNIVAL in the framework** — earlier skill drafts invented them; do not use. The framework setter exists, but generated apps must not call `app.SetTheme`; the host supplies the theme. Class-based theming also exists: `app.AddTheme(themeName, classes)` + `app.ApplyTheme(themeName, items)` add Tailwind/daisy classes to named elements.
+Source of truth: `SDUI5App.bas` `THEME_*` constants (34 — the full daisyUI 5 built-in set). **No GHOSTWIRE/CARNIVAL in the framework** — earlier skill drafts invented them; do not use. `app.SetTheme(s)` sets `html data-theme` and accepts **any** daisyUI theme string defined in the stylesheet — including a custom one. Class-based theming also exists: `app.AddTheme(themeName, classes)` + `app.ApplyTheme(themeName, items)` add Tailwind/daisy classes to named elements.
 
-**Anti-pattern**: an app-level theme, including `app.SetTheme(...)` or a hardcoded `data-theme`. The host owns theme switching; the app must simply work under whatever theme is active.
+**Anti-pattern**: do not commit a project to one theme. Plan for **theme switching** — the entire app should re-theme cleanly when `app.SetTheme(...)` is called.
 
 ---
 
@@ -281,11 +284,11 @@ Families: `font-sans`, `font-serif`, `font-mono` (Tailwind defaults). For custom
 
 | Anti-pattern | Why |
 |---|---|
-| Treating `.Color` as a universal semantic variant | `.Color` is component-specific, but hex colors are supported inputs. Use a semantic token for a named daisyUI variant; use hex for a custom color and verify the component setter applies it to the intended element/property. |
-| `.Width = 320` | Numeric pixels not supported. Use a documented `.Width` token such as `"full"` or `"80"`. |
+| `.Color = "#FF3B82F6"` without checking the component | `.Color` has component-specific behavior. On a semantic variant property such as `SDUI5Button.Color`, hex does not name a daisyUI variant. Use a listed token there; use hex only through a documented CSS-color channel. |
+| `.Width = 320` | Numeric pixels not supported. Use `.Width = "full"` or Tailwind utility in `.Classes`. |
 | `.Size = "MD"` | Casing matters. Token is lowercase `"md"`. |
 | Hex on themed components via `.Classes` while ignoring tokens | Breaks theme switching — component stops following `data-theme`. Prefer tokens; hex for brand accents/decorative surfaces |
-| Adding a new color via Tailwind config | Not supported. Theme palettes are host-owned; use semantic tokens or accent classes (RULE-THEME-001) |
+| Adding a new color via Tailwind config | Not supported. Use theme CSS vars (daisyUI @plugin theme) + `app.SetTheme("<custom>")` |
 
 ---
 
@@ -309,8 +312,8 @@ Need a width?
   → otherwise leave at default (auto) and let flex/grid handle layout
 
 Need a theme?
-   → do not set one; the host supplies data-theme
-   → use semantic tokens so it works under any theme
+   → app.SetTheme(app.THEME_NORD)  ' pick one that matches your brand mood
+   → design for theme-switching from day 1
 ```
 
 ---

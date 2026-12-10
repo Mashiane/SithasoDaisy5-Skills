@@ -14,35 +14,27 @@ Sub ShowLoadingSkeleton(ParentID As String, SkeletonID As String) As SDUI5Contai
     Dim contSkeleton As SDUI5Container
     contSkeleton.Initialize(Me, SkeletonID, SkeletonID)
     contSkeleton.ParentID = ParentID
-    contSkeleton.PaddingAXYTBLR = "a=6"
-    contSkeleton.Rounded = "2xl"
-    contSkeleton.Classes = "space-y-4 animate-pulse bg-base-100 border border-base-200"
+    contSkeleton.Classes = "space-y-4 animate-pulse p-6 bg-base-100 rounded-2xl border border-base-200"
     BANano.Await(contSkeleton.AddComponent)
 
     ' Title skeleton bar
     Dim skelTitle As SDUI5Skeleton
     skelTitle.Initialize(Me, SkeletonID & "_t", SkeletonID & "_t")
     skelTitle.ParentID = contSkeleton.ID
-    skelTitle.Height = "6"
-    skelTitle.Width = "1/3"
-    skelTitle.Rounded = "lg"
+    skelTitle.Classes = "h-6 w-1/3 rounded-lg"
     BANano.Await(skelTitle.AddComponent)
 
     ' Body line skeletons
     Dim skelLine1 As SDUI5Skeleton
     skelLine1.Initialize(Me, SkeletonID & "_l1", SkeletonID & "_l1")
     skelLine1.ParentID = contSkeleton.ID
-    skelLine1.Height = "4"
-    skelLine1.Width = "full"
-    skelLine1.Rounded = "md"
+    skelLine1.Classes = "h-4 w-full rounded-md"
     BANano.Await(skelLine1.AddComponent)
 
     Dim skelLine2 As SDUI5Skeleton
     skelLine2.Initialize(Me, SkeletonID & "_l2", SkeletonID & "_l2")
     skelLine2.ParentID = contSkeleton.ID
-    skelLine2.Height = "4"
-    skelLine2.Width = "2/3"
-    skelLine2.Rounded = "md"
+    skelLine2.Classes = "h-4 w-2/3 rounded-md"
     BANano.Await(skelLine2.AddComponent)
 
     Return contSkeleton

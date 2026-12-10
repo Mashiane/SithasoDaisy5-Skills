@@ -63,6 +63,7 @@ The single root object every page holds as `app`. Initialized once in `BANano_Re
 ```b4j
 Sub BANano_Ready
     app.Initialize(Me)
+    app.SetTheme(app.THEME_NORD)
     ' lazy-load what you need
     Banano.Await(app.UsesDatePicker)
     Banano.Await(app.UsesQuill)
@@ -78,7 +79,7 @@ End Sub
 - `SDUI5MDToast` (internal)
 - `ShowSwalSuccess / ShowSwalError / ShowSwalInfo / ShowSwalConfirm / ShowSwalWarn` wrappers
 - Drawer helpers
-- Theme application is host-owned (`html data-theme=` is set by the page/user, never by app code; RULE-THEME-001)
+- Theme application (`html data-theme=`)
 - `UsesX` lazy-asset loaders
 
 **Constants** (use these instead of hardcoded strings):
@@ -160,7 +161,7 @@ B4J doesn't enforce Hungarian, but the codebase uses prefix conventions:
 | `lst` | List | `lstItems` |
 | `m` | Map | `mProps` |
 | `pg` | Page module | `pgIndex`, `pgButton` |
-| `app` | SDUI5App singleton | `app` (never `SetTheme`) |
+| `app` | SDUI5App singleton | `app.SetTheme(...)` |
 
 Follow these. Don't invent new prefixes.
 

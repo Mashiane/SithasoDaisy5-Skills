@@ -23,9 +23,9 @@ Sub Initialize					'ignoreDeadCode
 	'STEP 1 - create the app (boots framework on #body, splash, online/offline, themes)
 	BANano.Await(App.Initialize(Me))
 
-	'STEP 2 - Optional typography: use the system stack unless the approved visual route calls for another font.
-	' For a selected local font, load its stylesheet from ./assets/ and apply its family class here.
-	' Treat remote fonts as external dependencies; declare and verify them before use.
+	'STEP 2 - Typography & Surface: Load curated modern Google Font and configure ambient canvas
+	App.LoadAssetsOnDemand("google-font-jakarta", Array("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"))
+	App.AddClass("font-['Plus_Jakarta_Sans',sans-serif] bg-base-200/30 text-base-content antialiased min-h-screen")
 
 	'STEP 3 - shared UsesX loaders, trimmed to what pages use (one line per dependency).
 	'Per-page loaders go at the top of that page's Show, before ClearPageView.
@@ -36,9 +36,7 @@ Sub Initialize					'ignoreDeadCode
 	appnavbar.ParentID = App.Here
 	appnavbar.Title = Main.AppTitle
 	appnavbar.Width = "full"
-	appnavbar.PositionStyle = "sticky"
-	appnavbar.Position = "t=0"
-	appnavbar.Classes = "border-b border-base-200/80 bg-base-100/80 backdrop-blur-md z-40"
+	appnavbar.Classes = "border-b border-base-200/80 bg-base-100/80 backdrop-blur-md sticky top-0 z-40"
 	BANano.Await(appnavbar.AddComponent)
 
 	pageView.Initialize(Me, "pageview", "pageview")

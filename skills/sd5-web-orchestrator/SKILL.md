@@ -25,7 +25,7 @@ Track state in the app's `.agent/STATE.md` and append evidence; never report a l
 ### Automated pipeline runner
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File skills/sd5-web-orchestrator/scripts/run-pipeline.ps1 -AppFolder <AppFolder>
+pwsh -File skills/sd5-web-orchestrator/scripts/run-pipeline.ps1 -AppFolder <AppFolder>
 ```
 
 Use `-SkipBuild` for contracts/static only, or `-BaseUrl <url>` for a custom host. It halts on the first failure (exit 1) and writes `.agent/DELIVERY.json`.
@@ -35,7 +35,7 @@ Use `-SkipBuild` for contracts/static only, or `-BaseUrl <url>` for a custom hos
 G8 is satisfiable only by `check-delivery.ps1` exiting 0 against `.agent/DELIVERY.json`:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File skills/sd5-web-verify/scripts/check-delivery.ps1 -AppFolder <AppFolder>
+pwsh -File skills/sd5-web-verify/scripts/check-delivery.ps1 -AppFolder <AppFolder>
 ```
 
 The runner reports execution; the gate decides delivery. A prose summary, a scorecard, or model confidence is not evidence.
@@ -43,32 +43,37 @@ Evidence is bound to a source digest: after any `.b4j`, `.bas`, `contract/`, `Fi
 
 ## Procedure
 
-1. **Preflight** - run `tools/preflight.ps1 -Json -OutFile <AppFolder>/.agent/PREFLIGHT.json`.
-   Record resolved paths and capability status. A missing prerequisite marks the affected gate `BLOCKED`;
-   continue only with checks that the current environment can actually perform.
-2. **Plan** - run `sd5-application-planner` on the original prompt. Preserve explicit visual and platform requirements; record sample data and assumptions. Do not ask for details the prompt already gives.
-3. **G0 Contract** - validate with `validate-contracts.py --app-folder <AppFolder> --write-index`. Fix contract errors before generating code. Keep material unknowns `OPEN` and dependent gates open.
-4. **G1 Bootstrap** - for greenfield apps, follow `sd5-project-bootstrap` and `app-scaffolds.md`. Create the `.b4j`, page registry, page modules, and assets; verify module/file counts and route wiring.
-5. **G2 Implement** - use `sd5-feature-engineer` per vertical slice and `sithasodaisy5` for API guidance. Every inventory row carries manifest status + provenance member-list confirmation + date. Use only source-backed API values.
-6. **G3 Static integrity** - run `pre-scan.ps1`, `check-contract.ps1`, and `verify-conformance.ps1` with the app/framework/skill paths. Fix introduced failures; record existing issues as baseline.
-7. **G4 Build**
+1. **Plan** - run `sd5-application-planner` on the original prompt. Preserve explicit visual and platform requirements; record sample data and assumptions. Do not ask for details the prompt already gives.
+2. **G0 Contract** - validate with `validate-contracts.py --app-folder <AppFolder> --write-index`. Fix contract errors before generating code. Keep material unknowns `OPEN` and dependent gates open.
+3. **G1 Bootstrap** - for greenfield apps, follow `sd5-project-bootstrap` and `app-scaffolds.md`. Create the `.b4j`, page registry, page modules, and assets; verify module/file counts and route wiring.
+4. **G2 Implement** - use `sd5-feature-engineer` per vertical slice and `sithasodaisy5` for API guidance.
+Every inventory row carries manifest status plus provenance/member verification and date.
+Write `.agent/IMPLEMENTATION-MANIFEST.json` from `references/implementation-manifest.template.json`.
+Include the current source digest, screen modules, component provenance checks, and line-specific code evidence (`file`, one-based `lineStart`, and `lineEnd`) that visibly references the component in the cited source.
+5. **G3 Static integrity** - run `pre-scan.ps1`, `check-contract.ps1`, and `verify-conformance.ps1` with the app/framework/skill paths. Fix introduced failures; record existing issues as baseline.
+6. **G4 Build**
    - Run `build-banano-app.ps1 -ProjectRoot <AppFolder>` (B4JBuilder -> jar -> JavaFX -> BANano).
    - The app's `Publish` path points at its Laragon folder so output lands servable.
    - Capture the command and exit status.
    - A missing toolchain leaves G4 `BLOCKED`; static checks are not a build substitute.
-8. **G5 Runtime**
+7. **G5 Runtime**
    - Serve the built app and run `build-watch.template.ps1` against the local URL.
    - Confirm startup, expected title/theme/content, console, and resources.
    - Record the environment and report; without a browser the gate remains open.
-9. **G6 UX and design quality**
+8. **G6 UX and design quality**
    - Capture every contracted screen at desktop and phone widths.
+   - Write `ux-review/UX-EVIDENCE.json` from `references/ux-evidence.template.json` with a human reviewer identity and role,
+     approval date, current source digest, APPROVED verdict, and SHA-256 screenshot records with viewport dimensions.
+     G6 verifies every screen/viewport pair and requires the cited file hash to match.
    - Review the rendered images with `references/ux-review.md`, the design-quality playbook, and the anti-slop checklist.
-   - Check route fidelity, task hierarchy, purposeful surface use, responsive fit, placeholder pollution, and overflow. Do not require a particular layout style, font source, or count of primary-colored elements.
+   - Check hierarchy, surface elevation, accent rarity (one primary CTA per viewport), mobile fit, placeholder pollution, and overflow.
    - Apply the score gate (>= 3 per dimension, average >= 3.5); source alone cannot pass visual checks.
    - Fix app-authored issues and rerun affected downstream gates.
-10. **G7 Regression** - run `sd5-web-regression` for the changed app and impacted journeys. On greenfield, establish the baseline and smoke path; separate pre-existing failures from new ones.
-11. **G8 Delivery**
-    - Run `verify-production-hardening.ps1` against the built output.
+9. **G7 Regression** - run `sd5-web-regression` for the changed app and impacted journeys.
+Write `.agent/REGRESSION.json` from `references/regression-evidence.template.json` and keep `.agent/REGRESSION.md` consistent by copying the generated `regression-evidence-summary:v1` block from that template exactly, replacing its placeholders with values from the receipt.
+A PASS requires current-digest journeys, evidence paths, and no introduced/unverified failures.
+10. **G8 Delivery**
+    - Run `verify-production-hardening.ps1` against the resolved published output. Pass `-OutputFolder` to `run-pipeline.ps1` when it is not the B4J `Publish/AppName` location.
     - Create `.agent/REGRESSION.md` and a delivery summary with app path, run/build instructions, screenshots, evidence, limitations, and G0-G8 status.
     - Call it a working app only when build and browser runtime have evidence.
 

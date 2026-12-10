@@ -20,7 +20,6 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5Accordion](../components/SDUI5Accordion.md) | 17 | 1 | join join-vertical |
 | [SDUI5AdvancedCheckGroup](../components/SDUI5AdvancedCheckGroup.md) | 26 | 1 | — |
 | [SDUI5Alert](../components/SDUI5Alert.md) | 27 | 1 | alert, alert-dash, alert-outline, alert-soft |
-| [SDUI5AOS](../components/SDUI5AOS.md) | 13 | 0 | — |
 | [SDUI5App](../components/SDUI5App.md) | 0 | 8 | — |
 | [SDUI5Aura](../components/SDUI5Aura.md) | 14 | 1 | aura |
 | [SDUI5Avatar](../components/SDUI5Avatar.md) | 37 | 1 | avatar, chat-image, rounded-field, avatar-placeholder |
@@ -35,7 +34,7 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5BreadCrumbs](../components/SDUI5BreadCrumbs.md) | 14 | 0 | breadcrumbs |
 | [SDUI5Browser](../components/SDUI5Browser.md) | 14 | 0 | mockup-browser border-base-300 border |
 | [SDUI5Button](../components/SDUI5Button.md) | 74 | 1 | join-item, dock-active, btn-active, rounded-field |
-| [SDUI5Card](../components/SDUI5Card.md) | 47 | 1 | card, card-border, card-dash, image-full |
+| [SDUI5Card](../components/SDUI5Card.md) | 47 | 0 | card, card-border, card-dash, image-full |
 | [SDUI5Carousel](../components/SDUI5Carousel.md) | 24 | 0 | carousel, rounded-box |
 | [SDUI5CarouselItem](../components/SDUI5CarouselItem.md) | 22 | 0 | carousel-item, relative |
 | [SDUI5ChatBubble](../components/SDUI5ChatBubble.md) | 23 | 0 | chat |
@@ -63,7 +62,6 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5EasyMDE](../components/SDUI5EasyMDE.md) | 12 | 0 | — |
 | [SDUI5EmojiMart](../components/SDUI5EmojiMart.md) | 21 | 2 | — |
 | [SDUI5EnjoyHint](../components/SDUI5EnjoyHint.md) | 0 | 3 | — |
-| [SDUI5EvoCalendar](../components/SDUI5EvoCalendar.md) | 23 | 7 | — |
 | [SDUI5ExcelReport](../components/SDUI5ExcelReport.md) | 0 | 0 | — |
 | [SDUI5Fab](../components/SDUI5Fab.md) | 19 | 0 | — |
 | [SDUI5FAIconPicker](../components/SDUI5FAIconPicker.md) | 18 | 2 | — |
@@ -73,7 +71,6 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5Footer](../components/SDUI5Footer.md) | 17 | 0 | footer, footer-center |
 | [SDUI5FooterTitle](../components/SDUI5FooterTitle.md) | 12 | 0 | footer-title |
 | [SDUI5Form](../components/SDUI5Form.md) | 19 | 1 | — |
-| [SDUI5FrappeGantt](../components/SDUI5FrappeGantt.md) | 50 | 7 | — |
 | [SDUI5FullCalendar](../components/SDUI5FullCalendar.md) | 43 | 11 | — |
 | [SDUI5GenderChart](../components/SDUI5GenderChart.md) | 25 | 0 | — |
 | [SDUI5GoogleAdSense](../components/SDUI5GoogleAdSense.md) | 18 | 0 | adsbygoogle |
@@ -156,7 +153,6 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5TreeView](../components/SDUI5TreeView.md) | 36 | 10 | menu, overflow-y-auto |
 | [SDUI5TrendChart](../components/SDUI5TrendChart.md) | 49 | 0 | — |
 | [SDUI5VideoPlayer](../components/SDUI5VideoPlayer.md) | 31 | 0 | rounded-box |
-| [SDUI5WebChart](../components/SDUI5WebChart.md) | 140 | 11 | — |
 | [SDUI5WhatsApp](../components/SDUI5WhatsApp.md) | 34 | 12 | flex overflow-hidden shadow-sm rounded-box w-full h-full |
 | [SDUI5Window](../components/SDUI5Window.md) | 13 | 0 | mockup-window border-base-300 border |
 | [SDUI5Wizard](../components/SDUI5Wizard.md) | 30 | 1 | card |

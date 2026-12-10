@@ -126,11 +126,10 @@ Check these before writing a finding. Escalate to the 0-4 score in
 
 Judgment has a floor. `skills/sd5-web-verify/scripts/pre-scan.ps1` reports `SLOP-*`
 findings for the machine-checkable subset: `transition-all`, motion utilities without a
-`motion-safe:` guard, repeated CTA labels, placeholder image services, and data-loading
-modules with no `SDUI5Skeleton`. They are `WARN` by default; pass `-StrictSlop` to make
-them `FAIL` for a release gate. Font choice and content-boundary layout are reviewed from
-the creative brief and rendered captures, so system fonts and full-bleed layouts remain valid.
-Do not restate scanner findings as your own; cite the rule id.
+`motion-safe:` guard, repeated CTA labels, placeholder image services, data-loading
+modules with no `SDUI5Skeleton`, no curated font in `pgIndex.bas`, and no boundary
+container. They are `WARN` by default; pass `-StrictSlop` to make them `FAIL` for a
+release gate. Do not restate those findings as your own; cite the rule id.
 
 ## Not a replacement for
 

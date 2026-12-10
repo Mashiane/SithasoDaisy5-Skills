@@ -400,7 +400,7 @@ Sub Initialize
 	drawermenu.ParentID = "drawerbody"
 	drawermenu.BackgroundColor = "base-100"
 	drawermenu.MinHeight = ""
-	drawermenu.PaddingAXYTBLR = "x=4"
+	drawermenu.Classes = "px-4 py-0"
 	drawermenu.ItemClasses = ""
 	drawermenu.ItemStyles = ""
 	drawermenu.RoundedBox = False
@@ -891,8 +891,7 @@ Sub Show
     ' Content area (children of container)
     SDUI5Column1.Initialize(Me, "SDUI5Column1", "SDUI5Column1")
     SDUI5Column1.ParentID = "SDUI5Container1"
-    SDUI5Column1.PaddingAXYTBLR = "b=20"           ' Leaves space for dock
-    SDUI5Column1.Classes = "min-h-screen"
+    SDUI5Column1.Classes = "min-h-screen pb-20"     ' pb-20 leaves space for dock
     BANano.Await(SDUI5Column1.AddComponent)
   
     ' ... your page content goes in SDUI5Column1 ...
@@ -1025,7 +1024,7 @@ When `sd5-web-orchestrator` runs Stage 1 (bootstrap), these are the generated fi
 - [ ] `pgIndex.bas` — app shell + registry (creates `App` via `App.Initialize(Me)`, full chrome: drawer + drawer nav/menu/user + navbar + `pageview` container + optional right/bottom drawers + theme toggle, `CreateDrawerMenu`, menu routing via `drawermenu_ItemClick`, helper API, `App.pageresume`) — see §2
 - [ ] First page module (e.g., `pgHome.bas`) — minimal hero + CTA, using lowercase `app`
 - [ ] Every `.bas` registered: `ModuleN=<name>` + bumped `NumberOfModules`
-- [ ] No theme call: `app.SetTheme` absent, no hardcoded `data-theme`; verify the app under the host theme (RULE-THEME-001)
+- [ ] Default theme + `app.SetTheme(...)` chosen in Stage 3 (set inside `AppStart`/`BANano_Ready` or pgIndex)
 - [ ] First ARCH-N page model picked from `page-architectures.md` in Stage 4
 - [ ] No PWA icon / JS / `env.json` `FileN=` references unless the app's `Files/` actually contains them (only `600by600.jpg` ships with the library)
 - [ ] **Full asset set** (optional): copy `references/Files/` (11 files) into the app's `Files/`, wire `FileN=`/`FileGroupN=` from `references/file-registry.b4j`, set `NumberOfFiles=11` — see §1b; or keep `NumberOfFiles=0` for the greenfield minimum

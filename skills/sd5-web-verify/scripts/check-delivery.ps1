@@ -22,7 +22,7 @@
 .PARAMETER Json
     Emit the verdict as JSON instead of a one-line report.
 .EXAMPLE
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File skills/sd5-web-verify/scripts/check-delivery.ps1 -AppFolder AIExamples/09-finance-dashboard
+    pwsh -File skills/sd5-web-verify/scripts/check-delivery.ps1 -AppFolder AIExamples/09-finance-dashboard
 #>
 param(
     [string]$AppFolder = "",

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceDigest": {
+    "algorithm": "sha256",
+    "hash": "<current source digest>"
+  },
+  "screens": [
+    {
+      "id": "SCREEN-001",
+      "file": "pgExample.bas",
+      "components": [
+        {
+          "name": "SDUI5Card",
+          "memberListChecked": true,
+          "checkedAt": "2026-12-10",
+          "codeEvidence": [
+            {
+              "file": "pgExample.bas",
+              "lineStart": 24,
+              "lineEnd": 28
+            }
+          ]
+        }
+      ],
+      "acceptanceTests": [
+        "TEST-001"
+      ]
+    }
+  ]
+}

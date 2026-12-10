@@ -131,39 +131,33 @@ For sizing, use a component's `Width` or `Height` property when that component e
 
 ### P4b — Shared layout and raw styling properties (The Property-First Rule)
 
-`.Classes` is strictly an auxiliary fallback. If a component exposes a designer property for layout, spacing, dimension, elevation, or positioning, you **MUST** assign it via that property and never leak it into `.Classes`. See [Base Designer Properties & DSL Guide](references/base-properties-dsl.md).
+`.Classes` is strictly an auxiliary fallback. If a component exposes a designer property for layout, spacing, dimension, elevation, or positioning, you **MUST** assign it via that property and never leak it into `.Classes`.
 
 When a component exposes these shared designer properties, use them for their intended root-element concerns:
 
-- **The `Raw*` Code Property Mapping (CRITICAL)**:
-  In `#DesignerProperty` headers, keys are named `RawClasses`, `RawStyles`, and `RawAttributes`. But framework setters are `setClasses`, `setStyles`, `setAttributes`.
-  In B4J code, always assign `.Classes`, `.Styles`, and `.Attributes`.
-  Never write `.RawClasses`, `.RawStyles`, or `.RawAttributes` in B4J code (causes compilation error: `Field not found`).
 - **Property Assignment Syntax Only (No Capital `Set*` Methods)**:
   Designer properties have lowercase setters in framework classes (`setPosition`, `setMarginAXYTBLR`). In B4X code, always invoke them as property assignments: `comp.Position = ...`, `comp.MarginAXYTBLR = ...`.
   * **Forbidden**: Never call or invent capitalized methods like `comp.SetPositionStyle(...)`, `comp.SetPosition(...)`, `comp.SetMarginAXYTBLR(...)`, or granular sub-setters (`SetTop`, `SetMarginT`).
-- **Clean Compact Spacing DSL (`MarginAXYTBLR` / `PaddingAXYTBLR`)**:
-  Generates Tailwind spacing classes from keys `a` (all), `x` (horizontal/auto), `y` (vertical), `t`, `b`, `l`, `r`, and `n` prefix for negative (`t=n4` → `-mt-4`).
-  The designer default `a=?; x=?; ...` has `?` placeholders, but app code should write only active sides:
-  e.g. `comp.MarginAXYTBLR = "b=4"` (`mb-4`), `comp.MarginAXYTBLR = "x=auto; b=6"` (`mx-auto mb-6`), `comp.PaddingAXYTBLR = "x=4; y=6"` (`px-4 py-6`).
-  * Assigning replaces previous spacing as a whole. Preserve useful component defaults explicitly (e.g. `SDUI5Column` defaults to `p-2`).
-  * Outer element only: compound components pad inner regions via named APIs (e.g. `SDUI5Card.BodyClasses` for `.card-body`).
-- **Positioning DSL (`PositionStyle` & `Position`)**:
-  * `PositionStyle`: `"relative"`, `"absolute"`, `"fixed"`, `"sticky"`, `"static"`. Emits inline CSS `style="position: ...;"`.
-  * `Position`: `"t=0; r=0"`, `"t=50%; l=50%"`. Uses CSS length/percentage units (`0`, `10px`, `1rem`, `50%`), NOT Tailwind tokens. Emits inline CSS `top`, `bottom`, `left`, `right`.
-  * Position properties do NOT output Tailwind classes.
+- **PositionStyle & Position Generate HTML Style**:
+  * `PositionStyle`: `"relative"`, `"absolute"`, `"fixed"`, `"sticky"`, or `"static"`. Generates inline CSS `style="position: ...;"` via `UI.BuildExStyle`.
+  * `Position`: `"t=?; b=?; r=?; l=?"`. Generates inline CSS offsets `style="top: ...; right: ...;"` via `UI.BuildExStyle`.
+  * They do NOT output Tailwind classes in the class attribute.
 - **UIShared Engine Contract**:
   * `UI.BuildExClass`: Only outputs Tailwind classes for `MarginAXYTBLR`, `PaddingAXYTBLR`, and auxiliary `Classes`.
   * `UI.BuildExStyle`: Handles `PositionStyle`, `Position`, and custom `Styles`.
   * `UI.BuildExAttributes`: Handles custom `Attributes`.
+- **Spacing Properties (`PaddingAXYTBLR` / `MarginAXYTBLR`)**:
+  Generate Tailwind spacing classes from `a` (all), `x` (left/right), `y` (top/bottom), `t`, `b`, `l`, and `r` values. Use `?` for an unchanged side; e.g. `"a=?; x=4; y=6; t=?; b=?; l=?; r=?"` generates horizontal `px-4` and vertical `py-6` spacing.
+  * Assigning a spacing property replaces the component's previous spacing value as a whole. Preserve any useful component default explicitly; for example, `SDUI5Column` defaults to `p-2`, so a custom value that should retain its horizontal padding must include `x=2`.
+  * They style the component's outer rendered element. For compound components, use the component's named inner-region API (for example, `SDUI5Card.BodyClasses` for the `.card-body`) when the padding belongs inside that region. `PaddingAXYTBLR` on a card pads its outer root, not its card body.
 - **Exact Token Syntax for String Properties**:
-  * Suffix only; framework prepends prefix (`FixSize` → `w-`/`h-`, `FixShadow` → `shadow-`, `FixRounded` → `rounded-`). A full utility doubles it (`"w-full"` → `w-w-full`).
+  * These properties take the **suffix only**; the framework prepends the prefix (`FixSize` → `w-`/`h-`, `FixShadow` → `shadow-`, `FixRounded` → `rounded-`). A full utility doubles it (`"w-full"` → `w-w-full`), producing a class that does not exist.
   * `Width`: `comp.Width = "full"`, `comp.Width = "64"`, `comp.Width = "screen"` (never `"w-full"`).
   * `Height`: `comp.Height = "64"`, `comp.Height = "full"`, `comp.Height = "screen"` (never `"h-64"`).
   * `Shadow`: `comp.Shadow = "md"` or `"shadow"` (never `"shadow-md"`).
   * `Rounded`: `comp.Rounded = "box"` or `"rounded"` / `"rounded-full"` (never `"rounded-box"`).
 - **Strict `.Classes` Reservation (Responsive & Unmanaged Only)**:
-  `Classes` remains strictly reserved for:
+  `RawClasses`/`Classes` remain strictly reserved for:
   1. Breakpoint-specific / responsive variants (`sm:px-8`, `md:w-1/2`, `lg:h-96`, `hidden md:flex`).
   2. Transitions and hover animations (`transition-transform`, `duration-200`, `motion-safe:hover:-translate-y-1`, `hover:shadow-xl`).
   3. Flex/Grid child layout tokens (`flex-1`, `grow`, `shrink-0`, `col-span-2`).

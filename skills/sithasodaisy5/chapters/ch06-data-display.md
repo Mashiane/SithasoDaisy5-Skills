@@ -14,7 +14,7 @@ Sub BuildTableCard(ParentContainer As SDUI5Container)
     Dim rowTable As SDUI5Row
     rowTable.Initialize(Me, "rowTable", "rowTable")
     rowTable.ParentID = ParentContainer.ID
-    rowTable.MarginAXYTBLR = "b=8"
+    rowTable.Classes = "mb-8"
     BANano.Await(rowTable.AddComponent)
 
     Dim colTable As SDUI5Column
@@ -28,9 +28,7 @@ Sub BuildTableCard(ParentContainer As SDUI5Container)
     cardTable.ParentID = colTable.ID
     cardTable.Border = False
     cardTable.Shadow = "none"
-    cardTable.Rounded = "2xl"
-    cardTable.Shadow = "sm"
-    cardTable.Classes = "bg-base-100 border border-base-200/80 overflow-hidden"
+    cardTable.Classes = "bg-base-100 border border-base-200/80 rounded-2xl shadow-sm overflow-hidden"
     cardTable.Title = ""
     cardTable.Content = ""
     BANano.Await(cardTable.AddComponent)
@@ -39,8 +37,7 @@ Sub BuildTableCard(ParentContainer As SDUI5Container)
     Dim rowToolbar As SDUI5Row
     rowToolbar.Initialize(Me, "rowToolbar", "rowToolbar")
     rowToolbar.ParentID = cardTable.ID
-    rowToolbar.PaddingAXYTBLR = "a=6"
-    rowToolbar.Classes = "items-center justify-between border-b border-base-200/80"
+    rowToolbar.Classes = "items-center justify-between p-6 border-b border-base-200/80"
     BANano.Await(rowToolbar.AddComponent)
 
     Dim lblTableTitle As SDUI5Text
@@ -55,8 +52,7 @@ Sub BuildTableCard(ParentContainer As SDUI5Container)
     Dim tableData As SDUI5Table
     tableData.Initialize(Me, "tableData", "tableData")
     tableData.ParentID = cardTable.ID
-    tableData.Width = "full"
-    tableData.Classes = "table-zebra"
+    tableData.Classes = "table-zebra w-full"
     BANano.Await(tableData.AddComponent)
 End Sub
 ```

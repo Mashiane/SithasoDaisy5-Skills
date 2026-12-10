@@ -1,6 +1,6 @@
 ---
 name: sd5-web-verify
-description: Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G5/G6/G8.
+description: Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G6/G8.
 metadata:
   category: technique
   triggers: verify, scan, gate, hard gate, conformance, lint
@@ -9,7 +9,7 @@ metadata:
 # sd5-web-verify — Quality Inspection & Conformance Gate
 
 The gate scripts plus a reference UX-review template. Orchestrator
-gates G3/G4/G5/G6/G8 call these. All gate scripts are PowerShell (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...`) for
+gates G3/G4/G6/G8 call these. All gate scripts are PowerShell (`pwsh -File ...`) for
 consistency with the b4a `b4x-verify` suite; the regeneration/maintenance
 utilities in `scripts/` remain Python (no b4a counterpart).
 
@@ -22,7 +22,7 @@ utilities in `scripts/` remain Python (no b4a counterpart).
 Fast static scan for **banned patterns**. Runs in seconds. Catches what humans + LLMs most commonly get wrong.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/pre-scan.ps1 -AppFolder <AppFolder>
+pwsh -File <skill>/scripts/pre-scan.ps1 -AppFolder <AppFolder>
 ```
 
 **Hard bans**:
@@ -49,7 +49,7 @@ The token list and exemptions live in `pre-scan.ps1`; the definitions are in
 Deeper check. Runs in seconds. Enforces contracts that span framework + app + skill.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/verify-conformance.ps1 `
+pwsh -File <skill>/scripts/verify-conformance.ps1 `
   -AppFolder <AppFolder> `
   -FrameworkFolder <FrameworkRoot> `
   -SkillFolder <SkillRoot>
@@ -75,7 +75,7 @@ are reduced to their basename; `components/_unused/` is excluded. Run it alone,
 or use it through verify-conformance.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/check-contract.ps1 `
+pwsh -File <skill>/scripts/check-contract.ps1 `
   -FrameworkFolder C:\b4j\workspace\0SithasoDaisy5 `
   -SkillFolder C:\b4j\workspace\0SithasoDaisy5Skills\skills\sithasodaisy5
 ```
@@ -87,7 +87,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/check-co
 Headless browser capture and automated UX/UI verification. **Playwright-first** with graceful fallback to native headless Edge/Chrome CLI.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/capture-screens.ps1 `
+pwsh -File <skill>/scripts/capture-screens.ps1 `
   -AppFolder <AppFolder> `
   -BaseUrl http://localhost/<app> `
   -Page login,dashboard,profile
@@ -136,7 +136,7 @@ JS console errors, failed resource loads, page title, theme attribute, and
 render proof (expected container + body text). Exit 1 = JS / load errors.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/references/build-watch.template.ps1 `
+pwsh -File <skill>/references/build-watch.template.ps1 `
   -AppFolder <AppFolder> -BaseUrl http://localhost/<app>
 ```
 
@@ -165,7 +165,7 @@ token in first-party files, non-empty `env.json` secret values, missing
 files, missing `manifest.json`, possible secrets in project source (advisory).
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/verify-production-hardening.ps1 `
+pwsh -File <skill>/scripts/verify-production-hardening.ps1 `
   -OutputFolder C:\laragon\www\<app> -ProjectFolder <AppFolder>
 ```
 
@@ -181,7 +181,7 @@ matches the current tree. Anything else exits 1. A prose summary, a console scor
 model confidence is not evidence.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/check-delivery.ps1 -AppFolder <AppFolder> [-Json]
+pwsh -File <skill>/scripts/check-delivery.ps1 -AppFolder <AppFolder> [-Json]
 ```
 
 Exit codes 0/1/2 like the other gates. `PARTIAL` (any gate `NOT RUN`) and `STALE`
@@ -193,15 +193,15 @@ Exit codes 0/1/2 like the other gates. `PARTIAL` (any gate `NOT RUN`) and `STALE
 
 ```powershell
 # L4 pre-scan
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/pre-scan.ps1 -AppFolder <AppFolder>
+pwsh -File <skill>/scripts/pre-scan.ps1 -AppFolder <AppFolder>
 
 # L5 Skill Coverage Contract (standalone)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/check-contract.ps1 `
+pwsh -File <skill>/scripts/check-contract.ps1 `
   -FrameworkFolder C:\b4j\workspace\0SithasoDaisy5 `
   -SkillFolder C:\b4j\workspace\0SithasoDaisy5Skills\skills\sithasodaisy5
 
 # L5 verify-conformance
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/verify-conformance.ps1 `
+pwsh -File <skill>/scripts/verify-conformance.ps1 `
   -AppFolder <AppFolder> `
   -FrameworkFolder C:\b4j\workspace\0SithasoDaisy5 `
   -SkillFolder C:\b4j\workspace\0SithasoDaisy5Skills\skills\sithasodaisy5
@@ -211,17 +211,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File `
   <skill>/scripts/build-banano-app.ps1 -ProjectRoot <AppFolder>
 
 # L4 build-stage runtime gate (after serve)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/references/build-watch.template.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app>
+pwsh -File <skill>/references/build-watch.template.ps1 -AppFolder <AppFolder> -BaseUrl http://localhost/<app>
 
 # G8 production hardening (after publish to Laragon folder)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/verify-production-hardening.ps1 `
+pwsh -File <skill>/scripts/verify-production-hardening.ps1 `
   -OutputFolder C:\laragon\www\<app> -ProjectFolder <AppFolder>
 
 # Delivery gate (only this exits 0 for a deliverable app)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/check-delivery.ps1 -AppFolder <AppFolder>
+pwsh -File <skill>/scripts/check-delivery.ps1 -AppFolder <AppFolder>
 
 # L3 capture (after build + serve)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/capture-screens.ps1 `
+pwsh -File <skill>/scripts/capture-screens.ps1 `
   -AppFolder <AppFolder> `
   -BaseUrl http://localhost/<app> `
   -Page home,login,dashboard
@@ -244,10 +244,6 @@ Engine split and the dev-only exclusion list: [maintenance-contract.md](referenc
 - `./references/laragon-serve.md` - Laragon install + per-app serve convention + G5/G6 wiring (`http://localhost/<app>/index.html`)
 - `./references/demo-build.md` - verified IDE flow and dated B4JBuilder CLI evidence/limitations
 - `./references/production-hardening.md` - G8 release-only rules (secrets, paths, required files)
-- [browser-evidence.md](references/browser-evidence.md) — G5 DOM, console, network, accessibility, and untrusted-content boundaries.
-- [performance-budget.md](references/performance-budget.md) — Core Web Vitals targets, first-party budgets, keep-or-revert rules.
-- [debugging-runbook.md](references/debugging-runbook.md) — stop-the-line triage for G4/G5 failures.
-- [security-hardening.md](references/security-hardening.md) — G8 application-security checklist for app-authored code.
 - `./references/visual-evidence.md` - optional visual-evidence receipt: scope, hashes, states, blocked checks
 - `../sithasodaisy5/references/negative-knowledge.md` — anti-patterns (source of truth)
 - `../sithasodaisy5/references/ux-master-doctrine.md` — quantitative laws + DoD
