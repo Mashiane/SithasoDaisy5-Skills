@@ -298,27 +298,27 @@ The suite includes 9 production skills:
 
 ```text
 SithasoDaisy5-Skills/
--"-"-"-"- .claude-plugin/                          # Plugin manifest for Claude Code marketplace
--"-"-"-"- .github/
--"-EUR-   -""-"-"- copilot-instructions.md              # Global instructions for GitHub Copilot & AI agents
--"-"-"-"- LICENSE                                  # MIT open-source license
--"-"-"-"- plugin.json                              # Plugin manifest & metadata
--"-"-"-"- README.md                                # Complete documentation and setup guides
--""-"-"- skills/
-    -"-"-"-"- ENGINEERING-CONSTITUTION.md          # Quality governance, hierarchy, and gate rules
-    -"-"-"-"- skills-registry.json                 # Machine-readable skill catalog & trigger index
-    -"-"-"-"- sd5-application-planner/             # Requirements, screen contracts, and acceptance checks
-    -"-"-"-"- sd5-code-smells/                     # Code smell detection catalog from codesmells.org
-    -"-"-"-"- sd5-feature-engineer/                # Contract-to-code vertical slice implementation
-    -"-"-"-"- sd5-project-bootstrap/               # Greenfield web app scaffolding, pgIndex, and page wiring
-    -"-"-"-"- sd5-visual-analysis/                 # Screenshot/mockup design-to-code forensics
-    -"-"-"-"- sd5-web-orchestrator/                # G0-"G8 delivery sequencer
-    -"-"-"-"- sd5-web-regression/                  # Scoped impact analysis and baseline regression checks
-    -"-"-"-"- sd5-web-verify/                      # Static pre-scan, conformance, build, and runtime gates
-    -""-"-"- sithasodaisy5/                       # Core DaisyUI/Tailwind component composition skill
-        -"-"-"-"- SKILL.md                         # Master component orchestrator
-        -"-"-"-"- components/                      # 163 reference guides for SDUI5* UI and support modules
-        -""-"-"- references/                      # 24 Architecture, Token, and Doctrine references
+├── .claude-plugin/                          # Plugin manifest for Claude Code marketplace
+├── .github/
+│   └── copilot-instructions.md              # Global instructions for GitHub Copilot & AI agents
+├── LICENSE                                  # MIT open-source license
+├── plugin.json                              # Plugin manifest & metadata
+├── README.md                                # Complete documentation and setup guides
+└── skills/
+    ├── ENGINEERING-CONSTITUTION.md          # Quality governance, hierarchy, and gate rules
+    ├── skills-registry.json                 # Machine-readable skill catalog & trigger index
+    ├── sd5-application-planner/             # Requirements, screen contracts, and acceptance checks
+    ├── sd5-code-smells/                     # Code smell detection catalog from codesmells.org
+    ├── sd5-feature-engineer/                # Contract-to-code vertical slice implementation
+    ├── sd5-project-bootstrap/               # Greenfield web app scaffolding, pgIndex, and page wiring
+    ├── sd5-visual-analysis/                 # Screenshot/mockup design-to-code forensics
+    ├── sd5-web-orchestrator/                # G0-G8 delivery sequencer
+    ├── sd5-web-regression/                  # Scoped impact analysis and baseline regression checks
+    ├── sd5-web-verify/                      # Static pre-scan, conformance, build, and runtime gates
+    └── sithasodaisy5/                       # Core DaisyUI/Tailwind component composition skill
+        ├── SKILL.md                         # Master component orchestrator
+        ├── components/                      # 163 reference guides for SDUI5* UI and support modules
+        └── references/                      # 24 Architecture, Token, and Doctrine references
 ```
 
 > **Packaging note:** `dist/` is the published Claude Code plugin package and contains only `skills/`, the manifests, `README.md`, `LICENSE` and `.github/copilot-instructions.md`. Repository-only assets - `eval/`, `tools/`, `AIExamples/`, `scratch/` and the build scripts - are **not** in the plugin package, so any changelog or doc reference to them describes the repository, not the installed plugin.
