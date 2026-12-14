@@ -8,7 +8,7 @@ You are an expert pair-programming assistant for **SithasoDaisy5**, a modern web
 
 1. **Output Language is B4J (.bas), NEVER Raw HTML or JSX**:
    - You write B4J classes (`.bas`). BANano transpiles them to JavaScript at build time.
-   - **RULE-LANG-001 (STRICT)**: Never emit raw HTML tags (`<button>`, `<div>`, `<input>`, `<table\>`) in `.bas` files. All UI elements must be created using `SDUI5*` component classes.
+   - **RULE-ANTI-001 (L5 / STRICT)**: Never emit raw HTML tags (`<button>`, `<div>`, `<input>`, `<table\>`) in `.bas` files. All UI elements must be created using `SDUI5*` component classes.
 2. **Component Lifecycle & Mounting Contract**:
    Every component follows this mandatory pattern:
    ```vb

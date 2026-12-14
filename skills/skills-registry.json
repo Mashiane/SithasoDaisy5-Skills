@@ -156,11 +156,32 @@
                        "version":  "0.94"
                    },
                    {
-                       "id":  "sd5-web-chart",
-                       "name":  "sd5-web-chart",
+                       "authority":  2,
+                       "category":  "visualization",
+                       "depends":  [
+                                       "sithasodaisy5"
+                                   ],
+                       "description":  "Build, style, audit, and troubleshoot source-backed interactive charts with SDUI5WebChart in B4J/BANano.",
                        "entry":  "skills/sd5-web-chart/SKILL.md",
-                       "version":  "0.94",
-                       "description":  "Build, style, audit, and troubleshoot source-backed interactive charts with SDUI5WebChart in B4J/BANano."
+                       "id":  "sd5-web-chart",
+                       "keywords":  [
+                                        "SDUI5WebChart",
+                                        "sithasowebcharts",
+                                        "web chart",
+                                        "chartkick",
+                                        "banano chart",
+                                        "Chart.js"
+                                    ],
+                       "name":  "sd5-web-chart",
+                       "platforms":  [
+                                         "web"
+                                     ],
+                       "recommends":  [
+                                          "sd5-web-verify"
+                                      ],
+                       "risk":  "code-generation",
+                       "status":  "stable",
+                       "version":  "0.94"
                    },
                    {
                        "authority":  4,

@@ -369,6 +369,74 @@ BANano.Await(SDUI5StatItem1.AddComponent)
 
 ---
 
+### NEG-043 — Ignoring `SDUI5Text.ApplyDefaults = True` on Custom-Scaled Headings
+
+**Wrong**: Setting `.TextSize` or typography classes in `.Classes` on `SDUI5Text` with `TextTag` (`h1`–`h6`) while leaving `ApplyDefaults = True`.
+**Reality**: `SDUI5Text` rewrites font size and weight from `TextTag` (`h1`→`5xl` down to `h6`→`lg`) after reading properties, overriding your scale.
+**Correct**: Set `ApplyDefaults = False` before `AddComponent` whenever you control the typography scale directly.
+
+### NEG-044 — Leaving `SDUI5FieldSet.Width` at Default `xs`
+
+**Wrong**: Mounting `SDUI5FieldSet` inside a wide card or grid column without overriding `Width`.
+**Reality**: `SDUI5FieldSet.Width` defaults to `"xs"` (`320px`), shrinking the form inside a full-width card (`component-default-traps.md` §3).
+**Correct**: Set `FieldSet.Width = "full"` before `AddComponent` when the fieldset should span its host column or card.
+
+### NEG-045 — Passing Bare Icon Names to `SDUI5SpeedDial`
+
+**Wrong**: Setting `Icon`, `ChildIcons`, or `MainButtonIcon` to bare icon names (e.g., `"edit"`, `"share-2"`) or leaving `MainButtonIcon` empty with `MainButtonType = "main"` / `"close"`.
+**Reality**: `SDUI5SpeedDial` expects `./assets/<name>.svg` paths (`key=path` pairs in `ChildIcons`); bare names break SVG loading and an unset main button renders an empty circle (`component-default-traps.md` §4).
+**Correct**: Use verified `./assets/<name>.svg` paths and set `MainButtonIcon`/`MainButtonText` or `MainButtonType = "none"`.
+
+### NEG-046 — Ignoring `SDUI5SpeedDial.setChildIcons` Sizing & Centering Trap
+
+**Wrong**: Relying on default `IconSize` and `CenterChildren = False` for `SDUI5SpeedDial` child action buttons.
+**Reality**: `SDUI5SpeedDial.setChildIcons` (`SDUI5SpeedDial.bas` lines 549–550) sets width twice without height, and icons render uncentered unless centered explicitly (`component-default-traps.md` §2 & §4).
+**Correct**: Set a square `IconSize` and `CenterChildren = True` before `AddComponent`.
+
+### NEG-047 — Omitting `StartJoinPrefix` / `EndJoinSuffix` on `SDUI5TimelineItem`
+
+**Wrong**: Adding `SDUI5TimelineItem` steps with `StartJoinPrefix` and `EndJoinSuffix` left at their default `False`.
+**Reality**: Timeline items render as isolated icons with no vertical/horizontal connector line between steps (`component-default-traps.md` §2).
+**Correct**: Enable `StartJoinPrefix` / `EndJoinSuffix` per item position in the timeline.
+
+### NEG-048 — Expecting `SDUI5Modal` `ActionType` Buttons to Auto-Close or Exceed `.modal-box` Width
+
+**Wrong**: Leaving `ActionType` modal buttons without a `Close` call in `<modal>_ok_click` / `<modal>_cancel_click`, keeping `CancelColor = "gray"`, or expecting `Width = "700px"` to widen the dialog.
+**Reality**: `ActionType` buttons only raise events without closing; `gray` is not a daisyUI color token; and `.modal-box` caps width at ~`512px` (`component-default-traps.md` §6).
+**Correct**: Call `modal.Close` inside action handlers, set `CancelColor = "neutral"`, set `Html` (`RawHtml`) for body content, and stay within `.modal-box` sizing limits.
+
+### NEG-049 — Leaving `SDUI5Tabs` Default Placeholder Panels Active
+
+**Wrong**: Adding items to `SDUI5Tabs` without clearing default generated panels when you manage tab content separately.
+**Reality**: `SDUI5Tabs` renders a literal `${Text} Content` placeholder panel per item (`component-default-traps.md` §1–§2).
+**Correct**: Set `ClearContents = True` (or populate each item's real panel intentionally).
+
+### NEG-050 — Leaving Fixed-Size Component Defaults Unoverridden in Responsive Columns
+
+**Wrong**: Mounting `SDUI5Card`/`SDUI5Alert`/`SDUI5Wizard` (`Width = "96"`), `SDUI5Menu`/`ContextMenu`/`Browser`/`Window` (`Width = "56"`), `SDUI5Carousel`/`SDUI5Slider` (`Width = "900px"`), or `SDUI5Image`/`SDUI5Skeleton` (`Width`/`Height = "12"`) inside responsive grids without checking `Width`/`Height`.
+**Reality**: Standalone designer defaults force fixed pixel widths or tiny 48px boxes that clip or leave empty bands (`component-default-traps.md` §3).
+**Correct**: Override `Width = "full"` (and explicit `Height`) per host column/container (`RULE-DEFAULTS-001`).
+
+### NEG-051 — Putting `SDUI5DatePickerTimeLine` Inside `overflow-x-auto` with `Width = "full"`
+
+**Wrong**: Setting `SDUI5DatePickerTimeLine.Width = "full"` and relying on an `overflow-x-auto` wrapper for horizontal scrolling.
+**Reality**: The underlying daisyUI carousel hides the scrollbar and `overflow-x-auto` cannot scroll the timeline (`component-default-traps.md` §3).
+**Correct**: Size the pane explicitly, add scroll buttons, or reduce `DaysCount`.
+
+### NEG-052 — Calling `SDUI5Table.AddColumn*` Before `AddComponent`
+
+**Wrong**: Calling `table.AddColumn*` before `BANano.Await(table.AddComponent)` (`RULE-TABLE-001`).
+**Reality**: `AddColumn*` mutates the live DOM immediately; calling it before `AddComponent` fails silently, producing rows with an empty `<thead>` and missing filter cells (`component-default-traps.md` §5).
+**Correct**: Always `BANano.Await(table.AddComponent)` first, then add columns with `table.AddColumn*`.
+
+### NEG-053 — Relying on Structural Feature Flags That Default to `False`
+
+**Wrong**: Assuming `SDUI5Progress.TextVisible`, `SDUI5Button.IndicatorVisible`, `SDUI5Modal.IconVisible`, `SDUI5Table.HasFilter`/`HasSearch`/`HasDownload`, `SDUI5NavBar.HasBackButton`/`HasSearch`, or `SDUI5Slider.ShowButtons` are enabled by default.
+**Reality**: 82 structural flags across the framework default to `False`, so expected toolbar chrome, labels, or controls are silently omitted (`component-default-traps.md` §2).
+**Correct**: Explicitly set every required structural `Has*` / `Show*` / `*Visible` flag to `True` before `AddComponent`.
+
+---
+
 ## 10. Quick Red Reference Table
 
 | Mistake | Rule violated | Citation |
@@ -394,6 +462,16 @@ BANano.Await(SDUI5StatItem1.AddComponent)
 | Grid row children without `col-span-*` | NEG-041 | Buttons collapse/overlap in `grid-cols-12` |
 | Unverified icon name on a button | NEG-042 | "Failed to load SVG" breaks the CTA |
 | Heading size ignored because `ApplyDefaults` is left True | NEG-043 | `SDUI5Text` rewrites the size/weight from `TextTag` (h1→5xl, h2→4xl, h3→3xl, h4→2xl, h5→xl, h6→lg) after reading props, so `.TextSize`/`.Classes` lose. Set `ApplyDefaults = False` before AddComponent when you control the scale. |
+| `SDUI5FieldSet` shrinks inside wide card (`Width` left `xs`) | NEG-044 | Set `Width = "full"` |
+| `SDUI5SpeedDial` bare icon name or blank `MainButtonIcon` | NEG-045 | Use `./assets/<name>.svg` and set `MainButtonIcon`/`MainButtonType = "none"` |
+| `SDUI5SpeedDial` uncentered/stretched child icons | NEG-046 | Set square `IconSize` and `CenterChildren = True` |
+| `SDUI5TimelineItem` missing connector lines | NEG-047 | Enable `StartJoinPrefix` / `EndJoinSuffix` |
+| `SDUI5Modal` buttons don't close / `CancelColor = "gray"` | NEG-048 | Call `Close` in handlers; use `"neutral"` |
+| `SDUI5Tabs` stray `"… Content"` placeholder panels | NEG-049 | Set `ClearContents = True` |
+| Fixed-size defaults (`Card` `96`, `Carousel` `900px`, `Skeleton` `12`) | NEG-050 | Override `Width = "full"` / explicit size |
+| `SDUI5DatePickerTimeLine` fails to scroll with `Width = "full"` | NEG-051 | Size pane explicitly, add scroll buttons, or reduce `DaysCount` |
+| `table.AddColumn*` called before `AddComponent` | NEG-052 | Call `BANano.Await(table.AddComponent)` first (`RULE-TABLE-001`) |
+| Structural flags (`Has*`, `Show*`, `*Visible`) left `False` | NEG-053 | Set required structural flags to `True` explicitly |
 
 ---
 

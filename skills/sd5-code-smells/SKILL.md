@@ -69,7 +69,7 @@ depends: []
 recommends: [sd5-web-verify]
 risk: safe
 status: stable
-version: 0.93
+version: 0.94
 authority: 4
 platforms: [web, b4j, banano, python, markdown, json]
 ```

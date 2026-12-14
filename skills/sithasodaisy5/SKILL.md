@@ -192,6 +192,19 @@ Everything else: [component-index.md](references/component-index.md).
 - [references/banano-essentials.md](references/banano-essentials.md) — distilled BANano substrate facts (AppStart/BANano_Ready, ForLater assets, PWA) with page citations to `BANanoEssentialsV1.09.pdf`
 - [references/framework-internals.md](references/framework-internals.md) — read-only wrapper mechanics: .b4xlib build, SDUI5Button-traced anatomy, UIShared engine, UsesX bundles, daisyUI upstream mapping, gap protocol
 - [references/daisyui-mapping.md](references/daisyui-mapping.md) — study-to-wrapper record: name mapping, class-verification protocol with worked samples, upstream-skill observations
+- [references/sd5-primer.md](references/sd5-primer.md) — SithasoDaisy5 + BANano + daisyUI/Tailwind primer for agents new to the stack
+- [references/base-properties-dsl.md](references/base-properties-dsl.md) — 7 base designer properties and compact DSL syntax shared across `SDUI5*` components
+- [references/designer-property-accessors.md](references/designer-property-accessors.md) — source audit mapping every designer property to its named setter/getter
+- [references/component-default-traps.md](references/component-default-traps.md) — silent placeholder, structural flag, and fixed-size defaults to override explicitly
+- [references/negative-knowledge.md](references/negative-knowledge.md) — numbered anti-hallucination rules (`NEG-001`–`NEG-053`) with Wrong/Correct pairs
+- [references/daisyui-compatibility.md](references/daisyui-compatibility.md) — daisyUI / Tailwind web concept → `SDUI5*` translation table
+- [references/page-architectures.md](references/page-architectures.md) — conceptual page composition patterns (`ARCH-01`–`ARCH-10`)
+- [references/creative-director.md](references/creative-director.md) — Stage-3 pre-build design reasoning: brand mood, density, palette, and 4-state UI
+- [references/ux-master-doctrine.md](references/ux-master-doctrine.md) — quantitative UI/UX laws (Fitts, Hick, Miller, WCAG 2.2 AA)
+- [references/uses-assets-map.md](references/uses-assets-map.md) — `Uses*` lazy-loader → `UI.LoadAssetsOnDemand` → component asset dependencies
+- [references/intent-to-skill.md](references/intent-to-skill.md) — deterministic task/keyword → skill routing resolution table
+- [references/external-source-protocol.md](references/external-source-protocol.md) — precedence and verification rules for upstream docs (daisyUI, BANano, Iconify)
+- [references/framework-drift.md](references/framework-drift.md) — provenance refresh and drift detection workflow against `SithasoDaisy5.b4j`
 
 ## Scope & Limits
 

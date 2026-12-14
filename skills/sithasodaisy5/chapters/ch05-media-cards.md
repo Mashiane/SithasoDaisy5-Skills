@@ -31,9 +31,9 @@ Sub BuildBentoHeroCard(ParentRowID As String, ColID As String, CardID As String)
     badge.Initialize(Me, CardID & "_badge", CardID & "_badge")
     badge.ParentID = card.ID
     badge.Color = "primary"
-    badge.Style = "soft"
+    badge.Soft = True
     badge.Size = "sm"
-    badge.Icon = "fa-solid fa-star"
+    badge.LeftIcon = "./assets/check-solid.svg"
     badge.Text = "Intelligence Engine"
     badge.Classes = "mb-4 font-semibold"
     BANano.Await(badge.AddComponent)

@@ -196,9 +196,9 @@ In `pgIndex.bas` (or app startup), inject the Google Font stylesheet using the f
 ```b4j
 ' In pgIndex.bas: Initialize
 Sub Initialize
-    App.Initialize(Me)
+    BANano.Await(App.Initialize(Me))
     ' Load curated modern typography once at app start
-    App.LoadAssetsOnDemand("google-font-jakarta", Array("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"))
+    BANano.Await(App.UI.LoadAssetsOnDemand("google-font-jakarta", Array("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap")))
 
     ' Set pageview with default font and ambient surface
     App.AddClass("font-['Plus_Jakarta_Sans',sans-serif] bg-base-200/30 text-base-content antialiased min-h-screen")

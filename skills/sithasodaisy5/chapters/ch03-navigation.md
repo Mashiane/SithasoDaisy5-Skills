@@ -37,7 +37,7 @@ Sub BuildModernTopNav(ParentID As String, PageTitle As String)
     badgeVer.ParentID = rowBrand.ID
     badgeVer.Size = "xs"
     badgeVer.Color = "primary"
-    badgeVer.Style = "soft"
+    badgeVer.Soft = True
     badgeVer.Text = "v5.2"
     BANano.Await(badgeVer.AddComponent)
 
@@ -52,10 +52,10 @@ Sub BuildModernTopNav(ParentID As String, PageTitle As String)
     Dim btnSearch As SDUI5Button
     btnSearch.Initialize(Me, "btnSearch", "btnSearch")
     btnSearch.ParentID = rowActions.ID
-    btnSearch.Style = "ghost"
+    btnSearch.Ghost = True
     btnSearch.Size = "sm"
     btnSearch.Classes = "text-base-content/70 hover:text-base-content gap-2"
-    btnSearch.Icon = "fa-solid fa-magnifying-glass"
+    btnSearch.LeftIcon = "./assets/magnifying-glass-solid.svg"
     btnSearch.Text = "Search (Ctrl+K)"
     BANano.Await(btnSearch.AddComponent)
 
@@ -63,12 +63,16 @@ Sub BuildModernTopNav(ParentID As String, PageTitle As String)
     Dim avatarUser As SDUI5Avatar
     avatarUser.Initialize(Me, "avatarUser", "avatarUser")
     avatarUser.ParentID = rowActions.ID
+    avatarUser.AvatarType = "placeholder"
     avatarUser.Size = "sm"
-    avatarUser.Rounded = "full"
-    avatarUser.Classes = "ring-2 ring-primary/30"
+    avatarUser.Mask = "circle"
+    avatarUser.Ring = True
+    avatarUser.RingColor = "primary"
+    avatarUser.RingOffset = "2"
     ' Initials placeholder or verified asset
-    avatarUser.Text = "JD"
-    avatarUser.Color = "primary"
+    avatarUser.Placeholder = "JD"
+    avatarUser.AvatarColor = True
+    avatarUser.BackgroundColor = "primary"
     BANano.Await(avatarUser.AddComponent)
 End Sub
 ```

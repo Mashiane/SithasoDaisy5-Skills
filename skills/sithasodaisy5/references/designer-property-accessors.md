@@ -441,9 +441,9 @@ Source: `SDUI5LottiePlayer.bas` · Skill: [`components/SDUI5LottiePlayer.md`](..
 
 Accessor names that differ from their designer keys: `RawClasses` → `setClasses` / `getClasses` (Raw prefix alias); `RawStyles` → `setStyles` / `getStyles` (Raw prefix alias); `RawAttributes` → `setAttributes` / `getAttributes` (Raw prefix alias).
 
-### SDUI5Megamenu
+### SDUI5MegaMenu
 
-Source: `SDUI5Megamenu.bas` · Skill: [`components/SDUI5Megamenu.md`](../components/SDUI5Megamenu.md)
+Source: `SDUI5MegaMenu.bas` · Skill: [`components/SDUI5MegaMenu.md`](../components/SDUI5MegaMenu.md)
 
 Accessor names that differ from their designer keys: `RawClasses` → `setClasses` / `getClasses` (Raw prefix alias); `RawStyles` → `setStyles` / `getStyles` (Raw prefix alias); `RawAttributes` → `setAttributes` / `getAttributes` (Raw prefix alias).
 
@@ -733,9 +733,9 @@ Source: `SDUI5TextBox.bas` · Skill: [`components/SDUI5TextBox.md`](../component
 
 Accessor names that differ from their designer keys: `RawClasses` → `setClasses` / `getClasses` (Raw prefix alias); `RawStyles` → `setStyles` / `getStyles` (Raw prefix alias); `RawAttributes` → `setAttributes` / `getAttributes` (Raw prefix alias).
 
-### SDUI5Textrotate
+### SDUI5TextRotate
 
-Source: `SDUI5Textrotate.bas` · Skill: [`components/SDUI5Textrotate.md`](../components/SDUI5Textrotate.md)
+Source: `SDUI5TextRotate.bas` · Skill: [`components/SDUI5TextRotate.md`](../components/SDUI5TextRotate.md)
 
 Accessor names that differ from their designer keys: `RawClasses` → `setClasses` / `getClasses` (Raw prefix alias); `RawStyles` → `setStyles` / `getStyles` (Raw prefix alias); `RawAttributes` → `setAttributes` / `getAttributes` (Raw prefix alias).
 

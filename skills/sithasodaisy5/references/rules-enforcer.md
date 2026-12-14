@@ -185,6 +185,13 @@ Version=10
 **What**: `SDUI5Stat`, `SDUI5Dock`, `SDUI5Carousel`, `SDUI5Timeline`, `SDUI5Accordion`, `SDUI5SweetAlert` need non-standard mount sequences. Confirm the deviation is documented for that component before using.  
 **Why**: Generic 3-step fails on these.
 
+<a id="rule-table-001"></a>
+### RULE-TABLE-001 — L4 — Add `SDUI5Table` Columns After `AddComponent`
+
+**What**: Always call `BANano.Await(table.AddComponent)` BEFORE calling `table.AddColumn*`.  
+**Why**: `AddColumn*` mutates the live DOM immediately (`NEG-052`); calling it before `AddComponent` produces an empty `<thead>` and missing filter cells (`component-default-traps.md` §5).  
+**Source**: `component-default-traps.md` §5; `components/SDUI5Table.md`.
+
 ---
 
 ## 5. Interaction, Ergonomics & State Rules
@@ -270,6 +277,13 @@ Reserve `.Classes` for responsive overrides (`md:*`), transitions/animations, fl
 At minimum, check full-width sizing in columns, border, surface color, direction, and placeholder options.
 **Why**: Designer defaults are tuned for standalone canvas drops; they frequently contradict responsive or prompt-specific layouts.
 **Source**: `component-default-setters.md`, `context-aware-defaults.md`.
+
+<a id="rule-theme-001"></a>
+### RULE-THEME-001 — L2 — Host-Owned Theme Selection
+
+**What**: Theme selection is owned by the host app (`app.SetTheme(...)`); do not instantiate a standalone `SDUI5ThemeController` unless the user explicitly asks for a user-facing theme picker.  
+**Why**: Keeps theme state centralized on `SDUI5App` and avoids unrequested header/drawer chrome (`ch07-recipes.md`).  
+**Source**: `chapters/ch07-recipes.md`.
 
 <a id="rule-asset-001"></a>
 ### RULE-ASSET-001 — L4 — Local Icon and Image Paths
@@ -378,6 +392,7 @@ Ship the file locally; never hotlink a remote URL at runtime.
 | MOUNT-002 No invented APIs | L4 | Compile/runtime fail | `--check-apis` |
 | MOUNT-003 Demonstrated status | L4 | Runtime failures | `--check-status` |
 | MOUNT-004 Component exists | L4 | No API surface | `--check-coverage` |
+| TABLE-001 Table AddColumn* after AddComponent | L4 | Empty `<thead>` / missing filters | `component-default-traps.md` §5 |
 | INTERACT-001 Touch targets | L4 | Fitts/WCAG fail | `--check-targets` |
 | INTERACT-002 Nav ≤ 5 | L2 advisory | Hick's Law | (no gate — justify in trace) |
 | INTERACT-003 State coverage | L4 | Blank screen | `verify-conformance` 6/6 (heuristic) + Stage 9 review |
@@ -387,6 +402,7 @@ Ship the file locally; never hotlink a remote URL at runtime.
 | PROP-001 Property-first styling | L4 | Duplicated/bypassed class assembly | `pre-scan.ps1` |
 | PROP-002 Suffix-only size/elevation | L4 | Doubled class (`w-w-full`) | `pre-scan.ps1` |
 | DEFAULTS-001 Prompt-to-setter alignment | L2 | Wrong layout/style from defaults | review |
+| THEME-001 Host-owned theme selection | L2 | Unrequested theme switcher chrome | `ch07-recipes.md` |
 | ASSET-001 Local icon/image paths | L4 | Broken icon / 404 | `pre-scan.ps1` |
 | ANTI-001 No raw HTML/CSS | L5 | Breaks framework | `--check-output` |
 | ANTI-002 No lib edits | L4 | Lost work | manual check |
