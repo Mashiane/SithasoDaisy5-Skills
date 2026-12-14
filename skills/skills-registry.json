@@ -184,6 +184,67 @@
                        "version":  "0.94"
                    },
                    {
+                       "authority":  2,
+                       "category":  "domain",
+                       "depends":  [
+                                       "sithasodaisy5"
+                                   ],
+                       "description":  "Build, query, authenticate, and troubleshoot PocketBase backends with SDUIPocketBase in SithasoDaisy5 (B4J/BANano).",
+                       "entry":  "skills/sd5-web-pocketbase/SKILL.md",
+                       "id":  "sd5-web-pocketbase",
+                       "keywords":  [
+                                        "SDUIPocketBase",
+                                        "pocketbase",
+                                        "OpenPocketBase",
+                                        "UsesPocketBase",
+                                        "InitializeOnConnection",
+                                        "SetSchemaFromDataModel",
+                                        "SELECT_RAW"
+                                    ],
+                       "name":  "sd5-web-pocketbase",
+                       "platforms":  [
+                                         "web"
+                                     ],
+                       "recommends":  [
+                                          "sd5-web-verify",
+                                          "sd5-web-table"
+                                      ],
+                       "risk":  "code-generation",
+                       "status":  "stable",
+                       "version":  "0.94"
+                   },
+                   {
+                       "authority":  2,
+                       "category":  "domain",
+                       "depends":  [
+                                       "sithasodaisy5"
+                                   ],
+                       "description":  "Build, configure, paginate, compute columns, export, and troubleshoot SDUI5Table grids in SithasoDaisy5 (B4J/BANano).",
+                       "entry":  "skills/sd5-web-table/SKILL.md",
+                       "id":  "sd5-web-table",
+                       "keywords":  [
+                                        "SDUI5Table",
+                                        "data table",
+                                        "AddDesignerColums",
+                                        "SetItemsPaginate",
+                                        "SetColumnComputeValue",
+                                        "UpdateColumnVisibility",
+                                        "SaveLastAccessedPage",
+                                        "AddColumn"
+                                    ],
+                       "name":  "sd5-web-table",
+                       "platforms":  [
+                                         "web"
+                                     ],
+                       "recommends":  [
+                                          "sd5-web-verify",
+                                          "sd5-web-pocketbase"
+                                      ],
+                       "risk":  "code-generation",
+                       "status":  "stable",
+                       "version":  "0.94"
+                   },
+                   {
                        "authority":  4,
                        "category":  "orchestration",
                        "depends":  [

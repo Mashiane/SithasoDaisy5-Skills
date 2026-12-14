@@ -9,21 +9,25 @@ description: SithasoDaisy5 SDUIPocketBase component reference — designer prope
 ## Source References
 
 - **Framework Source** *(read-only reference; do not add this `.bas` file to an app that uses the SithasoDaisy5 `.b4xlib`)*: [`SDUIPocketBase.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5/SDUIPocketBase.bas)
-- **Demo References**: No direct `As`/`New` type reference was detected in the audited `pg*.bas` demo snapshot.
+- **Demo References**: No direct `As`/`New` type reference was detected in the audited framework `pg*.bas` demo snapshot.
+- **External BANano Demo Evidence (separate from framework API authority)**: `C:\b4j\workspace\AddressBookPocketBase\B4J` (`AddressBookPocketBase.b4j`, `pgIndex.bas`, `pgDashboard.bas`, `pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`) — uses `App.UsesPocketBase`, `App.OpenPocketBase`, `App.AddDataModel*`, `SDUIPocketBase.InitializeOnConnection`, `SetSchemaFromDataModel`, `COUNT_ALL`, `SELECT_RAW`, `SELECT_ALL`, `READ`, `READ_ID_BY`, `PrepareRecord`/`SetField`/`CREATE`/`UPDATE`/`DELETE`, `NextRow`, and `NextID`. See the companion [sd5-web-pocketbase](../../sd5-web-pocketbase/SKILL.md) skill.
 <!-- GENERATED_SOURCE_REFERENCES_END -->
 
 ## Core Idea
 _PocketBase backend client — records CRUD, admin/user auth, files, filters and realtime connection._
 
-This is a **service module**, not a designer component: no `DesignerCreateView`, no designer properties, no daisyUI class emission. Add it to the B4J project and call its methods directly.
-## Skeleton Contract
-Every SithasoDaisy5 component follows the same shape (see SDUI5Component base):
-1. `Initialize(Callback, Name, EventName)` — sets `mCallBack`, `mName`, `mEventName`, calls `SetDefaults`.
-2. `ParentID` (property / `setParentID(id)`) — attach point in the DOM.
-3. `DesignerCreateView(Target, Props)` — INTERNAL (called by `AddComponent`, never from app code); reads `CustProps`, pushes daisyUI classes via `UI.AddClassDT/AddColorDT/AddRoundedDT/AddShadowDT`, appends `[BANCLEAN]<tag id="{name}">`, wires `UI.OnEvent`.
-4. Live setters mutate the DOM via `UI.*ByID("{name}_child")`.
+This is a **service module** included in `SithasoDaisy5.b4xlib`, not a DOM/designer component: no `ParentID`, no `DesignerCreateView`, no `AddComponent`, no designer properties, and no daisyUI class emission. Do not copy `SDUIPocketBase.bas` into an app project that consumes `SithasoDaisy5.b4xlib`.
 
-**Init signature**: `Initialize(Module As Object, eventName As String, url As String, TableName As String)` | **Has DesignerCreateView**: No
+## Lifecycle and Dependencies
+
+1. Register schemas once in `pgIndex` (`App.AddDataModel` + `App.AddDataModelStrings`), or configure `SchemaAdd*` before `CREATE`.
+2. Load `pocketbase.umd.js` once via `BANano.Await(App.UsesPocketBase)` before opening a client or initializing `SDUIPocketBase`.
+3. Open a shared client once (`Main.PocketBase = App.OpenPocketBase(Main.PocketBaseURL, False)`) and attach per-operation instances with `InitializeOnConnection` + `SetSchemaFromDataModel(App.DataModels)`.
+
+**Init signatures**:
+- `Initialize(Module As Object, eventName As String, url As String, TableName As String) As SDUIPocketBase`
+- `InitializeOnConnection(Module As Object, connection As BANanoObject, eventName As String, url As String, TableName As String) As SDUIPocketBase`
+**Has DesignerCreateView**: No
 ## Designer Properties
 _(inherits from SDUI5Component base — see base contract)_
 ## Events
@@ -342,8 +346,20 @@ Wire in parent: `Sub pocketbase_<eventname>(e As BANanoEvent)` — the handler n
 _(none emitted directly — relies on base/CustProps)_
 ## Code Example
 ```b4j
-Dim svc As SDUIPocketBase
-svc.Initialize(Module As Object, eventName As String, url As String, TableName As String)
+' 1. Once in pgIndex.Initialize:
+App.AddDataModel("categories", "id", False)
+App.AddDataModelStrings("categories", Array("id", "name", "color"))
+BANano.Await(App.UsesPocketBase)
+Main.PocketBase = App.OpenPocketBase(Main.PocketBaseURL, False)
+
+' 2. Per query/save in a page module:
+Dim db As SDUIPocketBase
+db.InitializeOnConnection(Me, Main.PocketBase, "categories", Main.PocketBaseURL, "categories")
+db.SetSchemaFromDataModel(App.DataModels)
+db.CLEAR_WHERE
+db.ADD_ORDER_BY("name")
+BANano.Await(db.SELECT_ALL)
 ```
 ## Composes With
-- Pairs with the SDUI5 page components: call service methods from page/component event handlers.
+- Pairs with `SDUI5App` (`UsesPocketBase`, `OpenPocketBase`, `AddDataModel*`), `SDUI5Table` (`SetItemsPaginate(db.result)`), and `SDUI5Select` (`SetOptionsFromMap`).
+- See [sd5-web-pocketbase](../../sd5-web-pocketbase/SKILL.md) for verified CRUD, lookup-map, duplicate-check, and `SELECT_RAW` patterns.

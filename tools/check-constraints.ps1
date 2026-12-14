@@ -46,8 +46,11 @@ $refCount = @(Get-ChildItem -LiteralPath (Join-Path $sd5Dir "references") -Filte
 $chapCount = @(Get-ChildItem -LiteralPath (Join-Path $sd5Dir "chapters") -Filter "*.md" -File).Count
 $negText = [System.IO.File]::ReadAllText((Join-Path $sd5Dir "references/negative-knowledge.md"))
 $negCount = [regex]::Matches($negText, '(?m)^###\s+NEG-\d+').Count
+$regObj = Get-Content -LiteralPath (Join-Path $Root "skills/skills-registry.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$skillCount = @($regObj.skills).Count
 
 if ($compCount -ge 163) { Add-Pass "Component count ($compCount) >= 163" } else { Add-Fail "Component count ($compCount) < 163" }
+if ($skillCount -ge 12) { Add-Pass "Production skills ($skillCount) >= 12" } else { Add-Fail "Production skills ($skillCount) < 12" }
 if ($refCount -ge 33) { Add-Pass "Reference guides ($refCount) >= 33" } else { Add-Fail "Reference guides ($refCount) < 33" }
 if ($chapCount -ge 7) { Add-Pass "Domain chapters ($chapCount) >= 7" } else { Add-Fail "Domain chapters ($chapCount) < 7" }
 if ($negCount -ge 53) { Add-Pass "Formalized NEG rules ($negCount) >= 53" } else { Add-Fail "Formalized NEG rules ($negCount) < 53" }

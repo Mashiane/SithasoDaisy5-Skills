@@ -20,6 +20,7 @@ description: SithasoDaisy5 SDUI5Table component reference — designer propertie
   - [`pgTable2.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable2.bas)
   - [`pgTable3.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable3.bas)
   - [`pgTableExpand.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTableExpand.bas)
+- **External BANano Demo Evidence (separate from framework API authority)**: `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`) — demonstrates Designer-bound `SDUI5Table` setup with `AddColumnColor`, `AddColumnAvatarPlaceholder`, `AddColumnTitleSubTitle`, `AddColumnEmail`, `SetColumnHidden`, `SetColumnComputeValue`, the closing sequence (`AddDesignerColums`, `UpdateColumnVisibility`, `MoveBackButton`), `SetItemsPaginate`, `SaveLastAccessedPage` / `ShowLastAccessedPage`, and `RefreshColumnVisibility`. See the companion [sd5-web-table](../../sd5-web-table/SKILL.md) skill.
 <!-- GENERATED_SOURCE_REFERENCES_END -->
 
 ## Core Idea
@@ -862,24 +863,49 @@ Wire in parent: `Sub table_<eventname>(e As BANanoEvent)` — the handler name i
 
 ## Verified Demo Usage
 
-Real syntax from [`pgTable.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable.bas) (verified demo):
+Real syntax from [`pgTable.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable.bas) and external [`pgContacts.bas`](file:///C:/b4j/workspace/AddressBookPocketBase/B4J/pgContacts.bas):
 
 ```b4j
-Private table1 As SDUI5Table		'ignore
-BANano.Await(SDUI5Container1.AddComponent)
+Private tblContacts As SDUI5Table		'ignore
+BANano.LoadLayout(App.PageView, "contactsview")
+tblContacts.HasAlphaChooser = True
+tblContacts.AlphaChooserColumn = "fullname"
+tblContacts.HasColumnChooser = True
+tblContacts.HasEdit = True
+tblContacts.AddColumnAvatarPlaceholder("abbreviation", "", "40px", App.MASK_CIRCLE, "")
+tblContacts.SetColumnComputeValue("abbreviation", "ComputeValueAbbreviation")
+tblContacts.AddColumnTitleSubTitle("fullname", "Full Name", "mobile")
+tblContacts.AddDesignerColums
+tblContacts.UpdateColumnVisibility
+tblContacts.MoveBackButton
+BANano.Await(tblContacts.SetItemsPaginate(records))
 ```
 
 ## Emits (daisyUI classes pushed in DesignerCreateView)
 **Classes**: `card card-border w-full bg-base-100`
 ## Code Example
-<!-- A minimal Initialize → ParentID → AddComponent → wire → mutate snippet. Fill for high-value components. -->
 ```vb
-Dim table As SDUI5Table
-table.Initialize(Me, "SDUI5Table", "SDUI5Table")
-table.ParentID = "placeholder"
-BANano.Await(table.AddComponent)   ' DesignerCreateView runs internally
+' Programmatic creation (when not loaded from a .bjl layout):
+Dim tbl As SDUI5Table
+tbl.Initialize(Me, "tbl", "tbl")
+tbl.ParentID = "tableHost"
+tbl.Title = "Contacts"
+tbl.IsZebra = True
+tbl.Pagination = True
+tbl.ItemsPerPage = "10"
+tbl.HasEdit = True
+tbl.HasDelete = True
+BANano.Await(tbl.AddComponent)
+
+tbl.AddColumn("fullname", "Full Name")
+tbl.AddColumnBadge("status", "Status", "primary")
+tbl.SetColumnComputeColor("status", "ComputeStatusColor")
+tbl.AddDesignerColums
+tbl.UpdateColumnVisibility
+tbl.MoveBackButton
+BANano.Await(tbl.SetItemsPaginate(rows))
 ```
 ## Composes With
-<!-- Parent containers / child items / sibling components this pairs with. Fill for high-value components. -->
 - Inherits base behavior from **SDUI5Component** (Visible/Enabled/Position/Margins/Paddings/RawClasses/RawStyles/RawAttributes/Height/Width/TextSize/BackgroundImage).
-- Add to a parent via `ParentID` then `BANano.Await(AddComponent)` — never call `DesignerCreateView` explicitly; `AddComponent` runs it internally.
+- Add to a parent via `ParentID` then `BANano.Await(AddComponent)` (or load via `BANano.LoadLayout`) — never call `DesignerCreateView` explicitly; `AddComponent` runs it internally.
+- Pairs with [sd5-web-pocketbase](../../sd5-web-pocketbase/SKILL.md) (`SetItemsPaginate(db.result)`), `SDUI5Modal` for Add/Edit/Clone forms, and [sd5-web-table](../../sd5-web-table/SKILL.md) for column builders, computed callbacks, pagination preservation, and Excel export.

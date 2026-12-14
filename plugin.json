@@ -13,7 +13,9 @@
                    "sd5-web-regression",
                    "sd5-visual-analysis",
                    "sd5-code-smells",
-                   "sd5-web-chart"
+                   "sd5-web-chart",
+                   "sd5-web-pocketbase",
+                   "sd5-web-table"
                ],
     "triggers":  [
                      "sithasodaisy5",
@@ -54,6 +56,10 @@
                      "SDUI5WebChart",
                      "sithasowebcharts",
                      "web chart",
-                     "chartkick"
+                     "chartkick",
+                     "SDUIPocketBase",
+                     "pocketbase",
+                     "SDUI5Table",
+                     "data table"
                  ]
 }

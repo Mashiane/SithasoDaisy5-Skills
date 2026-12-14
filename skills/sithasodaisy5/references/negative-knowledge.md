@@ -195,7 +195,7 @@ End If
 
 **Wrong**: Manually `JSON.parse(...)` for app data.  
 **Reality**: `app` exposes typed wrappers.  
-**Correct**: `app.LocalStorageGet` (already JSON-aware), `app.PBCollection(...)` for PocketBase, etc.
+**Correct**: `app.LocalStorageGet` (already JSON-aware), `SDUIPocketBase.InitializeOnConnection(...)` for PocketBase, etc.
 
 ---
 

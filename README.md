@@ -4,7 +4,7 @@
 
 [![B4X Forum Thread](https://img.shields.io/badge/B4X_Forum-SithasoDaisy5-007ACC?style=flat&logo=b4x)](https://www.b4x.com/android/forum/threads/web-sithasodaisy5-create-websites-webapps-with-the-power-of-the-abstract-designer-opensource.165095/#content)
 [![GitHub Release](https://img.shields.io/badge/Release-v0.94-blue.svg)](https://github.com/Mashiane/SithasoDaisy5-Skills/releases)
-[![Skills Suite](https://img.shields.io/badge/Skills-10_Modules-purple.svg)](#available-skills)
+[![Skills Suite](https://img.shields.io/badge/Skills-12_Modules-purple.svg)](#available-skills)
 [![Components](https://img.shields.io/badge/Components-163_Module_References-brightgreen.svg)](https://github.com/Mashiane/SithasoDaisy5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -240,7 +240,7 @@ End Sub
 
 ## Available Skills
 
-The suite includes 10 production skills:
+The suite includes 12 production skills:
 
 <!-- AUTOGEN_SKILLS_START -->
 | Skill | Authority | Category | When to Use (Triggers) | Core Objective & Output |
@@ -252,7 +252,9 @@ The suite includes 10 production skills:
 | **sd5-visual-analysis** | L3 | visual-analysis | screenshot to code, replicate design, mockup to app, wireframe to code, visual forensics... | Design-to-code forensics for SithasoDaisy5. Turns a screenshot, mockup, wireframe, or reference URL into verified B4J/SDUI5 code via the 10-stage visual pipeline - function-first extraction (NEVER literal pixel mapping), screen contract, implementation through the orchestrator gates, then capture-and-compare fidelity review. Use when the user provides a design reference to replicate. |
 | **sd5-web-chart** | L2 | visualization | SDUI5WebChart, sithasowebcharts, web chart, chartkick, banano chart, Chart.js | Build, style, audit, and troubleshoot source-backed interactive charts with SDUI5WebChart in B4J/BANano. |
 | **sd5-web-orchestrator** | L4 | orchestration | orchestrate, release gate, first-time-right, ship app, build full app... | Turn a plain-language request into a complete source-grounded SithasoDaisy5 B4J/BANano app and carry it through planning, implementation, static/build/runtime/visual/regression gates, and an evidence-based delivery decision. Use for greenfield apps, complete features, or release work. |
+| **sd5-web-pocketbase** | L2 | domain | SDUIPocketBase, pocketbase, OpenPocketBase, UsesPocketBase, InitializeOnConnection, SetSchemaFromDataModel, SELECT_RAW | Build, query, authenticate, and troubleshoot PocketBase backends with SDUIPocketBase in SithasoDaisy5 (B4J/BANano). |
 | **sd5-web-regression** | L4 | quality | regression, modify existing app, refactor, bug fix, impact analysis... | Assess and verify change impact in an existing SithasoDaisy5 B4J/BANano app. Use for bug fixes, refactors, shared component or route changes, and release readiness; report pre-existing failures separately. |
+| **sd5-web-table** | L2 | domain | SDUI5Table, data table, AddDesignerColums, SetItemsPaginate, SetColumnComputeValue, UpdateColumnVisibility | Build, configure, paginate, compute columns, export, and troubleshoot SDUI5Table grids in SithasoDaisy5 (B4J/BANano). |
 | **sd5-web-verify** | L4 | verification | verify app, conformance check, pre-scan, gate, coverage contract... | Quality inspection and conformance gate for SithasoDaisy5 web apps. Pre-scan (L4) catches banned patterns; verify-conformance (L5) enforces the Skill Coverage Contract + lifecycle + wiring. Used by sd5-web-orchestrator gates G3/G4/G6/G8. |
 | **sithasodaisy5** | L2 | domain | sithasodaisy5, sdui5, b4j component, banano, daisyui native... | SithasoDaisy5 - B4J/BANano component library (daisyUI + Tailwind) transpiled to JS. Use when building web apps/UIs with SithasoDaisy5 components in B4J/BANano, when you need a component's designer properties, events, setters, emitted daisyUI classes, or the app scaffold (SDUI5App), theme system, UsesX lazy-loaders, or the SDUI5Component skeleton contract. Produces B4J `.bas` code that calls the framework; never raw HTML. |
 <!-- AUTOGEN_SKILLS_END -->
@@ -269,6 +271,8 @@ The suite includes 10 production skills:
 | **implement feature, vertical slice, connect screen** | sd5-feature-engineer, sithasodaisy5, sd5-web-verify | slice needs domain + gate | bootstrap (not greenfield), orchestrator (single feature, not release) |
 | **compose UI, screen, form, dashboard, card, modal, DaisyUI web** | sithasodaisy5, sd5-web-verify | domain generation + conformance gate | generic styling skill (platform mismatch; authority 6 loses to 2) |
 | **web chart, SDUI5WebChart, Chart.js, chartkick, visualization** | sd5-web-chart, sithasodaisy5, sd5-web-verify | chart specialization + domain shell + conformance gate | generic JS charting libs (raw Chart.js violates framework encapsulation) |
+| **pocketbase, SDUIPocketBase, OpenPocketBase, UsesPocketBase, SELECT_RAW** | sd5-web-pocketbase, sithasodaisy5, sd5-web-verify | verified PocketBase lifecycle + schema/CRUD patterns + gate | raw fetch or copy-pasted SDUIPocketBase.bas (throws or duplicates b4xlib) |
+| **data table, SDUI5Table, SetItemsPaginate, AddDesignerColums, SetColumnComputeValue** | sd5-web-table, sithasodaisy5, sd5-web-verify | table column builders + closing sequence + pagination state + gate | raw HTML tables or unbounded row binding (violates RULE-ANTI-001 and NEG-022) |
 | **screenshot to web app, recreate screenshot, mockup to B4J, wireframe to code** | sd5-visual-analysis + sd5-application-planner + sithasodaisy5 + sd5-web-verify; add sd5-project-bootstrap for a new app and sd5-web-regression for an existing app | visual forensics -> canonical screen contract -> verified BANano/SDUI5 mapping -> appropriate app gates | image-to-code workflow (skips contracts, API truth, or existing-app impact) |
 | **adapt another app's screenshot, use screenshot as inspiration** | sd5-visual-analysis + sd5-application-planner + sithasodaisy5 + sd5-web-verify when implementing | extract structure and hierarchy while preserving the destination app's approved design system | faithful brand copy when the user asked for adaptation |
 | **compare current web app screenshot with target** | sd5-visual-analysis + sd5-web-regression + sithasodaisy5 + sd5-web-verify when changing the app; sd5-web-verify for review only | classify current-state evidence, protect existing behavior, and review the rendered result against the target | treating the current screenshot as the target without user intent |
