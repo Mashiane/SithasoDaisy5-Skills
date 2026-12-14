@@ -9,11 +9,12 @@ description: Source-verified SithasoDaisy5 SDUI5WebChart API, properties, events
 
 - Framework source: `C:\b4j\workspace\0SithasoDaisy5\SDUI5WebChart.bas` (designer properties lines 20-159; Initialize line 370; events lines 8-18; SHA-256 `47ad0c7964513380cc55609063daaacc3bd272fc4572b6fc90797f1a5f29be25`; configured local snapshot, no Git metadata in that checkout).
 - Framework registration: `SithasoDaisy5.b4j` `Module145=SDUI5WebChart`; project SHA-256 `9dc6168e02bc7e66fd671ee0b273648451b6a096a2b14144b5cb66aa3e66a2b3`.
-- Demo evidence: no direct type declaration in the configured B4J `pg*.bas` modules (checked 2026-12-14).
+- Framework demo snapshot evidence: no direct `As`/`New SDUI5WebChart` reference in the audited framework `pg*.bas` snapshot (`C:\b4j\workspace\0SithasoDaisy5DemoCode\B4J\pg*.bas`, checked 2026-12-14).
+- External BANano demo evidence (separate from framework API authority): `C:\b4a\workspace\B4XChartKick\demo\BANano` (`SithasoDaisy5WebCharts.b4j`) — `pgIndex.bas` calls `BANano.Await(App.UsesWebCharts)`; `pgHome.bas` initializes and mounts `starterChart As SDUI5WebChart`; `pgViewer.bas` declares `chartViewer As SDUI5WebChart`; `modExamples1.bas`–`modExamples4.bas` implement `Build001`–`Build133`. See the companion [sd5-web-chart](../../sd5-web-chart/SKILL.md) skill and [example-index.md](../../sd5-web-chart/references/example-index.md).
 
 ## Core Idea
 
-B4J wrapper for SithasoWebCharts. Its source exposes designer properties, chart data/configuration methods, presets, update batching, and events. The audited B4J pg*.bas demo folder contains no direct SDUI5WebChart type declaration, so no chart setup example is inferred.
+B4J wrapper for SithasoWebCharts. Its source exposes designer properties, chart data/configuration methods, presets, update batching, and events. Framework API authority comes from `SDUI5WebChart.bas` (and `SithasoDaisy5.b4j`); the audited framework `pg*.bas` demo snapshot contains no direct `As`/`New SDUI5WebChart` declaration, while the external B4XChartKick BANano demo exercises live initialization and 133 chart examples (`Build001`–`Build133`).
 
 ## Lifecycle and Dependencies
 
@@ -687,7 +688,9 @@ Event names and argument signatures above are the source `#Event` declarations.
 
 ## Verified Demo Usage
 
-No direct As/New SDUI5WebChart type reference was detected in the configured B4J pg*.bas demo folder. The minimal snippet demonstrates source-verified initialization and mounting. The additional API composition below is verified against the component source, not a demo.
+No direct `As`/`New SDUI5WebChart` reference was detected in the audited framework `pg*.bas` demo snapshot (`C:\b4j\workspace\0SithasoDaisy5DemoCode\B4J\pg*.bas`). Separately, the external B4XChartKick BANano demo (`C:\b4a\workspace\B4XChartKick\demo\BANano`) demonstrates `SDUI5WebChart` across `pgIndex.bas` (`BANano.Await(App.UsesWebCharts)`), `pgHome.bas` (initialization, mounting, and `BeginUpdate`/`EndUpdate` series setup), `pgViewer.bas` (`chartViewer As SDUI5WebChart`), and `modExamples1.bas`–`modExamples4.bas` (`Build001`–`Build133`); see [sd5-web-chart](../../sd5-web-chart/SKILL.md) and [example-index.md](../../sd5-web-chart/references/example-index.md).
+
+The minimal snippet below demonstrates source-verified initialization and mounting. The additional API composition in the next section is verified against `SDUI5WebChart.bas`, keeping framework API authority distinct from external demo evidence.
 
 ## Code Example
 
@@ -702,7 +705,7 @@ BANano.Await(chart.AddComponent)
 
 ## Source-Verified Chart Configuration
 
-These method signatures and the `CHART_COLUMN` constant are declared in `SDUI5WebChart.bas`. This is a source-verified API composition, not a demo-backed example.
+These method signatures and the `CHART_COLUMN` constant are declared in `SDUI5WebChart.bas`. This is a source-verified framework API composition, not copied from the audited framework `pg*.bas` snapshot or an external demo.
 
 ```vb
 BANano.Await(app.UsesWebCharts)
