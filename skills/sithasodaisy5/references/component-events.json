@@ -1,0 +1,1305 @@
+{
+  "generated": "2026-12-14 16:18 UTC",
+  "components": {
+    "BANanoAnimeJS": [
+      {
+        "signature": "Update(anim As BANanoObject)"
+      },
+      {
+        "signature": "Begin(anim As BANanoObject)"
+      },
+      {
+        "signature": "Complete(anim As BANanoObject)"
+      },
+      {
+        "signature": "LoopComplete(anim As BANanoObject)"
+      },
+      {
+        "signature": "LoopBegin(anim As BANanoObject)"
+      },
+      {
+        "signature": "Change"
+      },
+      {
+        "signature": "ChangeBegin(anim As BANanoObject)"
+      },
+      {
+        "signature": "ChangeComplete(anim As BananoObject)"
+      }
+    ],
+    "BANanoAnimeJSItem": [],
+    "BANanoAnimeJSTimeLine": [],
+    "BANanoGreenAPI": [],
+    "SDUI5AOS": [],
+    "SDUI5Accordion": [
+      {
+        "signature": "Change(Item As String)"
+      }
+    ],
+    "SDUI5AdvancedCheckGroup": [
+      {
+        "signature": "Change(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Alert": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5App": [
+      {
+        "signature": "ConnectionChange(status As Boolean)"
+      },
+      {
+        "signature": "Notification_Show"
+      },
+      {
+        "signature": "Notification_Close"
+      },
+      {
+        "signature": "Notification_Error"
+      },
+      {
+        "signature": "Notification_Click(link As String)"
+      },
+      {
+        "signature": "TemplateItem_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "DarkTheme(e As BANanoEvent)"
+      },
+      {
+        "signature": "WindowResize(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Aura": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Avatar": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5AvatarGroup": [],
+    "SDUI5Badge": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "LeftClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "RightClick(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5BankCard": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5BarCode": [
+      {
+        "signature": "Valid(valid as Boolan)"
+      }
+    ],
+    "SDUI5BarcodeReader": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "ScanFailure(error As Object)"
+      },
+      {
+        "signature": "ScanSuccess(decodedText As String, decodedResult As Map)"
+      }
+    ],
+    "SDUI5BasicLabel": [],
+    "SDUI5BottomDrawer": [],
+    "SDUI5BottomNavigation": [
+      {
+        "signature": "Change(value As String)"
+      }
+    ],
+    "SDUI5BreadCrumbs": [],
+    "SDUI5Browser": [],
+    "SDUI5Button": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Card": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Carousel": [],
+    "SDUI5CarouselItem": [],
+    "SDUI5ChatBubble": [],
+    "SDUI5ChatItem": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5CheckBox": [
+      {
+        "signature": "Change(Value As Boolean)"
+      }
+    ],
+    "SDUI5CheckBoxGroup": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Client": [],
+    "SDUI5Code": [
+      {
+        "signature": "Download(e As BANanoEvent)"
+      },
+      {
+        "signature": "Refresh(e As BANanoEvent)"
+      },
+      {
+        "signature": "Back(e As BANanoEvent)"
+      },
+      {
+        "signature": "CustomButton(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Collapse": [],
+    "SDUI5Column": [],
+    "SDUI5Component": [],
+    "SDUI5Container": [],
+    "SDUI5ContextMenu": [
+      {
+        "signature": "ItemClick(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Conversation": [
+      {
+        "signature": "Reply(MessageID as string)"
+      }
+    ],
+    "SDUI5CountDown": [],
+    "SDUI5DatePickerTimeLine": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Device": [],
+    "SDUI5Diff": [],
+    "SDUI5Divider": [],
+    "SDUI5Dock": [],
+    "SDUI5Drawer": [
+      {
+        "signature": "Opened(Status As Boolean)"
+      }
+    ],
+    "SDUI5DrawerUser": [
+      {
+        "signature": "Exit(event As BANanoEvent)"
+      },
+      {
+        "signature": "Click(event As BANanoEvent)"
+      }
+    ],
+    "SDUI5DropDown": [],
+    "SDUI5DropZone": [
+      {
+        "signature": "Complete(fileObj As Object)"
+      }
+    ],
+    "SDUI5EasyMDE": [],
+    "SDUI5EmojiMart": [
+      {
+        "signature": "EmojiSelect(emoji As Map)"
+      },
+      {
+        "signature": "ClickOutside(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5EnjoyHint": [
+      {
+        "signature": "EnjoyStarted(e As BANanoEvent)"
+      },
+      {
+        "signature": "EnjoyEnded(e As BANanoEvent)"
+      },
+      {
+        "signature": "EnjoySkip(e As BANanoEvent)"
+      },
+      {
+        "signature": "EnjoyNext(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5EvoCalendar": [
+      {
+        "signature": "selectDate(event As Map, newDate As Object)"
+      },
+      {
+        "signature": "selectEvent(event As Map, newEvent As Object)"
+      },
+      {
+        "signature": "selectMonth(activeMonth As Object, monthIndex As Int)"
+      },
+      {
+        "signature": "selectYear(activeYear As Int)"
+      },
+      {
+        "signature": "destroy(event As Map)"
+      },
+      {
+        "signature": "toggleSidebar(isOpen As Boolean)"
+      },
+      {
+        "signature": "toggleEventList(isOpen As Boolean)"
+      }
+    ],
+    "SDUI5ExcelReport": [],
+    "SDUI5FAIconPicker": [
+      {
+        "signature": "Change(IconName As String)"
+      },
+      {
+        "signature": "SelectionChange(Items As List)"
+      }
+    ],
+    "SDUI5Fab": [],
+    "SDUI5FieldSet": [],
+    "SDUI5FileInput": [
+      {
+        "signature": "Change(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Filter": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Footer": [],
+    "SDUI5FooterTitle": [],
+    "SDUI5Form": [
+      {
+        "signature": "Submit(e As BaNanoEvent)"
+      }
+    ],
+    "SDUI5FrappeGantt": [
+      {
+        "signature": "Click(task As Map)"
+      },
+      {
+        "signature": "DoubleClick(task As Map)"
+      },
+      {
+        "signature": "DateChange(task As Map, startDate As Object, endDate As Object)"
+      },
+      {
+        "signature": "ProgressChange(task As Map, progress As Object)"
+      },
+      {
+        "signature": "ViewChange(mode As Object)"
+      },
+      {
+        "signature": "Hover(task As Map, screenX As Int, screenY As Int, event As Object)"
+      },
+      {
+        "signature": "DateClick(dateString As String)"
+      }
+    ],
+    "SDUI5FullCalendar": [
+      {
+        "signature": "EventClick(args As Map)"
+      },
+      {
+        "signature": "EventDrop(args As Map)"
+      },
+      {
+        "signature": "EventResize(args As Map)"
+      },
+      {
+        "signature": "Drop(args As Map)"
+      },
+      {
+        "signature": "DateClick(args As Map)"
+      },
+      {
+        "signature": "Select(args As Map)"
+      },
+      {
+        "signature": "NextMonth(e As BANanoEvent)"
+      },
+      {
+        "signature": "PrevMonth(e As BANanoEvent)"
+      },
+      {
+        "signature": "NextYear(e As BANanoEvent)"
+      },
+      {
+        "signature": "PrevYear(e As BANanoEvent)"
+      },
+      {
+        "signature": "DateRangeChange(startDate As String, endDate As String, lastView As string)"
+      }
+    ],
+    "SDUI5GenderChart": [],
+    "SDUI5GoogleAdSense": [],
+    "SDUI5GroupSelect": [
+      {
+        "signature": "Change(Selected As String)"
+      }
+    ],
+    "SDUI5Hero": [],
+    "SDUI5Hover3D": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5HoverGallery": [],
+    "SDUI5Image": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Indicator": [],
+    "SDUI5InfoCard": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Join": [],
+    "SDUI5JsonEditor": [
+      {
+        "signature": "OnError(err As Object)"
+      },
+      {
+        "signature": "OnChange(err As Object)"
+      },
+      {
+        "signature": "Save(e As BANanoEvent)"
+      },
+      {
+        "signature": "Download(e As BANanoEvent)"
+      },
+      {
+        "signature": "Refresh(e As BANanoEvent)"
+      },
+      {
+        "signature": "Back(e As BANanoEvent)"
+      },
+      {
+        "signature": "CustomButton(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5JsonTree": [],
+    "SDUI5KanBan": [
+      {
+        "signature": "ButtonClick(el As Map, boardId As String)"
+      },
+      {
+        "signature": "Click(el As Map)"
+      },
+      {
+        "signature": "Context(el As Map, event As BANAnoEvent)"
+      },
+      {
+        "signature": "DragBoard(el As Map, source As Map)"
+      },
+      {
+        "signature": "DragEl(el As Map, source As Map)"
+      },
+      {
+        "signature": "DragEndBoard(el As Map)"
+      },
+      {
+        "signature": "DragEndEl(el As Map)"
+      },
+      {
+        "signature": "DropEl(el As Map, target As Map, source As Map, sibling As Map)"
+      },
+      {
+        "signature": "DragItem(el As Map, source As Map)"
+      },
+      {
+        "signature": "DragItemEnd(el As Map)"
+      },
+      {
+        "signature": "DropItem(el As Map)"
+      },
+      {
+        "signature": "ClickItem(el As Map)"
+      },
+      {
+        "signature": "ContextItem(el As Map, event As BANAnoEvent)"
+      }
+    ],
+    "SDUI5Kbd": [],
+    "SDUI5Label": [],
+    "SDUI5Leaflet": [
+      {
+        "signature": "BaseLayerChange(e As Map)"
+      },
+      {
+        "signature": "OverlayAdd(e As Map)"
+      },
+      {
+        "signature": "OverlayRemove(e As Map)"
+      },
+      {
+        "signature": "LayerAdd(e As Map)"
+      },
+      {
+        "signature": "LayerRemove(e As Map)"
+      },
+      {
+        "signature": "ZoomLevelsChange(e As Map)"
+      },
+      {
+        "signature": "Resize(e As Map)"
+      },
+      {
+        "signature": "Unload(e As Map)"
+      },
+      {
+        "signature": "ViewReset(e As Map)"
+      },
+      {
+        "signature": "Load(e As Map)"
+      },
+      {
+        "signature": "ZoomStart(e As Map)"
+      },
+      {
+        "signature": "MoveStart(e As Map)"
+      },
+      {
+        "signature": "Zoom(e As Map)"
+      },
+      {
+        "signature": "Move(e As Map)"
+      },
+      {
+        "signature": "ZoomEnd(e As Map)"
+      },
+      {
+        "signature": "MoveEnd(e As Map)"
+      },
+      {
+        "signature": "PopupOpen(e As Map)"
+      },
+      {
+        "signature": "PopupClose(e As Map)"
+      },
+      {
+        "signature": "AutopanStart(e As Map)"
+      },
+      {
+        "signature": "TooltipOpen(e As Map)"
+      },
+      {
+        "signature": "TooltipClose(e As Map)"
+      },
+      {
+        "signature": "LocationError(e As Map)"
+      },
+      {
+        "signature": "LocationFound(e As Map)"
+      },
+      {
+        "signature": "Click(e As Map)"
+      },
+      {
+        "signature": "DblClick(e As Map)"
+      },
+      {
+        "signature": "MouseDown(e As Map)"
+      },
+      {
+        "signature": "MouseUp(e As Map)"
+      },
+      {
+        "signature": "MouseOver(e As Map)"
+      },
+      {
+        "signature": "MouseOut(e As Map)"
+      },
+      {
+        "signature": "MouseMove(e As Map)"
+      },
+      {
+        "signature": "ContextMenu(e As Map)"
+      },
+      {
+        "signature": "Keypress(e As Map)"
+      },
+      {
+        "signature": "PreClick(e As Map)"
+      },
+      {
+        "signature": "ZoomAnim(e As Map)"
+      },
+      {
+        "signature": "MarkerDragStart(e As Map)"
+      },
+      {
+        "signature": "MarkerDrag(e As Map)"
+      },
+      {
+        "signature": "MarkerDragEnd(e As Map)"
+      },
+      {
+        "signature": "MarkerClick(e As Map)"
+      },
+      {
+        "signature": "MarkerDblclick(e As Map)"
+      },
+      {
+        "signature": "MarkerMouseDown(e As Map)"
+      },
+      {
+        "signature": "MarkerMouseUp(e As Map)"
+      },
+      {
+        "signature": "MarkerMouseOver(e As Map)"
+      },
+      {
+        "signature": "MarkerMouseOut(e As Map)"
+      },
+      {
+        "signature": "MarkerContextMenu(e As Map)"
+      },
+      {
+        "signature": "MarkerAdd(e As Map)"
+      },
+      {
+        "signature": "MarkerRemove(e As Map)"
+      },
+      {
+        "signature": "MarkerPopupOpen(e As Map)"
+      },
+      {
+        "signature": "MarkerPopupClose(e As Map)"
+      },
+      {
+        "signature": "MarkerTooltipOpen(e As Map)"
+      },
+      {
+        "signature": "MarkerTooltipClose(e As Map)"
+      }
+    ],
+    "SDUI5Link": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5List": [],
+    "SDUI5ListItem": [],
+    "SDUI5Loading": [],
+    "SDUI5LottiePlayer": [],
+    "SDUI5MDToast": [],
+    "SDUI5MegaMenu": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Menu": [
+      {
+        "signature": "ItemClick(item As String)"
+      },
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5MenuItem": [],
+    "SDUI5Modal": [
+      {
+        "signature": "Yes_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "No_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Cancel_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Ok_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Retry_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Abort_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Ignore_Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5MultiSelect": [
+      {
+        "signature": "Change(Value As String)"
+      },
+      {
+        "signature": "Prepend(e As BANanoEvent)"
+      },
+      {
+        "signature": "Append(e As BANanoEvent)"
+      },
+      {
+        "signature": "Renderer(Item As Map)"
+      }
+    ],
+    "SDUI5NavBar": [
+      {
+        "signature": "TitleClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "BurgerClick(value As Boolean)"
+      },
+      {
+        "signature": "Back(e As BANanoEvent)"
+      },
+      {
+        "signature": "FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchClick(Value As String)"
+      },
+      {
+        "signature": "SearchKeyUp(Value As String)"
+      },
+      {
+        "signature": "SearchClear(e As BANanoEvent)"
+      },
+      {
+        "signature": "CustomButton(e As BANanoEvent)"
+      },
+      {
+        "signature": "Custom_FileChange(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5NoUISlider": [
+      {
+        "signature": "Change(Values As String)"
+      },
+      {
+        "signature": "Slide(Values As String, Handle As Int)"
+      },
+      {
+        "signature": "Update(Values As String)"
+      }
+    ],
+    "SDUI5OTP": [
+      {
+        "signature": "Complete(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5OfficeRibbon": [
+      {
+        "signature": "ColorChange(value As String)"
+      },
+      {
+        "signature": "ComboChange(id As String, value As String, text as string)"
+      },
+      {
+        "signature": "CheckBoxChange(id As String, checked As Boolean)"
+      },
+      {
+        "signature": "ButtonID(args As Map)"
+      },
+      {
+        "signature": "TabSelected(args As Map)"
+      },
+      {
+        "signature": "LauncherIconClick(args As Map)"
+      },
+      {
+        "signature": "FileMenu(args As Map)"
+      },
+      {
+        "signature": "Button(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5PDFViewer": [
+      {
+        "signature": "Load(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Page": [],
+    "SDUI5Panel": [],
+    "SDUI5Phone": [],
+    "SDUI5Pivot": [],
+    "SDUI5Preferences": [
+      {
+        "signature": "PropertyChange(ID As String, Item As Map)"
+      },
+      {
+        "signature": "Change(item As Map)"
+      },
+      {
+        "signature": "SearchClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchKeyUp(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchClear(e As BANanoEvent)"
+      },
+      {
+        "signature": "Property_Toggle(Status As Boolean)"
+      },
+      {
+        "signature": "Property_AppendClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "Property_PrependClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "Property_FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "Property_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Button_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Button_FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "Yes_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "No_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Cancel_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Download_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Add_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Save_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Delete_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Refresh_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "Back_Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "FileChange(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Progress": [],
+    "SDUI5QRCode": [
+      {
+        "signature": "CodeSuccess(dataURL As String)"
+      }
+    ],
+    "SDUI5QuillEditor": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5RadialProgress": [],
+    "SDUI5Radio": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5RadioGroup": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Range": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Rating": [
+      {
+        "signature": "Change(Value As String)"
+      }
+    ],
+    "SDUI5Row": [],
+    "SDUI5Segment": [
+      {
+        "signature": "Change(item As String)"
+      }
+    ],
+    "SDUI5Select": [
+      {
+        "signature": "Change(Value As String)"
+      },
+      {
+        "signature": "Prepend(e As BANanoEvent)"
+      },
+      {
+        "signature": "Append(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5SignaturePad": [
+      {
+        "signature": "Save(Data As String)"
+      }
+    ],
+    "SDUI5Skeleton": [],
+    "SDUI5Slider": [
+      {
+        "signature": "PageChanged(index As Int)"
+      },
+      {
+        "signature": "ItemClicked(id As String)"
+      }
+    ],
+    "SDUI5SliderItem": [],
+    "SDUI5SpeedDial": [],
+    "SDUI5Stack": [],
+    "SDUI5Stat": [],
+    "SDUI5StatItem": [],
+    "SDUI5Status": [],
+    "SDUI5Steps": [
+      {
+        "signature": "Change(Value as String)"
+      }
+    ],
+    "SDUI5StepsItem": [],
+    "SDUI5Svg": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Swal": [],
+    "SDUI5Swap": [
+      {
+        "signature": "Change(value As Boolean)"
+      }
+    ],
+    "SDUI5Swiper": [
+      {
+        "signature": "ImageClick(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5SwiperSlide": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "ImageClick(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Table": [
+      {
+        "signature": "AlphaClick(item As String)"
+      },
+      {
+        "signature": "RowClick(Row As Int, item As Map)"
+      },
+      {
+        "signature": "HeaderClick(HeaderName As String, Status As Boolean)"
+      },
+      {
+        "signature": "ExportToCsv(e As BANanoEvent)"
+      },
+      {
+        "signature": "ExportToPdf(e As BANanoEvent)"
+      },
+      {
+        "signature": "ExportToXls(e As BANanoEvent)"
+      },
+      {
+        "signature": "FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "Download(e As BANanoEvent)"
+      },
+      {
+        "signature": "Custom_FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "CustomColumn(item As Map)"
+      },
+      {
+        "signature": "CustomColumnRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "CustomButton(e As BANanoEvent)"
+      },
+      {
+        "signature": "SelectAll(Checked As Boolean)"
+      },
+      {
+        "signature": "EditRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "ExpandRow(Row As Int, item As Map, Hidden As Boolean)"
+      },
+      {
+        "signature": "CloneRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "MenuRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "DownloadRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "UploadRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "DeleteRow(Row As Int, item As Map)"
+      },
+      {
+        "signature": "ChangeRow(Row As Int, Value As Object, Column As String, item As Map)"
+      },
+      {
+        "signature": "SelectRow(Status as boolean, Row As Int, item As Map)"
+      },
+      {
+        "signature": "MenuItemRow(Row As Int, Action As String, item As Map)"
+      },
+      {
+        "signature": "Help(e As BANanoEvent)"
+      },
+      {
+        "signature": "Add(e As BANanoEvent)"
+      },
+      {
+        "signature": "SaveSingle(e As BANanoEvent)"
+      },
+      {
+        "signature": "DeleteSingle(e As BANanoEvent)"
+      },
+      {
+        "signature": "Refresh(e As BANanoEvent)"
+      },
+      {
+        "signature": "Back(e As BANanoEvent)"
+      },
+      {
+        "signature": "DeleteAll(e As BANanoEvent)"
+      },
+      {
+        "signature": "PrevPage(e As BANanoEvent)"
+      },
+      {
+        "signature": "NextPage(e As BANanoEvent)"
+      },
+      {
+        "signature": "GridView(e As BANanoEvent)"
+      },
+      {
+        "signature": "Filter(e As BANanoEvent)"
+      },
+      {
+        "signature": "Custom_Prepend_Click(event As BANanoEvent)"
+      },
+      {
+        "signature": "Custom_Append_Click(event As BANanoEvent)"
+      },
+      {
+        "signature": "Custom_Toggle(b As Boolean)"
+      },
+      {
+        "signature": "PrependClick(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "AppendClick(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "Decrement(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "Increment(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "PasswordPrependClick(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "PasswordAppendClick(Row As Int, Column As String, item As Map)"
+      },
+      {
+        "signature": "Select_Change(item As String)"
+      },
+      {
+        "signature": "Select_Prepend_Click(event As BANanoEvent)"
+      },
+      {
+        "signature": "Select_Append_Click(event As BANanoEvent)"
+      },
+      {
+        "signature": "DDown_Click(item As String)"
+      },
+      {
+        "signature": "SearchClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchKeyUp(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchClear(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Tabs": [
+      {
+        "signature": "Change(Item As String)"
+      }
+    ],
+    "SDUI5TabsItem": [],
+    "SDUI5Text": [
+      {
+        "signature": "Click(e As BANanoEvent)"
+      },
+      {
+        "signature": "MouseMove(e As BANanoEvent)"
+      },
+      {
+        "signature": "MouseOver(e As BANanoEvent)"
+      },
+      {
+        "signature": "MouseOut(e As BANanoEvent)"
+      },
+      {
+        "signature": "MouseUp(e As BANanoEvent)"
+      },
+      {
+        "signature": "MouseDown(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5TextArea": [
+      {
+        "signature": "Change(Value As String)"
+      },
+      {
+        "signature": "Append(e As BANanoEvent)"
+      },
+      {
+        "signature": "Prepend(e As BANanoEvent)"
+      },
+      {
+        "signature": "Input(Value As String)"
+      }
+    ],
+    "SDUI5TextBox": [
+      {
+        "signature": "Append(e As BANanoEvent)"
+      },
+      {
+        "signature": "Prepend(e As BANanoEvent)"
+      },
+      {
+        "signature": "Change(Value As String)"
+      },
+      {
+        "signature": "Input(Value As String)"
+      },
+      {
+        "signature": "SearchClear(e As BANanoEvent)"
+      },
+      {
+        "signature": "SearchClick(Value As String)"
+      },
+      {
+        "signature": "SearchKeyUp(Value As String)"
+      }
+    ],
+    "SDUI5TextRotate": [],
+    "SDUI5Timeline": [],
+    "SDUI5TimelineItem": [],
+    "SDUI5Toast": [],
+    "SDUI5ToastChart": [],
+    "SDUI5Toggle": [
+      {
+        "signature": "Change(Value As Boolean)"
+      }
+    ],
+    "SDUI5ToolTip": [],
+    "SDUI5TreeSpider": [],
+    "SDUI5TreeView": [
+      {
+        "signature": "nodeDrop(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeDragStart(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeExpanded(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeCollapsed(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeEdited(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeSelected(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodesSelected(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodesChecked(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeClick(e As BANanoEvent)"
+      },
+      {
+        "signature": "nodeEditCancelled(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5TrendChart": [],
+    "SDUI5VideoPlayer": [],
+    "SDUI5WebChart": [
+      {
+        "signature": "ValueSelected(SeriesIndex As Int, EntryIndex As Int, Value As Float)"
+      },
+      {
+        "signature": "ValueSelectedEx(SeriesIndex As Int, EntryIndex As Int, Value As Float, StackIndex As Int, Axis As Int)"
+      },
+      {
+        "signature": "NothingSelected"
+      },
+      {
+        "signature": "ChartClicked(X As Float, Y As Float)"
+      },
+      {
+        "signature": "ChartLongClicked(X As Float, Y As Float)"
+      },
+      {
+        "signature": "ChartDoubleTapped(X As Float, Y As Float)"
+      },
+      {
+        "signature": "ChartScaled(ScaleX As Float, ScaleY As Float)"
+      },
+      {
+        "signature": "ChartTranslated(Dx As Float, Dy As Float)"
+      },
+      {
+        "signature": "ChartFlung(VelocityX As Float, VelocityY As Float)"
+      },
+      {
+        "signature": "GestureStart(Gesture As Int)"
+      },
+      {
+        "signature": "GestureEnd(Gesture As Int)"
+      }
+    ],
+    "SDUI5WhatsApp": [
+      {
+        "signature": "Back(e As BANanoEvent)"
+      },
+      {
+        "signature": "ChatClick(chatID As String)"
+      },
+      {
+        "signature": "Attachments_ItemClick(item As String)"
+      },
+      {
+        "signature": "EmojiSelect(emoji As Map)"
+      },
+      {
+        "signature": "EmojiClickOutside(e As BANanoEvent)"
+      },
+      {
+        "signature": "CancelReply(e As BANanoEvent)"
+      },
+      {
+        "signature": "Reply(MessageID as string)"
+      },
+      {
+        "signature": "Search(e As BANanoEvent)"
+      },
+      {
+        "signature": "ClearSearch(e As BANanoEvent)"
+      },
+      {
+        "signature": "Send(e As BANanoEvent)"
+      },
+      {
+        "signature": "FileChange(e As BANanoEvent)"
+      },
+      {
+        "signature": "RefreshChats(e As BANanoEvent)"
+      }
+    ],
+    "SDUI5Window": [],
+    "SDUI5Wizard": [
+      {
+        "signature": "Change(Value as String)"
+      }
+    ],
+    "SDUIDocxTemplator": [
+      {
+        "signature": "Finished"
+      }
+    ],
+    "SDUIExcel": [
+      {
+        "signature": "ExcelDownload(e As BANanoEvent)"
+      }
+    ],
+    "SDUIFetch": [],
+    "SDUIGoogleSheetsAPI": [
+      {
+        "signature": "Custom_Ready(e As BANanoEvent)"
+      }
+    ],
+    "SDUIJSONQuery": [],
+    "SDUILocalStorage": [],
+    "SDUIMap": [],
+    "SDUIMySQLREST": [],
+    "SDUIMySQLRESTNative": [],
+    "SDUIPocketBase": [
+      {
+        "signature": "Connect(data As Map)"
+      },
+      {
+        "signature": "Disconnect(data As Map)"
+      },
+      {
+        "signature": "ConnectError(data As Map)"
+      },
+      {
+        "signature": "RealTime(data As Map)"
+      },
+      {
+        "signature": "Changes(e As Map)"
+      },
+      {
+        "signature": "Change(Action As String, Record As Map, TableName As String)"
+      },
+      {
+        "signature": "AuthChange(Token As String, Model As Map)"
+      },
+      {
+        "signature": "BeforeSend(url As object, options As Object)"
+      },
+      {
+        "signature": "AfterSend(response As Object, data As Object)"
+      }
+    ],
+    "SDUIPouchDB": [],
+    "SDUIRestApi": [],
+    "SDUISQLiteBrowser": [
+      {
+        "signature": "Ready"
+      },
+      {
+        "signature": "Error(Task As string, Message As String)"
+      },
+      {
+        "signature": "Complete(Task As string)"
+      }
+    ],
+    "SithasoDaisy5": [],
+    "UIShared": [],
+    "modSD5": []
+  }
+}

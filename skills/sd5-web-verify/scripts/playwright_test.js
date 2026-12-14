@@ -118,6 +118,63 @@ async function auditAccessibility(page) {
     });
 }
 
+async function auditKeyboardAndFocus(page) {
+    const issues = [];
+    const positiveTabIndex = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll('[tabindex]'))
+            .filter(el => parseInt(el.getAttribute('tabindex') || '0', 10) > 0)
+            .map(el => el.outerHTML.substring(0, 100));
+    });
+    for (const html of positiveTabIndex) {
+        issues.push({
+            type: 'WCAG 2.4.3 Positive tabindex',
+            severity: 'FAIL',
+            element: html,
+            message: 'Positive tabindex (> 0) disrupts natural DOM focus order.'
+        });
+    }
+
+    const focusableCount = await page.evaluate(() => {
+        const sel = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        return Array.from(document.querySelectorAll(sel)).filter(el => {
+            const st = window.getComputedStyle(el);
+            return st.display !== 'none' && st.visibility !== 'hidden' && el.getClientRects().length > 0;
+        }).length;
+    });
+
+    if (focusableCount > 0) {
+        await page.keyboard.press('Tab');
+        const focusResult = await page.evaluate(() => {
+            const active = document.activeElement;
+            if (!active || active === document.body || active === document.documentElement) {
+                return { reached: false };
+            }
+            const st = window.getComputedStyle(active);
+            const hasOutline = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth || '0') > 0;
+            const hasShadow = st.boxShadow && st.boxShadow !== 'none';
+            return {
+                reached: true,
+                tag: active.tagName.toLowerCase(),
+                visibleIndicator: hasOutline || hasShadow
+            };
+        });
+        if (!focusResult.reached) {
+            issues.push({
+                type: 'WCAG 2.1.1 Keyboard Reachability',
+                severity: 'FAIL',
+                message: `Page has ${focusableCount} visible focusable control(s), but pressing Tab left focus on document.body.`
+            });
+        } else if (!focusResult.visibleIndicator) {
+            issues.push({
+                type: 'WCAG 2.4.7 Focus Visible',
+                severity: 'WARN',
+                message: `Focused <${focusResult.tag}> after Tab has no computed outline or box-shadow focus ring.`
+            });
+        }
+    }
+    return issues;
+}
+
 async function auditLayoutAndPlaceholders(page) {
     return await page.evaluate(() => {
         const defects = [];
@@ -227,8 +284,10 @@ async function run() {
                 // Run layout and placeholder audit
                 const layoutAudit = await auditLayoutAndPlaceholders(page);
 
-                // Run accessibility audit
+                // Run accessibility & keyboard/focus audits
                 const a11yIssues = await auditAccessibility(page);
+                const keyboardIssues = await auditKeyboardAndFocus(page);
+                const allA11yIssues = [...a11yIssues, ...keyboardIssues];
 
                 // Capture screenshot
                 const screenshotFile = `${pageLabel}-${vp.label}.png`;
@@ -237,8 +296,11 @@ async function run() {
                 console.log(`  [${vp.label.toUpperCase()}] Screenshot saved: ${screenshotFile}`);
 
                 // Evaluate status
-                const isFail = uncaughtErrors.length > 0 || layoutAudit.defects.some(d => d.severity === 'FAIL');
-                const isWarn = consoleLogs.length > 0 || failedRequests.length > 0 || a11yIssues.length > 0;
+                const isFail = uncaughtErrors.length > 0 ||
+                    layoutAudit.defects.some(d => d.severity === 'FAIL') ||
+                    allA11yIssues.some(i => i.severity === 'FAIL');
+                const isWarn = consoleLogs.length > 0 || failedRequests.length > 0 ||
+                    allA11yIssues.some(i => i.severity !== 'FAIL');
 
                 report.summary.totalTests++;
                 if (isFail) {
@@ -261,7 +323,7 @@ async function run() {
                     consoleErrors: consoleLogs,
                     uncaughtErrors: uncaughtErrors,
                     failedRequests: failedRequests,
-                    accessibilityIssues: a11yIssues
+                    accessibilityIssues: allA11yIssues
                 });
 
                 await context.close();

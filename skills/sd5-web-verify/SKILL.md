@@ -61,6 +61,7 @@ pwsh -File <skill>/scripts/verify-conformance.ps1 `
 3. **Lifecycle** — every `Sub Show` MUST contain `ClearPageView` and end with `UpdateTitle`
 4. **Grid sizing** — `SizeMd + SizeSm ≤ 12` per column (warn, not fail)
 5. **Color policy** — semantic tokens preferred for theme switching; hex colors are allowed and supported (warn, not fail)
+6. **API-member conformance** — every member/event on typed `SDUI5*`/`SDUI*`/`UIShared` declarations MUST exist in `component-api/events/properties.json` with matching method and event argument counts
 
 **Exit codes**:
 - `0` = PASS
@@ -84,7 +85,7 @@ pwsh -File <skill>/scripts/check-contract.ps1 `
 
 ### `scripts/capture-screens.ps1` & `playwright_test.js` — L3 Evidence & UX Review
 
-Headless browser capture and automated UX/UI verification. **Playwright-first** with graceful fallback to native headless Edge/Chrome CLI.
+Headless browser capture and automated UX/UI verification (including Tab-key reachability, visible focus rings, and zero positive `tabindex`). **Playwright-first** with graceful fallback to native headless Edge/Chrome CLI.
 
 ```powershell
 pwsh -File <skill>/scripts/capture-screens.ps1 `

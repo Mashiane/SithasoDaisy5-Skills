@@ -74,9 +74,7 @@ from app code unless the framework registry adopts them.
 14. Demonstrated status (RULE-MOUNT-003): prefer components classified ✅
     Demonstrated in `component-manifest.md`. Documented-only ⚪ components
     require explicit user approval.
-15. Forms, validation behavior, keyboard traversal, and IME behavior are out
-    of scope unless the user explicitly reopens them. No form/keyboard gate
-    may be invented from the Android suite's IME tooling.
+15. Keyboard reachability and focus visibility (`Tab` progression, visible focus indicator, zero positive `tabindex`) are in scope for `G5`/`G6` browser verification (`docs/adr/ADR-004-keyboard-focus-verification.md`). Domain-specific form validation semantics and Android IME tooling remain out of scope unless the user explicitly reopens them.
 16. Property-First Law & Strict `.Classes` Boundary (RULE-PROP-001): Dedicated
     component properties must be used for sizing, spacing, positioning, elevation,
     and layout. Never put static/unprefixed `m-`, `p-`, `w-`, `h-`, `shadow-`,

@@ -47,10 +47,80 @@
 param(
     [Parameter(Mandatory = $true)][string]$AppFolder,
     [string]$FrameworkFolder = "C:\b4j\workspace\0SithasoDaisy5",
-    [string]$SkillFolder = ""
+    [string]$SkillFolder = "",
+    [string]$ApiCatalog = "",
+    [string]$ApiEvents = "",
+    [string]$ApiProperties = "",
+    [switch]$SkipFrameworkCheck
 )
 
 $ErrorActionPreference = "Stop"
+
+function Get-TopLevelArgumentCount([string]$Text) {
+    if ([string]::IsNullOrWhiteSpace($Text)) { return 0 }
+    $count = 1; $depth = 0; $inString = $false
+    for ($i = 0; $i -lt $Text.Length; $i++) {
+        $ch = $Text[$i]
+        if ($inString) {
+            if ($ch -eq '"') {
+                if ($i + 1 -lt $Text.Length -and $Text[$i + 1] -eq '"') { $i++ } else { $inString = $false }
+            }
+            continue
+        }
+        if ($ch -eq '"') { $inString = $true; continue }
+        if ($ch -eq '(') { $depth++; continue }
+        if ($ch -eq ')') { $depth--; continue }
+        if ($ch -eq ',' -and $depth -eq 0) { $count++ }
+    }
+    return $count
+}
+
+function Get-CallArgumentCount([string]$Text, [int]$OpenParenIndex) {
+    $depth = 0; $commas = 0; $hasArgument = $false; $inString = $false
+    for ($i = $OpenParenIndex; $i -lt $Text.Length; $i++) {
+        $ch = $Text[$i]
+        if ($inString) {
+            if ($ch -eq '"') {
+                if ($i + 1 -lt $Text.Length -and $Text[$i + 1] -eq '"') { $i++ } else { $inString = $false }
+            }
+            continue
+        }
+        if ($ch -eq '"') { $inString = $true; $hasArgument = $true; continue }
+        if ($ch -eq '(') { $depth++; if ($depth -gt 1) { $hasArgument = $true }; continue }
+        if ($ch -eq ')') {
+            $depth--
+            if ($depth -eq 0) { if (-not $hasArgument) { return 0 }; return ($commas + 1) }
+            continue
+        }
+        if ($depth -eq 1 -and $ch -eq ',') { $commas++; continue }
+        if ($depth -eq 1 -and -not [char]::IsWhiteSpace($ch)) { $hasArgument = $true }
+    }
+    return -1
+}
+
+function Get-B4XExecutableText([string]$Text) {
+    $result = New-Object System.Collections.Generic.List[string]
+    foreach ($line in ($Text -split "`r?`n")) {
+        if ($line -match '^\s*Rem(?:\s|$)') { $result.Add(""); continue }
+        $builder = New-Object System.Text.StringBuilder
+        $inString = $false
+        for ($i = 0; $i -lt $line.Length; $i++) {
+            $ch = $line[$i]
+            if ($inString) {
+                if ($ch -eq '"') {
+                    if ($i + 1 -lt $line.Length -and $line[$i + 1] -eq '"') { [void]$builder.Append('""'); $i++ }
+                    else { [void]$builder.Append('"'); $inString = $false }
+                }
+                continue
+            }
+            if ($ch -eq "'") { break }
+            if ($ch -eq '"') { [void]$builder.Append('"'); $inString = $true; continue }
+            [void]$builder.Append($ch)
+        }
+        $result.Add($builder.ToString())
+    }
+    return [regex]::Replace(($result -join "`n"), '"(?:""|[^"])*"', '""')
+}
 
 if (-not $SkillFolder) {
     $SkillFolder = Join-Path $PSScriptRoot "..\..\sithasodaisy5"
@@ -60,7 +130,7 @@ if (-not (Test-Path $AppFolder)) {
     Write-Host "FAIL: app folder does not exist: $AppFolder" -ForegroundColor Red
     exit 2
 }
-if (-not (Test-Path $FrameworkFolder)) {
+if (-not $SkipFrameworkCheck -and -not (Test-Path $FrameworkFolder)) {
     Write-Host "FAIL: framework folder does not exist: $FrameworkFolder" -ForegroundColor Red
     exit 2
 }
@@ -86,8 +156,11 @@ if (-not (Test-Path $envJsonAssets)) {
     Add-Finding 'FAIL' "Missing required assets/env.json (generated copy; run build or copy from Files/)."
 }
 
-# --- 1/5 Skill Coverage Contract: every ModuleN= in framework .b4j has components/<Name>.md ---
-Write-Host "[1/5] Skill Coverage Contract ..." -ForegroundColor Cyan
+# --- 1/9 Skill Coverage Contract: every ModuleN= in framework .b4j has components/<Name>.md ---
+if ($SkipFrameworkCheck) {
+    Write-Host "[1/9] Skill Coverage Contract skipped (-SkipFrameworkCheck) ..." -ForegroundColor Gray
+} else {
+Write-Host "[1/9] Skill Coverage Contract ..." -ForegroundColor Cyan
 $b4jFiles = @(Get-ChildItem -Path $FrameworkFolder -Filter "*.b4j" -File -ErrorAction SilentlyContinue)
 if ($b4jFiles.Count -eq 0) {
     Add-Finding 'FAIL' "no .b4j manifest found in framework root: $FrameworkFolder"
@@ -115,6 +188,7 @@ if ($b4jFiles.Count -eq 0) {
         $more = if ($missing.Count -gt 5) { "..." } else { "" }
         Add-Finding 'FAIL' "Skill Coverage Contract violated: $($missing.Count) ModuleN= entries missing components/*.md: $preview$more"
     }
+}
 }
 
 # --- 2/5 App uses documented components: every SDUI5* type in pg*.bas has a .md ---
@@ -391,6 +465,149 @@ foreach ($path in (Get-ChildItem -Path $AppFolder -Filter "pg*.bas" -File -Error
                     Add-Finding 'FAIL' "$($path.Name): Component '$($pm.Groups[1].Value)' ($childType) has ParentID '$target', but no $expectedParent container exists in this module (RULE-LAYOUT-005)."
                 } elseif ($target -match '(?i)column|row|container|pageview|drawer') {
                     Add-Finding 'FAIL' "$($path.Name): Component '$($pm.Groups[1].Value)' ($childType) is mounted directly into layout container '$target'. It MUST mount into an instance of $expectedParent (RULE-LAYOUT-005)."
+                }
+            }
+        }
+    }
+}
+
+# --- 9/9 API Members (member-level verification vs extracted library API) ---
+Write-Host "[9/9] API Members (member-level verification) ..." -ForegroundColor Cyan
+$refsDir = Join-Path $SkillFolder "references"
+if ([string]::IsNullOrWhiteSpace($ApiCatalog)) { $ApiCatalog = Join-Path $refsDir "component-api.json" }
+if ([string]::IsNullOrWhiteSpace($ApiEvents)) { $ApiEvents = Join-Path $refsDir "component-events.json" }
+if ([string]::IsNullOrWhiteSpace($ApiProperties)) { $ApiProperties = Join-Path $refsDir "component-properties.json" }
+
+foreach ($corpusPath in @($ApiCatalog, $ApiEvents, $ApiProperties)) {
+    if (-not (Test-Path -LiteralPath $corpusPath)) {
+        Add-Finding 'FAIL' "BLOCKED: required API corpus file is missing: $corpusPath"
+    }
+}
+if ((Test-Path -LiteralPath $ApiCatalog) -and (Test-Path -LiteralPath $ApiEvents) -and (Test-Path -LiteralPath $ApiProperties)) {
+    try {
+        $apiData = Get-Content -LiteralPath $ApiCatalog -Raw | ConvertFrom-Json
+        $evtData = Get-Content -LiteralPath $ApiEvents -Raw | ConvertFrom-Json
+        $propData = Get-Content -LiteralPath $ApiProperties -Raw | ConvertFrom-Json
+    } catch {
+        Add-Finding 'FAIL' "unable to parse API corpus: $($_.Exception.Message)"
+        $apiData = $null
+    }
+    if ($apiData -and $apiData.components -and $evtData.components -and $propData.components) {
+        $apiMethods = @{}
+        $apiEventsByClass = @{}
+        $apiPropertiesByClass = @{}
+        foreach ($c in $apiData.components.PSObject.Properties) {
+            $ck = $c.Name.ToLowerInvariant()
+            $apiMethods[$ck] = @{}
+            foreach ($m in @($c.Value)) {
+                if ($m.signature -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?(?:\s+As\s+.+)?\s*$') {
+                    $mn = $Matches[1].ToLowerInvariant()
+                    $arity = Get-TopLevelArgumentCount $Matches[2]
+                    if (-not $apiMethods[$ck].ContainsKey($mn)) {
+                        $apiMethods[$ck][$mn] = New-Object 'System.Collections.Generic.HashSet[int]'
+                    }
+                    [void]$apiMethods[$ck][$mn].Add($arity)
+                }
+            }
+        }
+        foreach ($c in $evtData.components.PSObject.Properties) {
+            $ck = $c.Name.ToLowerInvariant()
+            $apiEventsByClass[$ck] = @{}
+            foreach ($e in @($c.Value)) {
+                if ($e.signature -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?\s*$') {
+                    $apiEventsByClass[$ck][$Matches[1].ToLowerInvariant()] = Get-TopLevelArgumentCount $Matches[2]
+                }
+            }
+        }
+        foreach ($c in $propData.components.PSObject.Properties) {
+            $ck = $c.Name.ToLowerInvariant()
+            $apiPropertiesByClass[$ck] = New-Object 'System.Collections.Generic.HashSet[string]'
+            foreach ($p in @($c.Value.designer)) { if ($p.key) { [void]$apiPropertiesByClass[$ck].Add(([string]$p.key).ToLowerInvariant()) } }
+            foreach ($f in @($c.Value.fields)) { if ($f.name) { [void]$apiPropertiesByClass[$ck].Add(([string]$f.name).ToLowerInvariant()) } }
+        }
+
+        $builtinEvents = New-Object System.Collections.Generic.HashSet[string]
+        foreach ($be in @('click','change','keyup','keydown','focus','blur','submit')) { [void]$builtinEvents.Add($be) }
+        $varDeclRe = '(?im)^\s*(?:(?:Private|Public|Dim)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s+As\s+(SDUI5?[A-Za-z0-9_]*|UIShared|BANanoAnimeJS[A-Za-z0-9_]*|BANanoGreenAPI)\b'
+        $initEvtRe = '(?i)\b([a-z_][a-z0-9_]*)\.Initialize\s*\(\s*Me\s*,\s*""\s*,\s*""\s*\)' # handled on raw text before string strip
+
+        foreach ($bas in (Get-ChildItem -Path $AppFolder -Filter "pg*.bas" -File -ErrorAction SilentlyContinue)) {
+            $rawBas = Get-Content $bas.FullName -Raw
+            $execCode = Get-B4XExecutableText $rawBas
+            $varTypes = @{}
+            $evtNameTypes = @{}
+            foreach ($dm in [regex]::Matches($execCode, $varDeclRe)) {
+                $vn = $dm.Groups[1].Value.ToLowerInvariant()
+                $vt = $dm.Groups[2].Value.ToLowerInvariant()
+                if (-not $varTypes.ContainsKey($vn)) { $varTypes[$vn] = New-Object System.Collections.Generic.HashSet[string] }
+                [void]$varTypes[$vn].Add($vt)
+            }
+            if ($rawBas -match '(?i)\bapp\s*=\s*pgIndex\.App\b' -and -not $varTypes.ContainsKey('app')) {
+                $varTypes['app'] = New-Object System.Collections.Generic.HashSet[string]
+                [void]$varTypes['app'].Add('sdui5app')
+            }
+            foreach ($im in [regex]::Matches($rawBas, '(?i)\b([a-z_][a-z0-9_]*)\.Initialize\s*\(\s*Me\s*,\s*"[^"]*"\s*,\s*"([A-Za-z0-9_]+)"')) {
+                $vn = $im.Groups[1].Value.ToLowerInvariant()
+                $en = $im.Groups[2].Value.ToLowerInvariant()
+                if ($varTypes.ContainsKey($vn)) {
+                    if (-not $evtNameTypes.ContainsKey($en)) { $evtNameTypes[$en] = New-Object System.Collections.Generic.HashSet[string] }
+                    foreach ($t in $varTypes[$vn]) { [void]$evtNameTypes[$en].Add($t) }
+                }
+            }
+            if ($varTypes.Count -eq 0) { continue }
+
+            foreach ($am in [regex]::Matches($execCode, '(?i)(?<![A-Za-z0-9_\.])([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)')) {
+                $v = $am.Groups[1].Value.ToLowerInvariant()
+                if (-not $varTypes.ContainsKey($v)) { continue }
+                $member = $am.Groups[2].Value.ToLowerInvariant()
+                $after = $am.Index + $am.Length
+                while ($after -lt $execCode.Length -and [char]::IsWhiteSpace($execCode[$after])) { $after++ }
+                $isCall = $after -lt $execCode.Length -and $execCode[$after] -eq '('
+                $argCount = if ($isCall) { Get-CallArgumentCount $execCode $after } else { -1 }
+                $ok = $false; $reason = "is not in the public API"
+                foreach ($t in $varTypes[$v]) {
+                    if (-not $apiMethods.ContainsKey($t)) { $ok = $true; break }
+                    if ($isCall) {
+                        if ($argCount -lt 0) { $reason = "has an unterminated argument list"; continue }
+                        if ($apiMethods[$t].ContainsKey($member)) {
+                            if ($apiMethods[$t][$member].Contains($argCount)) { $ok = $true; break }
+                            $exp = @($apiMethods[$t][$member] | Sort-Object) -join " or "
+                            $reason = "expects $exp argument(s), got $argCount"
+                        } else {
+                            $reason = "is not a public method"
+                        }
+                        continue
+                    }
+                    if ($apiPropertiesByClass.ContainsKey($t) -and $apiPropertiesByClass[$t].Contains($member)) { $ok = $true; break }
+                    if (($apiMethods[$t].ContainsKey("get$member") -and $apiMethods[$t]["get$member"].Contains(0)) -or
+                        ($apiMethods[$t].ContainsKey("set$member") -and $apiMethods[$t]["set$member"].Contains(1)) -or
+                        ($apiMethods[$t].ContainsKey($member) -and $apiMethods[$t][$member].Contains(0))) {
+                        $ok = $true; break
+                    }
+                }
+                if (-not $ok) {
+                    Add-Finding 'FAIL' "$($bas.Name): '$($am.Groups[2].Value)' $reason on [$($varTypes[$v] -join ', ')] (variable '$($am.Groups[1].Value)')"
+                }
+            }
+
+            foreach ($sm in [regex]::Matches($execCode, '(?im)^\s*(?:(?:Private|Public)\s+)?Sub\s+([a-z_][a-z0-9_]*)_([A-Za-z0-9_]+)\s*(?:\(([^)]*)\))?')) {
+                $prefix = $sm.Groups[1].Value.ToLowerInvariant()
+                $targetTypes = if ($evtNameTypes.ContainsKey($prefix)) { $evtNameTypes[$prefix] } elseif ($varTypes.ContainsKey($prefix)) { $varTypes[$prefix] } else { $null }
+                if (-not $targetTypes) { continue }
+                $ev = $sm.Groups[2].Value.ToLowerInvariant()
+                $handlerArity = Get-TopLevelArgumentCount $sm.Groups[3].Value
+                $ok = $false; $reason = "is not declared"
+                foreach ($t in $targetTypes) {
+                    if ($apiEventsByClass.ContainsKey($t) -and $apiEventsByClass[$t].ContainsKey($ev)) {
+                        $expectedArity = $apiEventsByClass[$t][$ev]
+                        if ($handlerArity -eq $expectedArity) { $ok = $true; break }
+                        $reason = "declares $expectedArity argument(s), handler has $handlerArity"
+                    } elseif ($builtinEvents.Contains($ev)) {
+                        $ok = $true; break
+                    }
+                }
+                if (-not $ok) {
+                    Add-Finding 'FAIL' "$($bas.Name): event handler Sub $($sm.Groups[1].Value)_$($sm.Groups[2].Value) $reason for [$($targetTypes -join ', ')]"
                 }
             }
         }

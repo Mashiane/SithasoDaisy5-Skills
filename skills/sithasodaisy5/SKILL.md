@@ -198,6 +198,7 @@ Everything else: [component-index.md](references/component-index.md).
 - [references/component-default-traps.md](references/component-default-traps.md) — silent placeholder, structural flag, and fixed-size defaults to override explicitly
 - [references/negative-knowledge.md](references/negative-knowledge.md) — numbered anti-hallucination rules (`NEG-001`–`NEG-053`) with Wrong/Correct pairs
 - [references/daisyui-compatibility.md](references/daisyui-compatibility.md) — daisyUI / Tailwind web concept → `SDUI5*` translation table
+- [references/daisyui-parity-benchmark.md](references/daisyui-parity-benchmark.md) — static component mapping benchmark against all 68 daisyUI v5 components (`63` mapped, `5` unmapped, `87` extensions)
 - [references/page-architectures.md](references/page-architectures.md) — conceptual page composition patterns (`ARCH-01`–`ARCH-10`)
 - [references/creative-director.md](references/creative-director.md) — Stage-3 pre-build design reasoning: brand mood, density, palette, and 4-state UI
 - [references/ux-master-doctrine.md](references/ux-master-doctrine.md) — quantitative UI/UX laws (Fitts, Hick, Miller, WCAG 2.2 AA)
