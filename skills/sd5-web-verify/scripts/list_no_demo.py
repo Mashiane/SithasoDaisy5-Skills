@@ -17,7 +17,7 @@ helpers_shells = {'modSD5', 'SDUI5App', 'SDUI5MDToast', 'SDUI5Swal', 'SDUI5Emoji
                   'SDUI5Component', 'SDUI5Container', 'SDUI5Row', 'SDUI5Column', 'SDUI5Pivot',
                   'SDUI5BasicLabel', 'SDUI5ChatItem'}
 orphans = {'SDUI5Client', 'SDUI5EnjoyHint', 'SDUI5ExcelReport', 'SDUI5Fab'}
-documented_only = {'SDUI5Aura', 'SDUI5Calendar', 'SDUI5Conversation', 'SDUI5EmojiMart',
+documented_only = {'SDUI5Aura', 'SDUI5Conversation', 'SDUI5EmojiMart',
                     'SDUI5EnjoyHint', 'SDUI5FAIconPicker', 'SDUI5Form', 'SDUI5GoogleAdSense',
                     'SDUI5KanBan', 'SDUI5Megamenu', 'SDUI5MultiSelect', 'SDUI5Slider',
                     'SDUI5SliderItem'}

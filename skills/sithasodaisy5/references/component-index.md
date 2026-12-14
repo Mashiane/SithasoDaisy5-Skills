@@ -1,17 +1,19 @@
 ---
 name: component-index
-description: Full SithasoDaisy5 component inventory (143 UI classes, 20 support modules, prop-to-component topic index). On-demand reference for discovery and comparison.
+description: SithasoDaisy5 component index for 143 documented UI classes and 20 support modules, with a prop-to-component topic index. On-demand reference for discovery and comparison.
 ---
 
 # Component Index
 
-Full inventory for discovery and comparison. Per-component API files remain on demand.
+Index of available component references for discovery and comparison. Per-component API files remain on demand.
+
+**Coverage note (2026-12-14):** the live framework registry and this index contain all 143 UI classes and 20 support modules. The four recently added component pages are documented from the configured framework source snapshot; its checkout has no Git metadata. The older 139-component accessor aggregate remains tied to the 2026-11 extraction snapshot because the full extraction JSON is unavailable.
 
 Use the per-component **Designer Properties** table for both the designer key
-and its actual setter/getter method names. A `—` means that component does not
+and its actual setter/getter method names. `Not declared` means that component does not
 declare a named accessor for that side; it does not imply that the designer
-value is ignored at creation time. See [the complete accessor audit](designer-property-accessors.md)
-for all 3,636 properties, missing accessors, and keys whose methods use a
+value is ignored at creation time. See [the accessor audit](designer-property-accessors.md)
+for the 3,636 properties in its 2026-11 extraction snapshot, missing accessors, and keys whose methods use a
 different name. For built-in defaults and their override rules, see [the default properties & setters reference](component-default-setters.md). Preserve those source API names in app code; do not infer
 `set<Key>` or `get<Key>` when the table shows another name.
 
@@ -20,6 +22,7 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5Accordion](../components/SDUI5Accordion.md) | 17 | 1 | join join-vertical |
 | [SDUI5AdvancedCheckGroup](../components/SDUI5AdvancedCheckGroup.md) | 26 | 1 | — |
 | [SDUI5Alert](../components/SDUI5Alert.md) | 27 | 1 | alert, alert-dash, alert-outline, alert-soft |
+| [SDUI5AOS](../components/SDUI5AOS.md) | 13 | 0 | — |
 | [SDUI5App](../components/SDUI5App.md) | 0 | 8 | — |
 | [SDUI5Aura](../components/SDUI5Aura.md) | 14 | 1 | aura |
 | [SDUI5Avatar](../components/SDUI5Avatar.md) | 37 | 1 | avatar, chat-image, rounded-field, avatar-placeholder |
@@ -62,6 +65,7 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5EasyMDE](../components/SDUI5EasyMDE.md) | 12 | 0 | — |
 | [SDUI5EmojiMart](../components/SDUI5EmojiMart.md) | 21 | 2 | — |
 | [SDUI5EnjoyHint](../components/SDUI5EnjoyHint.md) | 0 | 3 | — |
+| [SDUI5EvoCalendar](../components/SDUI5EvoCalendar.md) | 24 | 7 | — |
 | [SDUI5ExcelReport](../components/SDUI5ExcelReport.md) | 0 | 0 | — |
 | [SDUI5Fab](../components/SDUI5Fab.md) | 19 | 0 | — |
 | [SDUI5FAIconPicker](../components/SDUI5FAIconPicker.md) | 18 | 2 | — |
@@ -70,6 +74,7 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5Filter](../components/SDUI5Filter.md) | 25 | 1 | w-full |
 | [SDUI5Footer](../components/SDUI5Footer.md) | 17 | 0 | footer, footer-center |
 | [SDUI5FooterTitle](../components/SDUI5FooterTitle.md) | 12 | 0 | footer-title |
+| [SDUI5FrappeGantt](../components/SDUI5FrappeGantt.md) | 50 | 7 | — |
 | [SDUI5Form](../components/SDUI5Form.md) | 19 | 1 | — |
 | [SDUI5FullCalendar](../components/SDUI5FullCalendar.md) | 43 | 11 | — |
 | [SDUI5GenderChart](../components/SDUI5GenderChart.md) | 25 | 0 | — |
@@ -153,11 +158,12 @@ different name. For built-in defaults and their override rules, see [the default
 | [SDUI5TreeView](../components/SDUI5TreeView.md) | 36 | 10 | menu, overflow-y-auto |
 | [SDUI5TrendChart](../components/SDUI5TrendChart.md) | 49 | 0 | — |
 | [SDUI5VideoPlayer](../components/SDUI5VideoPlayer.md) | 31 | 0 | rounded-box |
+| [SDUI5WebChart](../components/SDUI5WebChart.md) | 140 | 11 | — |
 | [SDUI5WhatsApp](../components/SDUI5WhatsApp.md) | 34 | 12 | flex overflow-hidden shadow-sm rounded-box w-full h-full |
 | [SDUI5Window](../components/SDUI5Window.md) | 13 | 0 | mockup-window border-base-300 border |
 | [SDUI5Wizard](../components/SDUI5Wizard.md) | 30 | 1 | card |
 
-_Total: 143 registered `SDUI5*` UI classes._
+_Total: 143 documented registered `SDUI5*` UI classes (143 currently registered)._
 
 ## Registered Support Modules (20)
 
@@ -184,25 +190,25 @@ _Total: 143 registered `SDUI5*` UI classes._
 | SithasoDaisy5 | [components/SithasoDaisy5.md](../components/SithasoDaisy5.md) |
 | UIShared | [components/UIShared.md](../components/UIShared.md) |
 
-## Topic Index (prop → components)
+## Topic Index (prop -> components)
 
-- **ParentID** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomDrawer, … (+121 more)
-- **Visible** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+115 more)
-- **RawClasses** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+113 more)
-- **RawStyles** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+113 more)
-- **RawAttributes** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+113 more)
-- **MarginAXYTBLR** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, … (+112 more)
-- **PaddingAXYTBLR** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, … (+112 more)
-- **PositionStyle** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+108 more)
-- **Position** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, … (+108 more)
-- **Enabled** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, … (+104 more)
-- **Width** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomDrawer, SDUI5Browser, SDUI5Button, SDUI5Card, … (+71 more)
-- **Height** → SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5Browser, SDUI5Button, SDUI5Card, SDUI5Carousel, SDUI5CarouselItem, … (+62 more)
-- **Shadow** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Avatar, SDUI5Badge, SDUI5BankCard, SDUI5BarcodeReader, SDUI5Button, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5CheckBox, SDUI5CheckBoxGroup, … (+54 more)
-- **BackgroundColor** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5Badge, SDUI5BasicLabel, SDUI5BottomDrawer, SDUI5BottomNavigation, SDUI5Browser, SDUI5Button, SDUI5Card, … (+49 more)
-- **Rounded** → SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarcodeReader, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5Code, SDUI5Collapse, SDUI5Column, SDUI5Container, … (+29 more)
-- **Size** → SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5Button, SDUI5Card, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Column, SDUI5ContextMenu, SDUI5Dock, … (+29 more)
-- **RoundedBox** → SDUI5AdvancedCheckGroup, SDUI5BarcodeReader, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Code, SDUI5ContextMenu, SDUI5Diff, SDUI5DropZone, SDUI5FieldSet, … (+26 more)
-- **Color** → SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5Button, SDUI5ChatBubble, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Divider, SDUI5Fab, SDUI5FileInput, SDUI5Filter, SDUI5Indicator, … (+22 more)
-- **TextColor** → SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5Badge, SDUI5BankCard, SDUI5BasicLabel, SDUI5Button, SDUI5Card, SDUI5ChatBubble, SDUI5Collapse, SDUI5Column, SDUI5Component, … (+21 more)
-- **BorderColor** → SDUI5AdvancedCheckGroup, SDUI5BasicLabel, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Collapse, SDUI5FieldSet, SDUI5FileInput, SDUI5Filter, SDUI5GroupSelect, SDUI5MultiSelect, SDUI5NoUISlider, SDUI5Phone, … (+11 more)
+- **ParentID** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5AOS, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, ... (+125 more)
+- **Visible** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+118 more)
+- **RawAttributes** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+116 more)
+- **RawClasses** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+116 more)
+- **RawStyles** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+116 more)
+- **MarginAXYTBLR** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, ... (+115 more)
+- **PaddingAXYTBLR** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, ... (+115 more)
+- **Position** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BottomNavigation, SDUI5BreadCrumbs, ... (+111 more)
+- **PositionStyle** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+111 more)
+- **Enabled** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomNavigation, ... (+107 more)
+- **Width** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5BottomDrawer, SDUI5Browser, SDUI5Button, SDUI5Card, ... (+74 more)
+- **Height** -> SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5BankCard, SDUI5BarCode, SDUI5BarcodeReader, SDUI5BasicLabel, SDUI5Browser, SDUI5Button, SDUI5Card, SDUI5Carousel, SDUI5CarouselItem, ... (+65 more)
+- **Shadow** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Avatar, SDUI5Badge, SDUI5BankCard, SDUI5BarcodeReader, SDUI5Button, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5CheckBox, SDUI5CheckBoxGroup, ... (+55 more)
+- **BackgroundColor** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5Badge, SDUI5BasicLabel, SDUI5BottomDrawer, SDUI5BottomNavigation, SDUI5Browser, SDUI5Button, SDUI5Card, ... (+50 more)
+- **Rounded** -> SDUI5Accordion, SDUI5AdvancedCheckGroup, SDUI5Badge, SDUI5BankCard, SDUI5BarcodeReader, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5Code, SDUI5Collapse, SDUI5Column, SDUI5Container, ... (+30 more)
+- **Size** -> SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5AvatarGroup, SDUI5Badge, SDUI5Button, SDUI5Card, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Column, SDUI5ContextMenu, SDUI5Dock, ... (+29 more)
+- **RoundedBox** -> SDUI5AdvancedCheckGroup, SDUI5BarcodeReader, SDUI5Card, SDUI5Carousel, SDUI5ChatItem, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Code, SDUI5ContextMenu, SDUI5Diff, SDUI5DropZone, SDUI5FieldSet, ... (+27 more)
+- **Color** -> SDUI5AdvancedCheckGroup, SDUI5Alert, SDUI5Badge, SDUI5Button, SDUI5ChatBubble, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Divider, SDUI5Fab, SDUI5FileInput, SDUI5Filter, SDUI5Indicator, ... (+22 more)
+- **TextColor** -> SDUI5Alert, SDUI5Aura, SDUI5Avatar, SDUI5Badge, SDUI5BankCard, SDUI5BasicLabel, SDUI5Button, SDUI5Card, SDUI5ChatBubble, SDUI5Collapse, SDUI5Column, SDUI5Component, ... (+21 more)
+- **BorderColor** -> SDUI5AdvancedCheckGroup, SDUI5BasicLabel, SDUI5CheckBox, SDUI5CheckBoxGroup, SDUI5Collapse, SDUI5FieldSet, SDUI5FileInput, SDUI5Filter, SDUI5GroupSelect, SDUI5MultiSelect, SDUI5NoUISlider, SDUI5Phone, ... (+12 more)

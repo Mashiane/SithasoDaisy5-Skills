@@ -7,7 +7,7 @@ description: Anti-hallucination rules for SithasoDaisy5. Documented anti-pattern
 
 Documented anti-patterns and common agent mistakes. Each item: **the wrong thing** agents tend to produce, **why it's wrong**, and **the correct pattern**. Cite `NEG-*` IDs when correcting.
 
-Grounded in: 139 registered `SDUI5*` UI classes + 121 demo files with matching UI type usage + audit of common LLM outputs.
+Grounded in the 2026-11 reference snapshot: 139 registered `SDUI5*` UI classes and 121 demo files with matching UI type usage, plus an audit of common LLM outputs. The current 2026-12 registry contains 143 UI classes and 20 support modules; use current component references for API-specific evidence.
 
 ---
 

@@ -5,7 +5,7 @@
 [![B4X Forum Thread](https://img.shields.io/badge/B4X_Forum-SithasoDaisy5-007ACC?style=flat&logo=b4x)](https://www.b4x.com/android/forum/threads/web-sithasodaisy5-create-websites-webapps-with-the-power-of-the-abstract-designer-opensource.165095/#content)
 [![GitHub Release](https://img.shields.io/badge/Release-v0.94-blue.svg)](https://github.com/Mashiane/SithasoDaisy5-Skills/releases)
 [![Skills Suite](https://img.shields.io/badge/Skills-10_Modules-purple.svg)](#available-skills)
-[![Components](https://img.shields.io/badge/Components-163_Classes-brightgreen.svg)](https://github.com/Mashiane/SithasoDaisy5)
+[![Components](https://img.shields.io/badge/Components-163_Module_References-brightgreen.svg)](https://github.com/Mashiane/SithasoDaisy5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -18,7 +18,7 @@ When you ask AI coding assistants (Claude, GitHub Copilot, ChatGPT, Cursor, Open
 - They misuse color channels or invent CSS properties instead of leveraging DaisyUI semantic tokens and supported color channels.
 - They miss essential BANano lifecycle requirements like `app.ClearPageView` or `pgIndex.UpdateTitle`.
 
-**SithasoDaisy5-Skills** solves this. It equips your AI assistant with verified reference data extracted directly from the SithasoDaisy5 library source codeâ€”covering all **163 UI and support modules**, proven page layouts, and the exact rules needed to write working B4J web apps.
+**SithasoDaisy5-Skills** solves this. It equips your AI assistant with verified reference data extracted directly from the SithasoDaisy5 library source code, covering all **163 registered modules** (143 UI components and 20 support modules), proven page layouts, and the exact rules needed to write working B4J web apps.
 
 ---
 
@@ -484,7 +484,7 @@ The 0.92 parity benchmark, constraint checks, and app-delivery receipts below de
 - **`pre-scan` `.Classes` check** rewritten token-by-token: responsive variants (`md:w-1/2`), caps (`max-w-full`, `min-h-screen`) and `drop-shadow-*` are no longer misreported as property-first violations.
 - **Icon path rule** no longer contradicted: the sourcing section now requires `./assets/<name>.svg`, matching the strict rule and every demo.
 - **G0 command** now documents `validate-contracts.py --app-folder <AppFolder> --write-index` (the previous form exited 2).
-- **Skill Coverage Contract** restored: removed the unregistered `SDUI5Calendar` component page and its dangling accessor-audit section; `check-contract.ps1` is 159 <-> 159.
+- **Skill Coverage Contract** restored at the 0.87 audit: aligned component references with the then-current framework module registry; `check-contract.ps1` verified a 159-to-159 match.
 - **Component provenance** regenerated against the current framework source and demo pages: 159 entries, 0 checksum mismatches.
 - **`sd5-web-verify` and `sithasodaisy5`** trigger metadata completed; verify's description now names gates G3/G4/G6/G8 instead of "Stages 5/6/8".
 

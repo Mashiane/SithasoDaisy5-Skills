@@ -1,8 +1,8 @@
 {
   "daisyui_count": 68,
-  "sd5_count": 139,
+  "sd5_count": 143,
   "unregistered_notes": [
-    "SDUI5Calendar"
+    "SDUI5RibbonWeb"
   ],
   "matches": [
     {
@@ -330,6 +330,7 @@
     "validator"
   ],
   "sd5_extensions": [
+    "SDUI5AOS",
     "SDUI5AdvancedCheckGroup",
     "SDUI5App",
     "SDUI5AvatarGroup",
@@ -358,10 +359,12 @@
     "SDUI5EasyMDE",
     "SDUI5EmojiMart",
     "SDUI5EnjoyHint",
+    "SDUI5EvoCalendar",
     "SDUI5ExcelReport",
     "SDUI5FAIconPicker",
     "SDUI5FooterTitle",
     "SDUI5Form",
+    "SDUI5FrappeGantt",
     "SDUI5FullCalendar",
     "SDUI5GenderChart",
     "SDUI5GoogleAdSense",
@@ -410,6 +413,7 @@
     "SDUI5TreeView",
     "SDUI5TrendChart",
     "SDUI5VideoPlayer",
+    "SDUI5WebChart",
     "SDUI5WhatsApp",
     "SDUI5Window",
     "SDUI5Wizard"

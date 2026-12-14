@@ -36,12 +36,15 @@ def main() -> int:
                         default=repo.parent / "0SithasoDaisy5DemoCode" / "B4J")
     parser.add_argument("--skill-folder", type=Path, default=repo / "skills" / "sithasodaisy5")
     parser.add_argument("--data", type=Path,
-                        default=repo / "skills" / "sd5-book-to-skill" / "work_2026-10-10" / "components.json")
+                        default=repo / "skills" / "sithasodaisy5" / "references" / "component-provenance.json",
+                        help="complete source-derived component provenance JSON")
     args = parser.parse_args()
 
     for path in (args.framework_project, args.demo_folder, args.skill_folder):
         if not path.exists():
             raise SystemExit(f"Required path does not exist: {path}")
+    if not args.data.is_file():
+        raise SystemExit(f"Required source component data does not exist: {args.data}")
 
     names = registry_names(args.framework_project)
     ui_names = [name for name in names if name.startswith("SDUI5")]
@@ -52,10 +55,58 @@ def main() -> int:
     if missing:
         raise SystemExit("Missing registered module docs: " + ", ".join(missing))
 
-    extracted: dict[str, dict] = {}
-    if args.data.exists():
+    try:
         values = json.loads(args.data.read_text(encoding="utf-8"))
-        extracted = {item["name"].casefold(): item for item in values if item.get("name")}
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Cannot read source component data at {args.data}: {exc}") from exc
+
+    extracted: dict[str, dict] = {}
+    if isinstance(values, dict) and isinstance(values.get("components"), dict):
+        source_components = values["components"].items()
+        for name, item in source_components:
+            counts = item.get("counts") if isinstance(item, dict) else None
+            classes = item.get("designer-classes") if isinstance(item, dict) else None
+            if (
+                not isinstance(name, str) or not name.strip()
+                or not isinstance(counts, dict)
+                or type(counts.get("props")) is not int
+                or type(counts.get("events")) is not int
+                or not isinstance(classes, list)
+            ):
+                raise SystemExit(f"Invalid source provenance record for {name!r}: {args.data}")
+            extracted[name.casefold()] = {
+                "props_count": counts["props"],
+                "events_count": counts["events"],
+                "designer_classes": classes,
+            }
+    elif isinstance(values, list):
+        for item in values:
+            if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"].strip():
+                raise SystemExit(f"Each extracted component must have a non-empty name: {args.data}")
+            key = item["name"].casefold()
+            if key in extracted:
+                raise SystemExit(f"Duplicate extracted component name: {item['name']}")
+            props = item.get("props")
+            events = item.get("events")
+            classes = item.get("designer_classes", [])
+            if not isinstance(props, list) or not isinstance(events, list) or not isinstance(classes, list):
+                raise SystemExit(f"Invalid extracted component record for {item['name']}: {args.data}")
+            extracted[key] = {
+                "props_count": len(props),
+                "events_count": len(events),
+                "designer_classes": classes,
+            }
+    else:
+        raise SystemExit(
+            "Source component data must be an extracted component array or a provenance object: "
+            + str(args.data)
+        )
+    missing_extraction = [name for name in names if name.casefold() not in extracted]
+    if missing_extraction:
+        raise SystemExit(
+            "Source component data is incomplete; missing registered modules: "
+            + ", ".join(missing_extraction)
+        )
 
     demo_text = "\n".join(
         path.read_text(encoding="utf-8", errors="replace")
@@ -67,11 +118,13 @@ def main() -> int:
     }
 
     def values_for(name: str) -> tuple[int, int, str]:
-        data = extracted.get(name.casefold(), {})
-        props = len(data.get("props") or [])
-        events = data.get("events") or []
-        classes = data.get("designer_classes") or []
-        return props, len(events) if isinstance(events, list) else 0, ", ".join(classes[:4]) if classes else "—"
+        data = extracted[name.casefold()]
+        classes = data["designer_classes"]
+        return (
+            data["props_count"],
+            data["events_count"],
+            ", ".join(classes[:4]) if classes else "—",
+        )
 
     demo_names = [n for n in ui_names if n.casefold() in used_types]
     doc_only = [n for n in ui_names if n.casefold() not in used_types]
@@ -123,10 +176,11 @@ def main() -> int:
 
     lines += ["", "## Regeneration and verification", "",
               "From the skills repository root, run:", "", "```powershell",
-              "py -3 skills/sd5-web-verify/scripts/generate_manifest.py",
+              "py -3 skills/sd5-web-verify/scripts/generate_manifest.py --data skills/sithasodaisy5/references/component-provenance.json",
               "py -3 tools/generate_component_source_refs.py",
               "pwsh -File skills/sd5-web-verify/scripts/check-contract.ps1",
               "```", "",
+              "The data file must cover every registered module. Missing, malformed, or incomplete source data is an error, never a zero-count fallback.",
               "`check-contract.ps1` enforces exact one-to-one coverage between normalized registered module names and top-level `components/*.md` files. `_unused/` is excluded by design.", ""]
 
     out = args.skill_folder / "references" / "component-manifest.md"

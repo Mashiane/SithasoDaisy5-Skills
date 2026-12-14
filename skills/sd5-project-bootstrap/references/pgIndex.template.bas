@@ -24,7 +24,7 @@ Sub Initialize					'ignoreDeadCode
 	BANano.Await(App.Initialize(Me))
 
 	'STEP 2 - Typography & Surface: Load curated modern Google Font and configure ambient canvas
-	App.LoadAssetsOnDemand("google-font-jakarta", Array("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"))
+	BANano.Await(App.UI.LoadAssetsOnDemand("google-font-jakarta", Array("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap")))
 	App.AddClass("font-['Plus_Jakarta_Sans',sans-serif] bg-base-200/30 text-base-content antialiased min-h-screen")
 
 	'STEP 3 - shared UsesX loaders, trimmed to what pages use (one line per dependency).

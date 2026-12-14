@@ -378,17 +378,6 @@ Below is the reference of all components that initialize non-trivial properties:
 | `PaddingAXYTBLR` | `a=?; x=?; y=?; t=?; b=?; l=?; r=?` | `setPaddingAXYTBLR` | — |
 
 
-### SDUI5Calendar
-| Property Key | Default Value | Setter Method | Accepted / Allowed Options |
-|---|---|---|---|
-| `Text` | `Calendar` | `setText` | — |
-| `Visible` | `True` | `setVisible` | — |
-| `Enabled` | `True` | `setEnabled` | — |
-| `Position` | `t=?; b=?; r=?; l=?` | `setPosition` | — |
-| `MarginAXYTBLR` | `a=?; x=?; y=?; t=?; b=?; l=?; r=?` | `setMarginAXYTBLR` | — |
-| `PaddingAXYTBLR` | `a=?; x=?; y=?; t=?; b=?; l=?; r=?` | `setPaddingAXYTBLR` | — |
-
-
 ### SDUI5Card
 | Property Key | Default Value | Setter Method | Accepted / Allowed Options |
 |---|---|---|---|

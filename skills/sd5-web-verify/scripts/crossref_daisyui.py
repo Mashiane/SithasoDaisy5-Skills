@@ -44,7 +44,6 @@ manual_map = {
     'badge': 'SDUI5Badge',
     'breadcrumbs': 'SDUI5BreadCrumbs',
     'button': 'SDUI5Button',
-    # SDUI5Calendar has source notes, but is not registered in ModuleN=.
     'calendar': None,
     'card': 'SDUI5Card',
     'carousel': 'SDUI5Carousel',
