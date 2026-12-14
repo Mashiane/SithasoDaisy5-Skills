@@ -157,3 +157,61 @@ dbCol.SchemaAddIndex("beneficiaryid,checkindate", False)
 BANano.Await(dbCol.ADMIN_AUTH_WITH_PASSWORD(adminEmail, adminPassword))
 BANano.Await(dbCol.Schema_CreateCollection(dynName, "base", Null))
 ```
+
+## 7. Native `SDUI5` Component Bindings (`LMAMOBILE` Patterns)
+
+### `SDUI5Preferences` ↔ `SDUIPocketBase` Two-Way PropertyBag Sync (`pgBankDetails.bas`)
+```b4x
+' 1. Derive projected READ fields directly from PropertyBag keys:
+Dim pb As Map = BANano.Await(prefBank.PropertyBag)
+Dim bankFlds As List
+bankFlds.Initialize
+For Each k As String In pb.Keys
+    bankFlds.Add(k)
+Next
+
+' 2. Hydrate form from existing record:
+Dim rec As Map = BANano.Await(dbBank.READ_BY_STRING_FIELDS_FETCH("idnumber", Main.IDNumber, bankFlds))
+If rec.Size > 0 Then prefBank.PropertyBag = rec
+
+' 3. Save with PropertyBag -> SetRecord -> Upsert:
+Dim outPb As Map = BANano.Await(prefBank.PropertyBag)
+dbBank.PrepareRecord
+dbBank.SetRecord(outPb)
+dbBank.GetAffectedID
+Dim bankID As String = BANano.Await(dbBank.READ_ID_BY_STRING_FETCH("idnumber", Main.IDNumber))
+If bankID = "" Then
+    dbBank.SetField("id", dbBank.NextID)
+    bankID = BANano.Await(dbBank.CREATE_FETCH)
+Else
+    dbBank.SetField("id", bankID)
+    bankID = BANano.Await(dbBank.UPDATE_FETCH)
+End If
+```
+
+### `SetRecord(rec)` + Targeted Field Reads (`pgQualityAssurance.bas`)
+```b4x
+Dim rec As Map = BANano.Await(dbBen.READ_BY_STRING_FIELDS_FETCH("idnumber", Main.IDNumber, flds))
+BANano.Await(dbBen.SetRecord(rec))
+Dim firstName As String = dbBen.GetString("firstname")
+
+' Single-field fetch directly populates cursor for GetString:
+BANano.Await(dbBen.READ_FIELDS_FETCH(benId, Array("signature1")))
+Dim sig1 As String = dbBen.GetString("signature1")
+```
+
+### `SDUI5Table` Computed Subtitle Formatting & Quick Action Updates (`pgTimeSheets.bas`, `pgReasons.bas`)
+```b4x
+' Format display values and mutate sibling subtitle keys inside SetColumnComputeValue:
+Sub checkindatecompute(item As Map) As String   'ignoredeadcode
+    Dim dt As String = App.UI.CStr(item.GetDefault("checkindate", ""))
+    Dim tIn As String = App.UI.CStr(item.GetDefault("checkintime", ""))
+    Dim tOut As String = App.UI.CStr(item.GetDefault("checkouttime", ""))
+    If tOut = "" Then
+        item.Put("checkintime", $"Time In: ${tIn}"$)
+    Else
+        item.Put("checkintime", $"Time In: ${tIn}, Time Out: ${tOut}"$)
+    End If
+    Return App.UI.NiceDate(dt)
+End Sub
+```
