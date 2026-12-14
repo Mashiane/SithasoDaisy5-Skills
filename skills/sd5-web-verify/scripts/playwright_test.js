@@ -41,6 +41,7 @@ function parseArgs() {
         timeoutMs: 15000,
         settleMs: 2500,
         fullPage: true,
+        grayscale: false,
         viewports: ['desktop', 'tablet', 'mobile']
     };
 
@@ -53,6 +54,7 @@ function parseArgs() {
         else if (arg === '--timeout' && args[i + 1]) options.timeoutMs = parseInt(args[++i], 10);
         else if (arg === '--settle' && args[i + 1]) options.settleMs = parseInt(args[++i], 10);
         else if (arg === '--no-full-page') options.fullPage = false;
+        else if (arg === '--grayscale') options.grayscale = true;
         else if (arg === '--viewports' && args[i + 1]) options.viewports = args[++i].split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
     }
 
@@ -170,6 +172,25 @@ async function auditKeyboardAndFocus(page) {
                 severity: 'WARN',
                 message: `Focused <${focusResult.tag}> after Tab has no computed outline or box-shadow focus ring.`
             });
+        }
+
+        // Check open modal/dialog Escape dismissal if one is active on load
+        const openDialogs = await page.evaluate(() => {
+            return document.querySelectorAll('dialog[open], [role="dialog"]:not([aria-hidden="true"]), .modal.modal-open').length;
+        });
+        if (openDialogs > 0) {
+            await page.keyboard.press('Escape');
+            await page.waitForTimeout(200);
+            const stillOpen = await page.evaluate(() => {
+                return document.querySelectorAll('dialog[open], [role="dialog"]:not([aria-hidden="true"]), .modal.modal-open').length;
+            });
+            if (stillOpen >= openDialogs) {
+                issues.push({
+                    type: 'WCAG 2.1.2 Keyboard Dialog Escape',
+                    severity: 'WARN',
+                    message: 'Visible dialog/modal remained open after pressing Escape.'
+                });
+            }
         }
     }
     return issues;
@@ -294,6 +315,14 @@ async function run() {
                 const screenshotPath = path.join(opts.out, screenshotFile);
                 await page.screenshot({ path: screenshotPath, fullPage: opts.fullPage });
                 console.log(`  [${vp.label.toUpperCase()}] Screenshot saved: ${screenshotFile}`);
+
+                let grayscaleScreenshot = null;
+                if (opts.grayscale) {
+                    await page.addStyleTag({ content: 'html { filter: grayscale(100%) !important; }' });
+                    grayscaleScreenshot = `${pageLabel}-${vp.label}-grayscale.png`;
+                    await page.screenshot({ path: path.join(opts.out, grayscaleScreenshot), fullPage: opts.fullPage });
+                    console.log(`  [${vp.label.toUpperCase()}] Grayscale screenshot saved: ${grayscaleScreenshot}`);
+                }
 
                 // Evaluate status
                 const isFail = uncaughtErrors.length > 0 ||

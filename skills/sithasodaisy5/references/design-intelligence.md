@@ -127,6 +127,17 @@ A named visual pattern is a hypothesis, not a spec. When translating a mockup, s
 
 This clause is normative. Component cargo-culting is the #1 failure mode of design-to-code translation.
 
+## DI-13 · Tesler's Law (Conservation of Complexity)
+
+Every interaction carries irreducible complexity—either the **application** absorbs it (smart defaults, inferred values, merged steps, single-click recovery) or the **user** pays it in inputs, toggles, and cognitive friction. Before adding a field, filter, or confirmation toggle, push complexity into defaults and state inference cleanly.
+
+## DI-14 · Concentric Geometry, Optical Alignment & Tabular Numerals
+
+1. **Concentric Radii**: Nested surfaces follow `OuterRadius = InnerRadius + Padding`. Do not stack arbitrary `rounded-2xl` inside `rounded-xl` with misaligned padding.
+2. **Optical over Geometric**: Asymmetric shapes (play triangles inside circles, directional arrows, circular avatar badges) require `+1–2px/dip` optical nudging where geometric centering looks off-balance.
+3. **Tabular Numerals (`tabular-nums`)**: Dynamic KPI counters, prices, table amounts, and timers MUST use aligned figure widths (`tabular-nums`) so values scan vertically and never jitter horizontally—without swapping proportional UI typography to monospace.
+4. **De-Cardification**: Prefer whitespace -> tonal contrast -> hairline divider -> card (`DI-3`). Do not wrap an already-framed table, form, or list inside redundant outer cards.
+
 ---
 
 ## Relationship to other doctrine
@@ -135,6 +146,7 @@ This clause is normative. Component cargo-culting is the #1 failure mode of desi
 |---|---|
 | `ux-master-doctrine.md` | Quantitative laws (Fitts/Hick/Miller/WCAG) + Definition of Done |
 | `creative-director.md` | Theme/density/palette decisions for a project |
+| `design-archetypes.md` | Curated domain archetypes, concentric scale, and 5-part Design Rationale |
 | `screen-contract.template.md` | The artifact where DI-2/3/11 get written down |
 | `rules-enforcer.md` / gates | Mechanical enforcement (this file is judgment, not gates) |
 

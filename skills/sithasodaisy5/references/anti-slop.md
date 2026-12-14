@@ -37,26 +37,22 @@ editing.
    resolves it. "Review the layout" is not a finding.
 3. **Audit does not modify.** A review of existing work changes nothing unless the user
    also asked for the fix. Report, stop.
-4. **Polish does not conceal a redesign.** Preserve the product's visual language,
-   content, behavior, and scope. If the correct fix is a new art direction, say so and
-   ask; do not deliver a redesign under a polish request.
+4. **Polish uses Before / After / Why.** In `polish` mode, present concrete code/token edits in a single compact markdown table (`| Before | After | Why |`) rather than multi-paragraph prose. Preserve the product's visual language, content, behavior, and scope.
 5. **One coherent pass.** Fix related issues together. Leave regions that already work
    alone. No speculative cleanup and no opportunistic restyling.
 6. **Do not present a style menu.** Do not offer "we could do brutalist or
-   glassmorphic". Commit to one direction that serves the brief. The archetypes and
-   exemplars in `design-craft-guide.md` are diagnostic lenses, not presets - use at most
-   one, and only when it fits the product.
+   glassmorphic". Commit to one direction that serves the brief. Pick at most one archetype from `design-archetypes.md` (`design-craft-guide.md` is a diagnostic lens, not a preset).
 7. **Stop when it is coherent.** Do not add process, scoring ceremony, or extra passes
    once the requested surface works and holds together.
 
-## Distill (subtractive pass)
+## Distill (subtractive & design-debt audit pass)
 
-When the screen works but carries excess, remove before adding.
+When the screen works but carries excess, remove before adding:
 
 - Remove repeated copy, duplicate actions, decorative noise, and containers that do not
-  clarify grouping.
-- Reduce unnecessary variation in color, type sizes, button styles, spacing, and
-  surface treatments.
+  clarify grouping (strip redundant outer cards wrapping tables/lists).
+- **Design debt audit**: eliminate drifted spacing steps (mixing unrelated `p-3`/`p-5`/`p-6` on peer cards), out-of-scale corner radii (`R_outer != R_inner + P`), and unmotivated hex overrides that break theme switching.
+- **Grayscale-first check**: verify that primary CTA, headings, and table scanning order still hold cleanly under `filter: grayscale(1)` (`playwright_test.js --grayscale`) before relying on accent hues.
 - Keep one obvious primary action and a small number of clearly subordinate ones.
 - Use progressive disclosure for advanced or infrequent controls, but keep essential
   information visible.
@@ -127,8 +123,9 @@ Check these before writing a finding. Escalate to the 0-4 score in
 Judgment has a floor. `skills/sd5-web-verify/scripts/pre-scan.ps1` reports `SLOP-*`
 findings for the machine-checkable subset: `transition-all`, motion utilities without a
 `motion-safe:` guard, repeated CTA labels, placeholder image services, data-loading
-modules with no `SDUI5Skeleton`, no curated font in `pgIndex.bas`, and no boundary
-container. They are `WARN` by default; pass `-StrictSlop` to make them `FAIL` for a
+modules with no `SDUI5Skeleton`, no curated font in `pgIndex.bas`, no boundary
+container, `scale-0` entrances (`SLOP-008`), bare `ease-in` curves (`SLOP-009`), and
+animated `.gif` UI chrome (`SLOP-010`). They are `WARN` by default; pass `-StrictSlop` to make them `FAIL` for a
 release gate. Do not restate those findings as your own; cite the rule id.
 
 ## Not a replacement for

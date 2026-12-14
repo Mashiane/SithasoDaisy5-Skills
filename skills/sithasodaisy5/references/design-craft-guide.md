@@ -411,8 +411,12 @@ for is an accessibility defect.
   `@media (hover: hover)`. Reserve `pointer-fine:` for effects that only make sense with
   a precise pointer (custom cursor, canvas tracking), which a SithasoDaisy5 business app
   should rarely have. Never build a custom cursor for a form, table, or dashboard.
-- **Verify with the machine gate.** `pre-scan.ps1` reports `SLOP-001` for
-  `transition-all` and `SLOP-002` for unguarded motion.
+- **Never scale from `0` (`SLOP-008`).** Real UI surfaces compress rather than popping out of nothing. Start popovers and dialogs from `scale(0.95)` + `opacity: 0`.
+- **Origin-aware popovers & instant tooltips.** Anchor popovers/menus to their trigger (`transform-origin` toward the invoking edge) while keeping dialogs centered. After hovering one tooltip in a toolbar, skip delay on adjacent tooltips (`0ms` instant reveal).
+- **Strong `ease-out` curve (`--ease-out`).** Define `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` in app styles (`SLOP-009` flags bare `ease-in`); keep dropdowns `150–250ms` and tooltips `125–200ms`.
+- **Concentric radii & optical balance (`DI-14`).** Keep `OuterRadius = InnerRadius + Padding`, enforce `tabular-nums` on live counters/tables without switching font families, and nudge asymmetric icons (`+1–2px`) where geometric centering reads skewed.
+- **Scroll containment, media locks & forms.** Add `overscroll-behavior: contain` on scrollable modal/drawer bodies, set `scroll-margin-top` matching sticky navbars, lock image aspect ratios (`aspect-*` + explicit dimensions) to hold CLS <= 0.1, ban UI `.gif` loops (`SLOP-010`), and set HTML `autocomplete` / `inputmode` on text inputs.
+- **Verify with the machine gate.** `pre-scan.ps1` reports `SLOP-001`..`SLOP-010` (`transition-all`, unguarded motion, `scale-0`, bare `ease-in`, `.gif` chrome, placeholders, repeated CTAs, missing skeleton/font/container).
 - **Frequency gate first.** Met 100+ times a day (tab switch, navigation, scroll) - no
   custom motion, use the platform default. Tens a day (press, row select) - under
   150 ms and near-imperceptible. Occasional (dialog, toast) - standard motion. Delight
@@ -532,7 +536,7 @@ Before any screen is approved for release (Gate G6), verify every item across th
 - [ ] **16. Hit Target Safety**: Are all buttons, inputs, and touch targets at least 44x44px with >= 8px separation?
 
 ### Pillar E: Component & Code Discipline
-- [ ] **17. Native SithasoDaisy5**: Is 100% of the UI composed via native B4J/BANano components with zero hand-rolled HTML/CSS stylesheets (`RULE-ANTI-001`)?
-- [ ] **18. Pure ASCII Encoding**: Is the file saved strictly as UTF-8 without BOM, with 0 non-ASCII characters in source code (`RULE-ENCODING-001/002/003`)?
-- [ ] **19. Event Sub Wiring**: Do all buttons and inputs have corresponding event handlers implemented (`Sub btn_Click (e As BANanoEvent)`)?
-- [ ] **20. Rich Empty States**: Does every dynamic table or list view have an illustrated empty state with an icon and CTA?
+- [ ] **17. Native SithasoDaisy5**: Is 100% of the UI composed via native B4J/BANano components (`RULE-ANTI-001`) with `overscroll-behavior: contain` on modals/drawers and `aspect-*` locks on images?
+- [ ] **18. Pure ASCII & Tabular Metrics**: Pure ASCII UTF-8 without BOM (`RULE-ENCODING-001/002/003`), concentric radii (`R_outer = R_inner + P`), and `tabular-nums` on dynamic counters/tables?
+- [ ] **19. Keyboard, Escape & Grayscale Check**: Does hierarchy hold in grayscale (`playwright_test.js --grayscale`), and do modals/drawers dismiss via `Escape` and restore focus to the trigger?
+- [ ] **20. Rich Empty States & Event Wiring**: Does every dynamic view have an empty state with CTA and wired `Sub *_Click` / `inputmode` attributes?

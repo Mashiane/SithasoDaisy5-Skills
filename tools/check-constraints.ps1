@@ -51,7 +51,7 @@ $skillCount = @($regObj.skills).Count
 
 if ($compCount -ge 163) { Add-Pass "Component count ($compCount) >= 163" } else { Add-Fail "Component count ($compCount) < 163" }
 if ($skillCount -ge 12) { Add-Pass "Production skills ($skillCount) >= 12" } else { Add-Fail "Production skills ($skillCount) < 12" }
-if ($refCount -ge 34) { Add-Pass "Reference guides ($refCount) >= 34" } else { Add-Fail "Reference guides ($refCount) < 34" }
+if ($refCount -ge 35) { Add-Pass "Reference guides ($refCount) >= 35" } else { Add-Fail "Reference guides ($refCount) < 35" }
 if ($chapCount -ge 10) { Add-Pass "Domain chapters ($chapCount) >= 10" } else { Add-Fail "Domain chapters ($chapCount) < 10" }
 if ($negCount -ge 53) { Add-Pass "Formalized NEG rules ($negCount) >= 53" } else { Add-Fail "Formalized NEG rules ($negCount) < 53" }
 

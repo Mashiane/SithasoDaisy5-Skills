@@ -26,7 +26,8 @@ Triage rules live in [anti-slop.md](../../sithasodaisy5/references/anti-slop.md)
 
 - **Cap at three material findings per pass**, ordered by user impact. Everything else goes to a short "noted, not blocking" list.
 - **Audit does not edit.** A read-only review changes nothing unless the user also asked for fixes.
-- **Polish does not redesign.** Preserve the product's visual language, content, behavior, and scope.
+- **Polish uses Before / After / Why.** Return concrete edits in a `| Before | After | Why |` table (or terse `file:line - finding` checklist for static/style lint passes); preserve the product's visual language, content, behavior, and scope.
+- **Grayscale-first hierarchy check.** Verify the screen in grayscale (`playwright_test.js --grayscale`) when typography, spacing, and primary action dominance are in doubt—rank 1 must still read first without color cues.
 - Each finding names what is visible in the capture and the smallest concrete correction.
 
 ---

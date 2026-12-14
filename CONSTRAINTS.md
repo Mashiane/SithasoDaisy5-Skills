@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Documented components | >= 163 | 163 (`components/*.md`) | `tools/check-constraints.ps1` |
 | Production skills | >= 12 | 12 (`skills/skills-registry.json`) | `tools/validate-skills.ps1` + `tools/check-constraints.ps1` |
-| Reference guides | >= 34 | 34 (`references/*.md`) | `tools/check-constraints.ps1` |
+| Reference guides | >= 35 | 35 (`references/*.md`) | `tools/check-constraints.ps1` |
 | Domain chapters | >= 10 | 10 (`chapters/*.md`) | `tools/check-constraints.ps1` |
 | Formalized negative rules (`NEG-*`) | >= 53 | 53 (`negative-knowledge.md`) | `tools/check-constraints.ps1` |
 | Undefined `RULE-*` / `NEG-*` citations | 0 | 0 | `tools/validate-doc-structure.ps1` |

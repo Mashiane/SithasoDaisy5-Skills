@@ -33,6 +33,9 @@
         SLOP-005  data source referenced but no SDUI5Skeleton loading state
         SLOP-006  no curated font injected in pgIndex.bas
         SLOP-007  no boundary container (max-w-* + mx-auto) anywhere in the app
+        SLOP-008  scale-0 / scale(0) entrance animation (use scale-95 + opacity)
+        SLOP-009  sluggish ease-in timing curve on UI control (use ease-out)
+        SLOP-010  animated .gif asset in UI chrome (use SVG, CSS, or media controls)
 
     This is advisory shift-left. verify-conformance.ps1 remains the L5 gate.
 
@@ -238,12 +241,23 @@ function Scan-File([System.IO.FileInfo]$File) {
                     $findings += [PSCustomObject]@{ Sev=$slopSev; Line=$no; Msg="SLOP-002 '$tok' in $($File.Name) has no motion-safe: guard. Prefix it (motion-safe:$tok) so prefers-reduced-motion is respected." }
                 }
             }
+            # SLOP-008: scale-0 / scale(0) entrance looks unnatural; use scale-95 + opacity.
+            if ($classStr -match '(?:^|\s)(?:motion-safe:)?scale-0(?:\s|$)') {
+                $findings += [PSCustomObject]@{ Sev=$slopSev; Line=$no; Msg="SLOP-008 scale-0 in $($File.Name) scales from nothing. Start from scale-95 paired with opacity instead." }
+            }
+            # SLOP-009: bare ease-in feels sluggish on interactive UI; use ease-out or ease-in-out.
+            if ($classStr -match '\bease-in\b' -and $classStr -notmatch '\bease-in-out\b') {
+                $findings += [PSCustomObject]@{ Sev=$slopSev; Line=$no; Msg="SLOP-009 ease-in in $($File.Name) delays initial response. Use ease-out (< 300ms) for entrances/exits." }
+            }
         }
-        # SLOP-003: placeholder services must never be shipped.
+        # SLOP-003 / SLOP-010: placeholder services or animated GIFs in UI chrome.
         if ($line -match '\.(Image|RightImage|BackgroundImage|Src)\s*=\s*"([^"]*)"') {
             $imgVal = $Matches[2]
             if ($imgVal -match '(?i)(unsplash\.com|picsum\.photos|placehold\.|via\.placeholder|dummyimage|loremflickr)') {
                 $findings += [PSCustomObject]@{ Sev=$slopSev; Line=$no; Msg="SLOP-003 placeholder/stock image service referenced in $($File.Name). Ship a verified local asset under ./assets/ instead." }
+            }
+            if ($imgVal -match '(?i)\.gif(?:\?|#|$)') {
+                $findings += [PSCustomObject]@{ Sev=$slopSev; Line=$no; Msg="SLOP-010 animated .gif ('$imgVal') in $($File.Name). Use SVG, CSS transitions with motion-safe:, or video media with reduced-motion handling." }
             }
         }
         $selfCallRe = "\bBANano\.Await\(\s*$([regex]::Escape($File.BaseName))\.Show\s*\)"

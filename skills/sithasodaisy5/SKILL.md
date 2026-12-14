@@ -182,7 +182,8 @@ Everything else: [component-index.md](references/component-index.md).
 - [references/component-index.md](references/component-index.md) — full inventory: 143 UI classes, 20 support modules, prop-to-component topic index (on demand)
 - [references/operating-principles.md](references/operating-principles.md) — canonical 7 truth-and-accuracy rules
 - [references/app-scaffolds.md](references/app-scaffolds.md) — app shell templates (§1a `.b4j` + §1b Files bundle)
-- [references/design-intelligence.md](references/design-intelligence.md) — framework-agnostic decision doctrine (DI-*): hierarchy, density, disclosure, ergonomics, anti-cargo-cult; shared-source with B4XDaisyUIKit-Skills
+- [references/design-intelligence.md](references/design-intelligence.md) — framework-agnostic decision doctrine (DI-*): hierarchy, density, disclosure, ergonomics, Tesler's law, concentric geometry, anti-cargo-cult; shared-source with B4XDaisyUIKit-Skills
+- [references/design-archetypes.md](references/design-archetypes.md) — 6 domain-grounded UI archetypes mapped to valid `THEME_*` tokens + concentric radius scale + 5-part Design Rationale format
 - [references/prompt-contracts.md](references/prompt-contracts.md) — 10 design prompt contracts (Sleek corpus) → Stage-0 screen contracts; style tiers + channel usage exemplars
 - [references/design-tokens.md](references/design-tokens.md) — design token vocabulary and component-specific color contracts; §1.1 color channels, §6 themes, §14 Style Tiers
 - [references/Files/](references/Files/) — 11-file asset bundle (sample images referenced by `.bas` source but NOT shipped in the b4xlib; canonical copy-source for new apps)
