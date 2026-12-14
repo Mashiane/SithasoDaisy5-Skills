@@ -1,12 +1,11 @@
 ---
 name: component-default-traps
-description: Inventory of silent component defaults that emit placeholder text, omit visual structure, or fix layout sizes. Audited from all 162 framework modules; use before composing and verify the rendered result.
+description: Inventory of silent component defaults that emit placeholder text, omit visual structure, or fix layout sizes. Audited from all 163 registered framework modules; use before composing and verify the rendered result.
 ---
 
 # Component Default Traps (silent placeholder / structure / size)
 
-Audited 2026-11-11 from `#DesignerProperty` defaults in all 162 registered modules: **3,718 properties**, of which
-**58 content defaults**, **82 structural flags defaulting to False**, and **146 size defaults** can change the rendered result.
+Audited from `#DesignerProperty` defaults in all **163 registered modules** (`137` modules declare **3,855 designer properties**, measured via `tools/audit_designer_properties.py` — `130` content-default candidates, `430` structural `False` boolean flags, and `524` size/spacing defaults; curated high-impact tables below highlight **58 content defaults**, **82 structural flags defaulting to False**, and **146 size defaults**).
 None of these throw or fail static gates. The tables below list the ones that matter; verify the render, not only the source.
 
 ## 1. Placeholder content defaults

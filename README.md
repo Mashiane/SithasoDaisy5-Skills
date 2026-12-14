@@ -20,6 +20,19 @@ When you ask AI coding assistants (Claude, GitHub Copilot, ChatGPT, Cursor, Open
 
 **SithasoDaisy5-Skills** solves this. It equips your AI assistant with verified reference data extracted directly from the SithasoDaisy5 library source code, covering all **163 registered modules** (143 UI components and 20 support modules), proven page layouts, and the exact rules needed to write working B4J web apps.
 
+| Dimension | Generic LLM (without skills) | With `SithasoDaisy5-Skills` |
+|---|---|---|
+| UI output | Raw HTML strings, JSX, or invented CSS | Source-grounded `SDUI5*` BANano components |
+| Component APIs | Hallucinated properties and event names | Checked against 163-module corpus (`verify-conformance.ps1`) |
+| App wiring & assets | Missing `ClearPageView`, wrong `Uses*` loaders | Automated `pgIndex` shell, `LoadAssetsOnDemand` & asset contracts |
+| Verification | Guesswork before compile | Static pre-scan -> B4J build -> CDP/Playwright WCAG & journey checks |
+
+### Prerequisites
+
+- **B4J + BANano** installed locally (`C:\Program Files\Anywhere Software\B4J\` and BANano `.b4xlib`)
+- **SithasoDaisy5** (`SithasoDaisy5.b4xlib` / framework repo checkout) configured in B4J Additional Libraries
+- **Local web server** (e.g., Laragon `C:\laragon\www`) plus **Node.js** (+ `playwright` / Chromium) for G5 browser verification and PowerShell 5.1+ / `pwsh` for pipeline gates
+
 ---
 
 ## Current release status (0.94, 2026-12-11)

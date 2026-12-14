@@ -51,17 +51,25 @@ $skillCount = @($regObj.skills).Count
 
 if ($compCount -ge 163) { Add-Pass "Component count ($compCount) >= 163" } else { Add-Fail "Component count ($compCount) < 163" }
 if ($skillCount -ge 12) { Add-Pass "Production skills ($skillCount) >= 12" } else { Add-Fail "Production skills ($skillCount) < 12" }
-if ($refCount -ge 33) { Add-Pass "Reference guides ($refCount) >= 33" } else { Add-Fail "Reference guides ($refCount) < 33" }
-if ($chapCount -ge 7) { Add-Pass "Domain chapters ($chapCount) >= 7" } else { Add-Fail "Domain chapters ($chapCount) < 7" }
+if ($refCount -ge 34) { Add-Pass "Reference guides ($refCount) >= 34" } else { Add-Fail "Reference guides ($refCount) < 34" }
+if ($chapCount -ge 10) { Add-Pass "Domain chapters ($chapCount) >= 10" } else { Add-Fail "Domain chapters ($chapCount) < 10" }
 if ($negCount -ge 53) { Add-Pass "Formalized NEG rules ($negCount) >= 53" } else { Add-Fail "Formalized NEG rules ($negCount) < 53" }
 
 $shell = (Get-Process -Id $PID).Path
-foreach ($tool in @("validate-skills.ps1", "validate-doc-structure.ps1", "check-discovery.ps1", "check-recipe-drift.ps1")) {
+foreach ($tool in @("validate-skills.ps1", "validate-doc-structure.ps1", "check-recipe-drift.ps1", "verify-dist.ps1")) {
     $tp = Join-Path $PSScriptRoot $tool
     if (-not (Test-Path -LiteralPath $tp)) { Add-Fail "Missing gate script: tools/$tool"; continue }
     $out = & $shell -NoProfile -ExecutionPolicy Bypass -File $tp -Root $Root 2>&1
     if ($LASTEXITCODE -ne 0) { Add-Fail "$tool failed:`n$($out | Out-String)" }
     else { Add-Pass "$tool PASS" }
+}
+$discScript = Join-Path $PSScriptRoot "check-discovery.ps1"
+$discOut = & $shell -NoProfile -ExecutionPolicy Bypass -File $discScript -Root $Root -RequireGolden 2>&1
+if ($LASTEXITCODE -ne 0) { Add-Fail "check-discovery.ps1 failed:`n$($discOut | Out-String)" }
+elseif (($discOut | Out-String) -match '(\d+)\s+warning\(s\)' -and [int]$Matches[1] -gt 0) {
+    Add-Warn "check-discovery.ps1 reported $($Matches[1]) warning(s)"
+} else {
+    Add-Pass "check-discovery.ps1 (-RequireGolden) PASS with 0 warnings"
 }
 
 # Run check-contract.ps1 when local framework checkout is available

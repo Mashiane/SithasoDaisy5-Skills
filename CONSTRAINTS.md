@@ -20,13 +20,14 @@
 |---|---|---|---|
 | Documented components | >= 163 | 163 (`components/*.md`) | `tools/check-constraints.ps1` |
 | Production skills | >= 12 | 12 (`skills/skills-registry.json`) | `tools/validate-skills.ps1` + `tools/check-constraints.ps1` |
-| Reference guides | >= 33 | 33 (`references/*.md`) | `tools/check-constraints.ps1` |
-| Domain chapters | >= 7 | 7 (`chapters/*.md`) | `tools/check-constraints.ps1` |
+| Reference guides | >= 34 | 34 (`references/*.md`) | `tools/check-constraints.ps1` |
+| Domain chapters | >= 10 | 10 (`chapters/*.md`) | `tools/check-constraints.ps1` |
 | Formalized negative rules (`NEG-*`) | >= 53 | 53 (`negative-knowledge.md`) | `tools/check-constraints.ps1` |
 | Undefined `RULE-*` / `NEG-*` citations | 0 | 0 | `tools/validate-doc-structure.ps1` |
 | Broken markdown links / anchors | 0 | 0 | `tools/validate-doc-structure.ps1` |
 | Unknown `SDUI5*` tokens / chapter member drift | 0 | 0 | `tools/check-recipe-drift.ps1` |
-| Skill registry / discovery errors | 0 | 0 | `tools/validate-skills.ps1` + `tools/check-discovery.ps1` |
+| Skill registry / discovery errors | 0 | 0 (`6` golden tasks) | `tools/validate-skills.ps1` + `tools/check-discovery.ps1 -RequireGolden` |
+| Distribution hygiene & manifests | PASS | PASS | `tools/verify-dist.ps1` |
 | Conformance gate negative suite | 100% pass | 9/9 cases | `tools/test-verify-conformance.ps1` |
 | Manifest & evidence receipt tests | 100% pass | PASS | `test_manifest_integrity.py` + `gate-evidence.tests.ps1` |
 
@@ -36,7 +37,7 @@
 |---|---|---|
 | daisyUI v5 static mapping coverage | 63/68 mapped (`92.6%`), 5 unmapped, 87 SD5 extensions (`daisyui-parity-benchmark.md`) | track accurately |
 | Per-class API corpus coverage | 163/163 modules (`component-api/events/properties.json`) | maintain 100% |
-| Keyboard & focus verification (`playwright_test.js`) | Tab reachability + visible focus + zero positive `tabindex` | enforce in `G5`/`G6` |
+| Keyboard, focus & guarded journey checks (`playwright_test.js` + `navigate.js`) | Enforced in G5 via `run-pipeline.ps1` when Playwright is installed | enforce live on target apps |
 
 ## Exceptions
 

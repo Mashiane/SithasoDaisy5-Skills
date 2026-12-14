@@ -206,6 +206,10 @@ Everything else: [component-index.md](references/component-index.md).
 - [references/intent-to-skill.md](references/intent-to-skill.md) — deterministic task/keyword → skill routing resolution table
 - [references/external-source-protocol.md](references/external-source-protocol.md) — precedence and verification rules for upstream docs (daisyUI, BANano, Iconify)
 - [references/framework-drift.md](references/framework-drift.md) — provenance refresh and drift detection workflow against `SithasoDaisy5.b4j`
+- [references/api-cheat-sheet.md](references/api-cheat-sheet.md) — auto-generated quick-reference of events, designer properties, and public methods across all 163 registered modules
+- [chapters/ch08-auth-security.md](chapters/ch08-auth-security.md) — authentication forms, validation, and `SDUIPocketBase` user auth blueprint
+- [chapters/ch09-backend-pocketbase.md](chapters/ch09-backend-pocketbase.md) — PocketBase startup lifecycle, range filters, and multipart uploads blueprint
+- [chapters/ch10-tables-and-exports.md](chapters/ch10-tables-and-exports.md) — `SDUI5Table` closing sequence, lookups, bulk actions, and CSV/XLS/PDF export blueprint
 
 ## Scope & Limits
 

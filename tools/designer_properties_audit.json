@@ -1,0 +1,6519 @@
+{
+  "mode": "live-source",
+  "modulesScanned": 163,
+  "modulesWithDesignerProperties": 137,
+  "totalDesignerProperties": 3855,
+  "contentTrapsCount": 130,
+  "structuralFalseFlagsCount": 430,
+  "sizeDefaultsCount": 524,
+  "contentTraps": [
+    {
+      "component": "SDUI5AdvancedCheckGroup",
+      "key": "LegendLabel",
+      "default": "Checkbox Group",
+      "description": "Legend Label"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Title",
+      "default": "Alert Title",
+      "description": "Title Text"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Text",
+      "default": "Alert Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "Placeholder",
+      "default": "S",
+      "description": "Placeholder"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "Text",
+      "default": "Badge",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5BankCard",
+      "key": "BankName",
+      "default": "BANK OF LATVERIA",
+      "description": "Bank Name"
+    },
+    {
+      "component": "SDUI5BankCard",
+      "key": "CardHolder",
+      "default": "CARD HOLDER",
+      "description": "Card Holder Name"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "Text",
+      "default": "JsBarCode",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Text",
+      "default": "Button",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "Title",
+      "default": "Card Title",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "RawContent",
+      "default": "Card Content",
+      "description": "Content"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "MessageFrom",
+      "default": "Mashy",
+      "description": "Message From"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "MessageTime",
+      "default": "17:20",
+      "description": "Message Time"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "Message",
+      "default": "Welcome to SithasoDaisy5",
+      "description": "Message"
+    },
+    {
+      "component": "SDUI5ChatItem",
+      "key": "Message",
+      "default": "Message",
+      "description": "Message"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Legend",
+      "default": "Options",
+      "description": "Legend"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Label",
+      "default": "CheckBox",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5CheckBoxGroup",
+      "key": "Label",
+      "default": "CheckBox Group",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "Caption",
+      "default": "Source Code",
+      "description": "Caption"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "FileName",
+      "default": "code.bas",
+      "description": "File Name"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "Title",
+      "default": "Collapse",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "TitleClass",
+      "default": "font-semibold",
+      "description": "Title Class"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "RawContent",
+      "default": "Collapse Content",
+      "description": "HTML Content"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "ContentBackgroundColor",
+      "default": "base-100",
+      "description": "Content Background Color"
+    },
+    {
+      "component": "SDUI5Component",
+      "key": "Text",
+      "default": "Component",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Device",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Text1",
+      "default": "SITHASODAISY5",
+      "description": "Text1"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "TextSize",
+      "default": "9xl",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Text1TextColor",
+      "default": "primary-content",
+      "description": "Text1 Text Color"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Text1BackgroundColor",
+      "default": "primary",
+      "description": "Text1 Background Color"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Text2",
+      "default": "SITHASODAISY5",
+      "description": "Text2"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Text2BackgroundColor",
+      "default": "base-200",
+      "description": "Text2 Background Color"
+    },
+    {
+      "component": "SDUI5Divider",
+      "key": "Text",
+      "default": "Divider",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5EvoCalendar",
+      "key": "TitleFormat",
+      "default": "MM yyyy",
+      "description": "Calendar Title Format"
+    },
+    {
+      "component": "SDUI5FieldSet",
+      "key": "Legend",
+      "default": "Legend",
+      "description": "Legend"
+    },
+    {
+      "component": "SDUI5FieldSet",
+      "key": "Label",
+      "default": "Label",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Label",
+      "default": "Please select a file",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Filter",
+      "key": "Label",
+      "default": "CheckBox Group",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5FooterTitle",
+      "key": "Text",
+      "default": "Footer Title",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "MonthText",
+      "default": "month",
+      "description": "Month Text"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "DayText",
+      "default": "day",
+      "description": "Day Text"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "ToDayText",
+      "default": "today",
+      "description": "Today Text"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "WeekText",
+      "default": "week",
+      "description": "Week Text"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "ListText",
+      "default": "list",
+      "description": "List Text"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "FemaleLabel",
+      "default": "Female",
+      "description": "Female label"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "MaleLabel",
+      "default": "Male",
+      "description": "Male label"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "Label",
+      "default": "Group Select",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "TextColor",
+      "default": "#ffffff",
+      "description": "Text Color"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "ContentFlexDirection",
+      "default": "flex-col",
+      "description": "Content Flex Direction"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "LgContentFlexDirection",
+      "default": "flex-row",
+      "description": "LG Content Flex Direction"
+    },
+    {
+      "component": "SDUI5Indicator",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5InfoCard",
+      "key": "IconTextColor",
+      "default": "#FFFFFF",
+      "description": "Icon Color"
+    },
+    {
+      "component": "SDUI5InfoCard",
+      "key": "Title",
+      "default": "Employees",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Kbd",
+      "key": "Text",
+      "default": "A",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "Label",
+      "default": "Label",
+      "description": "Caption"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "CurrentCaption",
+      "default": "Current Location",
+      "description": "Current Caption"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "CurrentTextColor",
+      "default": "white",
+      "description": "Current Text Color"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "StartTrackingCaption",
+      "default": "Start Tracking",
+      "description": "Start Tracking Caption"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "StartTrackingTextColor",
+      "default": "white",
+      "description": "Start Tracking Text Color"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "StopTrackingCaption",
+      "default": "Stop Tracking",
+      "description": "Stop Tracking Caption"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "StopTrackingTextColor",
+      "default": "white",
+      "description": "Stop Tracking Text Color"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "Text",
+      "default": "Link",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5ListItem",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Title",
+      "default": "Modal Dialog",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "YesCaption",
+      "default": "Yes",
+      "description": "Yes Caption"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "YesTextColor",
+      "default": "#ffffff",
+      "description": "Yes Text Color"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "NoCaption",
+      "default": "No",
+      "description": "No Caption"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "NoTextColor",
+      "default": "#ffffff",
+      "description": "No Text Color"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "CancelCaption",
+      "default": "Cancel",
+      "description": "Cancel Caption"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "CancelTextColor",
+      "default": "#ffffff",
+      "description": "Cancel Text Color"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Label",
+      "default": "Select",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Placeholder",
+      "default": "Select an element",
+      "description": "Placeholder"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "BackLabel",
+      "default": "Back",
+      "description": "Back Label"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "Title",
+      "default": "NavBar",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "Label",
+      "default": "NoUISlider",
+      "description": "Legend label text shown when SliderType is legend"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "FileMenuText",
+      "default": "File",
+      "description": "File Menu Text"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "Title",
+      "default": "My SDUIPage",
+      "description": "Title of the page"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "Title",
+      "default": "Property Bag",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "YesCaption",
+      "default": "Yes",
+      "description": "Yes Caption"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "YesTextColor",
+      "default": "#ffffff",
+      "description": "Yes Text Color"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "NoCaption",
+      "default": "No",
+      "description": "No Caption"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "NoTextColor",
+      "default": "#ffffff",
+      "description": "No Text Color"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "CancelCaption",
+      "default": "Cancel",
+      "description": "Cancel Caption"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "CancelTextColor",
+      "default": "#ffffff",
+      "description": "Cancel Text Color"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "Label",
+      "default": "Range",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "TextColor",
+      "default": "#ffffff",
+      "description": "Text Color"
+    },
+    {
+      "component": "SDUI5QRCode",
+      "key": "Text",
+      "default": "SithasoDaisy5",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5QuillEditor",
+      "key": "Placeholder",
+      "default": "Start typing...",
+      "description": "Placeholder"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "Legend",
+      "default": "Toggle",
+      "description": "Legend"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "Label",
+      "default": "Radio",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5RadioGroup",
+      "key": "Label",
+      "default": "Radio Group",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "Label",
+      "default": "Range",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "Label",
+      "default": "Rating",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "ActiveTextColor",
+      "default": "#ffffff",
+      "description": "Active Text Color"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Label",
+      "default": "Select",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Placeholder",
+      "default": "Select an element",
+      "description": "Placeholder"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "Caption",
+      "default": "Signature",
+      "description": "Caption"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "ButtonCaption",
+      "default": "Clear",
+      "description": "Clear Caption"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "SaveCaption",
+      "default": "Save",
+      "description": "Save Caption"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "ErrorMessage",
+      "default": "The signature is required",
+      "description": "Error Message"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "TextColor",
+      "default": "#ffffff",
+      "description": "Text Color"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "MainButtonTextColor",
+      "default": "#ffffff",
+      "description": "Main Button Text Color"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "Title",
+      "default": "Total Page Views",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5StepsItem",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "OnText",
+      "default": "ON",
+      "description": "On Text"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "OffText",
+      "default": "OFF",
+      "description": "Off Text"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "IndeterminateText",
+      "default": "NA",
+      "description": "Indeterminate Text"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "TextSize",
+      "default": "9xl",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "Title",
+      "default": "Table",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ExcelTitle",
+      "default": "Table",
+      "description": "Title for Excel Reports"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "AlphaChooserTextColor",
+      "default": "#ffffff",
+      "description": "Alpha Chooser Text Color"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ColumnChooserTextColor",
+      "default": "#ffffff",
+      "description": "Column Chooser Text Color"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "TextTag",
+      "default": "p",
+      "description": "Tag"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "Text",
+      "default": "Text",
+      "description": "Text"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Label",
+      "default": "Text Area",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5TextRotate",
+      "key": "Text",
+      "default": "Text Rotate",
+      "description": "Text (comma-separated list for rotation)"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "TitleText",
+      "default": "Chart",
+      "description": "Title Text"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "XAxisTitle",
+      "default": "X Axis",
+      "description": "X axis Title"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "YAxisTitle",
+      "default": "Y Axis",
+      "description": "Y axis Title"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Legend",
+      "default": "Toggle",
+      "description": "Legend"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Label",
+      "default": "Turn On",
+      "description": "Label"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "NoDataText",
+      "default": "No data yet",
+      "description": "Empty state message"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LegendEnabled",
+      "default": "show",
+      "description": "Legend Visibility"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LegendForm",
+      "default": "square",
+      "description": "Legend Marker Shape"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "Title",
+      "default": "Subscription",
+      "description": "Title"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "PreviousText",
+      "default": "Previous",
+      "description": "Previous Text"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "NextText",
+      "default": "Next",
+      "description": "Next Text"
+    }
+  ],
+  "structuralFalse": [
+    {
+      "component": "SDUI5AOS",
+      "key": "Once",
+      "default": "False",
+      "description": "Whether animation should happen only once while scrolling down"
+    },
+    {
+      "component": "SDUI5AOS",
+      "key": "Mirror",
+      "default": "False",
+      "description": "Whether elements should animate out while scrolling past them"
+    },
+    {
+      "component": "SDUI5AOS",
+      "key": "DisableMutationObserver",
+      "default": "False",
+      "description": "Disables automatic mutations detection"
+    },
+    {
+      "component": "SDUI5Accordion",
+      "key": "ClearContents",
+      "default": "False",
+      "description": "Clear Contents"
+    },
+    {
+      "component": "SDUI5AdvancedCheckGroup",
+      "key": "Border",
+      "default": "False",
+      "description": "Border"
+    },
+    {
+      "component": "SDUI5AdvancedCheckGroup",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Dash",
+      "default": "False",
+      "description": "Dash"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Outline",
+      "default": "False",
+      "description": "Outline"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Soft",
+      "default": "False",
+      "description": "Soft"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "HasActions",
+      "default": "False",
+      "description": "Has Actions."
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "AvatarColor",
+      "default": "False",
+      "description": "Avatar Color"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "ChatImage",
+      "default": "False",
+      "description": "Chat Image"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "BadgeVisible",
+      "default": "False",
+      "description": "Badge Visible"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "OnlineStatus",
+      "default": "False",
+      "description": "Online Status"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "Online",
+      "default": "False",
+      "description": "Online"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "Ring",
+      "default": "False",
+      "description": "Ring"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "Activator",
+      "default": "False",
+      "description": "Activator"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "RoundedField",
+      "default": "False",
+      "description": "Rounded Field"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "UseSpan",
+      "default": "False",
+      "description": "Use Span"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "Dash",
+      "default": "False",
+      "description": "Dash"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "Outline",
+      "default": "False",
+      "description": "Outline"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "Soft",
+      "default": "False",
+      "description": "Soft"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "IndicatorItem",
+      "default": "False",
+      "description": "Indicator Item"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "Flat",
+      "default": "False",
+      "description": "Flat"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "FontBold",
+      "default": "False",
+      "description": "Font Bold"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "FontItalic",
+      "default": "False",
+      "description": "Font Italic"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "Torch",
+      "default": "False",
+      "description": "Torch On Or Off"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "RememberLastUsedCamera",
+      "default": "False",
+      "description": "Remember Last Used Camera"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "BorderSet",
+      "default": "False",
+      "description": "Set Border"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "WrapText",
+      "default": "False",
+      "description": "Wrap Text"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "FontBold",
+      "default": "False",
+      "description": "Font Bold"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "FontItalic",
+      "default": "False",
+      "description": "Font Italic"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "GradientActive",
+      "default": "false",
+      "description": "Gradient should be set"
+    },
+    {
+      "component": "SDUI5BottomDrawer",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5BottomNavigation",
+      "key": "ReplaceRoute",
+      "default": "False",
+      "description": "If true, uses replaceState instead of pushState"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "DockItem",
+      "default": "False",
+      "description": "Dock Item"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "ButtonIcon",
+      "default": "False",
+      "description": "Button Icon"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Active",
+      "default": "False",
+      "description": "Active"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "TooltipOpen",
+      "default": "False",
+      "description": "Tooltip Open"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Block",
+      "default": "False",
+      "description": "Block"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Wide",
+      "default": "False",
+      "description": "Wide"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Dash",
+      "default": "False",
+      "description": "Dash"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "JoinItem",
+      "default": "False",
+      "description": "Join Item"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Activator",
+      "default": "False",
+      "description": "Activator"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "RoundedField",
+      "default": "False",
+      "description": "Rounded Field"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Link",
+      "default": "False",
+      "description": "Link"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Outline",
+      "default": "False",
+      "description": "Outline"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Soft",
+      "default": "False",
+      "description": "Soft"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "IndicatorVisible",
+      "default": "False",
+      "description": "Indicator Visible (Top Right)"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoBadge",
+      "default": "False",
+      "description": "No Badge"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoIndicator",
+      "default": "False",
+      "description": "No Indicator"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoLeftIcon",
+      "default": "False",
+      "description": "No Left Icon"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoLeftImage",
+      "default": "False",
+      "description": "No Left Image"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoRightIcon",
+      "default": "False",
+      "description": "No Right Icon"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoRightImage",
+      "default": "False",
+      "description": "No Right Image"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "NoText",
+      "default": "False",
+      "description": "No Text"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "HoverGallery",
+      "default": "False",
+      "description": "Hover Gallery"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "ImageFull",
+      "default": "False",
+      "description": "Image Full"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "ImageRoundedBox",
+      "default": "False",
+      "description": "Image Rounded Box"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "ImageVisible",
+      "default": "False",
+      "description": "Image Visible"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "Side",
+      "default": "False",
+      "description": "Image on Side"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "Dash",
+      "default": "False",
+      "description": "Dash"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "SMSide",
+      "default": "False",
+      "description": "SM Side"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "MDSide",
+      "default": "False",
+      "description": "MD Side"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "LGSide",
+      "default": "False",
+      "description": "LG Side"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "XLSide",
+      "default": "False",
+      "description": "XL Side"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "Refresh",
+      "default": "False",
+      "description": "Refresh Carousel"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "Relative",
+      "default": "False",
+      "description": "Relative"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "ImageRoundedBox",
+      "default": "False",
+      "description": "Image Rounded Box"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "NavigationButtons",
+      "default": "False",
+      "description": "Navigation Buttons"
+    },
+    {
+      "component": "SDUI5ChatItem",
+      "key": "HelpVisible",
+      "default": "False",
+      "description": "Help Visible"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Checked",
+      "default": "False",
+      "description": "Checked"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Indeterminate",
+      "default": "False",
+      "description": "Indeterminate"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "ThemeController",
+      "default": "False",
+      "description": "Theme Controller"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5CheckBoxGroup",
+      "key": "ColumnView",
+      "default": "False",
+      "description": "Column View"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "ButtonsOutlined",
+      "default": "False",
+      "description": "Buttons Outlined"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "HasDownload",
+      "default": "False",
+      "description": "Has Download"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "HasRefresh",
+      "default": "False",
+      "description": "Has Refresh"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "HasBack",
+      "default": "False",
+      "description": "Has Back"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "Active",
+      "default": "False",
+      "description": "Active"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "JoinItem",
+      "default": "False",
+      "description": "Join Item"
+    },
+    {
+      "component": "SDUI5Column",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "PageView",
+      "default": "False",
+      "description": "Page View"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerFluid",
+      "default": "False",
+      "description": "Container Fluid"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerSm",
+      "default": "False",
+      "description": "SM Container"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerMd",
+      "default": "False",
+      "description": "MD Container"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerLg",
+      "default": "False",
+      "description": "LG Container"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerXl",
+      "default": "False",
+      "description": "XL Container"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "ContainerXxl",
+      "default": "False",
+      "description": "XXL Container"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "GradientActive",
+      "default": "false",
+      "description": "Gradient should be set"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "Horizontal",
+      "default": "False",
+      "description": "Horizontal"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "SmOpen",
+      "default": "False",
+      "description": "Sm Open"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "MdOpen",
+      "default": "False",
+      "description": "Md Open"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "LgOpen",
+      "default": "False",
+      "description": "Lg Open"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "XlOpen",
+      "default": "False",
+      "description": "Xl Open"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "RightSide",
+      "default": "False",
+      "description": "Right Side"
+    },
+    {
+      "component": "SDUI5DropDown",
+      "key": "Hover",
+      "default": "False",
+      "description": "Hover"
+    },
+    {
+      "component": "SDUI5DropDown",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "UploadMultiple",
+      "default": "False",
+      "description": "Upload Multiple"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "DisablePreviews",
+      "default": "False",
+      "description": "Disable Previews"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "AutoFocus",
+      "default": "False",
+      "description": "Auto Focus"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "DynamicWidth",
+      "default": "False",
+      "description": "Dynamic Width"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "NoCountryFlags",
+      "default": "False",
+      "description": "No Country Flags"
+    },
+    {
+      "component": "SDUI5EvoCalendar",
+      "key": "CanAddEvent",
+      "default": "False",
+      "description": "Allow adding events"
+    },
+    {
+      "component": "SDUI5EvoCalendar",
+      "key": "TodayHighlight",
+      "default": "False",
+      "description": "Highlight Today"
+    },
+    {
+      "component": "SDUI5FAIconPicker",
+      "key": "Multiple",
+      "default": "False",
+      "description": "Multiple"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "HideSelectorButton",
+      "default": "False",
+      "description": "Hide Selector Button"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Multiple",
+      "default": "False",
+      "description": "Multiple"
+    },
+    {
+      "component": "SDUI5Filter",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5Filter",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Footer",
+      "key": "Center",
+      "default": "False",
+      "description": "Center"
+    },
+    {
+      "component": "SDUI5Form",
+      "key": "Novalidate",
+      "default": "False",
+      "description": "Novalidate"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "ViewModeSelect",
+      "default": "False",
+      "description": "Allows selecting view mode from a dropdown"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "AutoMoveLabel",
+      "default": "False",
+      "description": "Move task labels when user scrolls horizontally"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "ShowExpectedProgress",
+      "default": "False",
+      "description": "Shows expected progress for tasks"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "IgnoreWeekends",
+      "default": "False",
+      "description": "Ignore weekends as non-working days (diagonal hatching)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "FixedDuration",
+      "default": "False",
+      "description": "Lock task duration when dragging"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "HoverOnDate",
+      "default": "False",
+      "description": "Highlight date column on hover and allow date clicking"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "DaisyUITheming",
+      "default": "False",
+      "description": "If true adapts DaisyUI theme colors. If false uses authentic upstream source colors."
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "BusinessHours",
+      "default": "False",
+      "description": "Business Hours"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "ExpandRows",
+      "default": "False",
+      "description": "Expand Rows"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "NextClickOn",
+      "default": "False",
+      "description": "Next Click On"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "PrevClickOn",
+      "default": "False",
+      "description": "Prev Click On"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "WeekNumbers",
+      "default": "False",
+      "description": "Week Numbers"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "SingleSelect",
+      "default": "False",
+      "description": "Single Select"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "ThemeController",
+      "default": "False",
+      "description": "Theme Controller"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "Overlay",
+      "default": "False",
+      "description": "Overlay"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "Lazy",
+      "default": "False",
+      "description": "Lazy"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "Gif",
+      "default": "False",
+      "description": "Gif"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Join",
+      "key": "Grid",
+      "default": "False",
+      "description": "Grid"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "ButtonsOutlined",
+      "default": "False",
+      "description": "Buttons Outlined"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "HasRefresh",
+      "default": "False",
+      "description": "Has Refresh"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "ItemAddOptionsEnabled",
+      "default": "False",
+      "description": "Add a button to board for easy item creation"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "ItemAddOptionsFooter",
+      "default": "False",
+      "description": "Position the button on footer"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "ItemHandleOptionsEnabled",
+      "default": "False",
+      "description": "If board item handle is enabled or not"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "FloatingLabel",
+      "default": "False",
+      "description": "Floating Label"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "Geonames",
+      "default": "False",
+      "description": "Geonames"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "ClusterMarkers",
+      "default": "False",
+      "description": "Cluster Markers"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "ShowCoordinates",
+      "default": "False",
+      "description": "Show Coordinates"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "Hover",
+      "default": "False",
+      "description": "Hover"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "NormalLink",
+      "default": "False",
+      "description": "Normal Link"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "ListItem",
+      "default": "False",
+      "description": "List Item"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "Controls",
+      "default": "False",
+      "description": "Controls"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "Hover",
+      "default": "False",
+      "description": "Hover"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "ShouldLoop",
+      "default": "False",
+      "description": "Should Loop"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "HasCheckBox",
+      "default": "False",
+      "description": "Has Check Box"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "PopOver",
+      "default": "False",
+      "description": "Pop Over"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "ClosePopupOnClick",
+      "default": "False",
+      "description": "Close PopUnp On Click"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "Card",
+      "default": "False",
+      "description": "Card"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "Dropdown",
+      "default": "False",
+      "description": "Is A Dropdown"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "DropdownOpen",
+      "default": "False",
+      "description": "Dropdown Open"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "DropDownHover",
+      "default": "False",
+      "description": "Show Dropdown on Hover"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "DropdownContent",
+      "default": "False",
+      "description": "Dropdown Content"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "CloseDropdownOnClick",
+      "default": "False",
+      "description": "Close Dropdown On Click"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "HasCheckBox",
+      "default": "False",
+      "description": "Has Check Box"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Checked",
+      "default": "False",
+      "description": "Checked"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Parent",
+      "default": "False",
+      "description": "Parent"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Active",
+      "default": "False",
+      "description": "Active"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "BadgeVisible",
+      "default": "False",
+      "description": "Badge Visible"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "Focus",
+      "default": "False",
+      "description": "Focus"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "ClosePopupOnClick",
+      "default": "False",
+      "description": "Close PopUnp On Click"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "IsCard",
+      "default": "False",
+      "description": "Is Card"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "IconVisible",
+      "default": "False",
+      "description": "Icon Visible"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Glass",
+      "default": "False",
+      "description": "Glass"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "FullScreen",
+      "default": "False",
+      "description": "Full Screen"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Dash",
+      "default": "False",
+      "description": "Dash"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "ValuesAsIs",
+      "default": "False",
+      "description": "Values As Is"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Grow",
+      "default": "False",
+      "description": "Grow"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Highlight",
+      "default": "False",
+      "description": "Highlight"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Searchable",
+      "default": "False",
+      "description": "Searchable"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "ShowSelectAll",
+      "default": "False",
+      "description": "Show Select All"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "SingleSelect",
+      "default": "False",
+      "description": "Single Select"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "VirtualScroll",
+      "default": "False",
+      "description": "Virtual Scroll"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "PrependVisible",
+      "default": "False",
+      "description": "Prepend Visible"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "AppendVisible",
+      "default": "False",
+      "description": "Append Visible"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HasBackButton",
+      "default": "False",
+      "description": "Back Button"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "BackLabelVisible",
+      "default": "False",
+      "description": "Back Label Visible"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideHamburger",
+      "default": "False",
+      "description": "Hide Hamburger"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideHamburgerOnLargeScreen",
+      "default": "False",
+      "description": "Hide Hamburger On Large Screen"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HasLogo",
+      "default": "False",
+      "description": "Has Logo"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideLogo",
+      "default": "False",
+      "description": "Hide Logo"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideLogoOnLargeScreen",
+      "default": "False",
+      "description": "Hide Logo On Large Screen"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideTitle",
+      "default": "False",
+      "description": "Hide Title"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideTitleOnLargeScreen",
+      "default": "False",
+      "description": "Hide Title On Large Screen"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HideCenterOnSmallScreen",
+      "default": "False",
+      "description": "Hide Center On Small Screen"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HasFile",
+      "default": "False",
+      "description": "Has File"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "HasSearch",
+      "default": "False",
+      "description": "Has Search"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "ButtonsOutlined",
+      "default": "False",
+      "description": "Buttons Outlined"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "Glass",
+      "default": "False",
+      "description": "Glass"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "GradientActive",
+      "default": "false",
+      "description": "Gradient should be set"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "Tooltips",
+      "default": "False",
+      "description": "Show value tooltips above handles. Customize appearance with TooltipColor"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "PipsStepped",
+      "default": "False",
+      "description": "When True, aligns pips to step values. Useful with mode=range or mode=steps"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "ClickablePips",
+      "default": "False",
+      "description": "When True, clicking a pip label or marker sets the handle to that value"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "Snap",
+      "default": "False",
+      "description": "Snap handles to values defined in the range"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "ShowItemOnClick",
+      "default": "False",
+      "description": "Show Item On Click"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "EnableKeyTips",
+      "default": "False",
+      "description": "Enable Key Tips"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "EnablePersistence",
+      "default": "False",
+      "description": "Enable Persistence"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "EnableRtl",
+      "default": "False",
+      "description": "Enable Rtl"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "HideLayoutSwitcher",
+      "default": "False",
+      "description": "Hide Layout Switcher"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "IsMinimized",
+      "default": "False",
+      "description": "Is Minimized"
+    },
+    {
+      "component": "SDUI5PDFViewer",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "ClearParent",
+      "default": "False",
+      "description": "Clear Parent First"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "FullPage",
+      "default": "False",
+      "description": "w-full & h-full"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "FullScreen",
+      "default": "False",
+      "description": "w-screen & h-screen"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "FlexCol",
+      "default": "False",
+      "description": "FlexCol"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "Grid",
+      "default": "False",
+      "description": "Grid (disable flex)"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "Glass",
+      "default": "False",
+      "description": "Glass"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "WFull",
+      "default": "False",
+      "description": "WFull"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "HFull",
+      "default": "False",
+      "description": "HFull"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "AsForm",
+      "default": "False",
+      "description": "As Form"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "GradientActive",
+      "default": "false",
+      "description": "Gradient should be set"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "Flexbox",
+      "default": "False",
+      "description": "Flexible Box"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "Grid",
+      "default": "False",
+      "description": "Grid"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Phone",
+      "key": "Horizontal",
+      "default": "False",
+      "description": "Horizontal"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "ButtonsOutlined",
+      "default": "False",
+      "description": "Buttons Outlined"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasAddNew",
+      "default": "False",
+      "description": "Has Addnew"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasSave",
+      "default": "False",
+      "description": "Has Save on ToolBar"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasDelete",
+      "default": "False",
+      "description": "Has Delete on ToolBar"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasRefresh",
+      "default": "False",
+      "description": "Has Refresh"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasUpload",
+      "default": "False",
+      "description": "Has Upload"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasDownload",
+      "default": "False",
+      "description": "Has Download"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "HasBack",
+      "default": "False",
+      "description": "Has Back"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "IsZebra",
+      "default": "False",
+      "description": "Is Zebra"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "TextVisible",
+      "default": "False",
+      "description": "Text Visible"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "Indeterminate",
+      "default": "False",
+      "description": "Indeterminate"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5QRCode",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "Checked",
+      "default": "False",
+      "description": "Checked"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "ThemeController",
+      "default": "False",
+      "description": "Theme Controller"
+    },
+    {
+      "component": "SDUI5RadioGroup",
+      "key": "ColumnView",
+      "default": "False",
+      "description": "Column View"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "Measure",
+      "default": "False",
+      "description": "Measure"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "Half",
+      "default": "False",
+      "description": "Half"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Row",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "ValuesAsIs",
+      "default": "False",
+      "description": "Values As Is"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Grow",
+      "default": "False",
+      "description": "Grow"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "PrependVisible",
+      "default": "False",
+      "description": "Prepend Visible"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "AppendVisible",
+      "default": "False",
+      "description": "Append Visible"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "CenterFieldSet",
+      "default": "False",
+      "description": "Centered in FieldSet"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "ShowButtons",
+      "default": "False",
+      "description": "Show Navigation Buttons"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "Loop",
+      "default": "False",
+      "description": "Enable Looping"
+    },
+    {
+      "component": "SDUI5SliderItem",
+      "key": "ImageRoundedBox",
+      "default": "False",
+      "description": "Image Rounded Box"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "Flower",
+      "default": "False",
+      "description": "Flower"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children (Small Children)"
+    },
+    {
+      "component": "SDUI5Stat",
+      "key": "Border",
+      "default": "False",
+      "description": "Border"
+    },
+    {
+      "component": "SDUI5Stat",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "PlaceItemsCenter",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "ActionsVisible",
+      "default": "False",
+      "description": "Actions Visible"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Status",
+      "key": "IndicatorItem",
+      "default": "False",
+      "description": "Indicator Item"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "OverflowXAuto",
+      "default": "False",
+      "description": "Overflow X Auto"
+    },
+    {
+      "component": "SDUI5Svg",
+      "key": "DisableCssScoping",
+      "default": "False",
+      "description": "Disable Css Scoping"
+    },
+    {
+      "component": "SDUI5Svg",
+      "key": "DisableUniqueId",
+      "default": "False",
+      "description": "Disable Unique Id"
+    },
+    {
+      "component": "SDUI5Svg",
+      "key": "JSEnabled",
+      "default": "False",
+      "description": "JS Enabled"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "Active",
+      "default": "False",
+      "description": "Active"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "Parallax",
+      "default": "False",
+      "description": "Parallax"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "CenteredSlides",
+      "default": "False",
+      "description": "Centered Slides"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "CssMode",
+      "default": "False",
+      "description": "CssMode"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "MouseWheel",
+      "default": "False",
+      "description": "Mouse Wheel"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "HasNavigation",
+      "default": "False",
+      "description": "Has Navigation"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "OwnNavigation",
+      "default": "False",
+      "description": "Own Navigation"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "HasScrollbar",
+      "default": "False",
+      "description": "Has Scrollbar"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "Loops",
+      "default": "False",
+      "description": "Loops"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "DynamicBullets",
+      "default": "False",
+      "description": "Dynamic Bullets"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "AutoPlay",
+      "default": "False",
+      "description": "Auto Play"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "AutoPlayPauseOnMouseEnter",
+      "default": "False",
+      "description": "Auto Play Pause On Mouse Enter"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "AutoPlayReverseDirection",
+      "default": "False",
+      "description": "Auto Play Reverse Direction"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "AutoPlayStopOnLastSlide",
+      "default": "False",
+      "description": "Auto Play Stop On Last Slide"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "Grid",
+      "default": "False",
+      "description": "Grid"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "RefreshSwiper",
+      "default": "False",
+      "description": "Refresh Swiper after this"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "ImageCenter",
+      "default": "False",
+      "description": "Image Center"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "ImageLazyLoad",
+      "default": "False",
+      "description": "Image Lazy Load"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "ImageNoRepeat",
+      "default": "False",
+      "description": "Image No Repeat"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "IconVisible",
+      "default": "False",
+      "description": "Title Icon Visible"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ListViewMode",
+      "default": "False",
+      "description": "ListView Mode"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "TrapRowClick",
+      "default": "False",
+      "description": "Trap Row Click"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasFilter",
+      "default": "False",
+      "description": "Has Filter"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasExpand",
+      "default": "False",
+      "description": "Has Expand"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "NormalCase",
+      "default": "False",
+      "description": "Columns Titles Is Normal Case"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "WrapHeadings",
+      "default": "False",
+      "description": "Wrap Headings"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "LowerCase",
+      "default": "False",
+      "description": "Lower Case Keys"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "IsNormal",
+      "default": "False",
+      "description": "Is Normal"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "IsZebra",
+      "default": "False",
+      "description": "Is Zebra"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "BadgesOutlined",
+      "default": "False",
+      "description": "Badges Outlined"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ButtonsOutlined",
+      "default": "False",
+      "description": "Buttons Outlined"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "Hover",
+      "default": "False",
+      "description": "Hover"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "SelectAll",
+      "default": "False",
+      "description": "Select All"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasSearch",
+      "default": "False",
+      "description": "Has Search"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasSaveSingle",
+      "default": "False",
+      "description": "Has Save on ToolBar"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasDeleteSingle",
+      "default": "False",
+      "description": "Has Delete on ToolBar"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasDeleteAll",
+      "default": "False",
+      "description": "Has Delete All"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasToolbarUpload",
+      "default": "False",
+      "description": "Has Toolbar Upload"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasToolbarDownload",
+      "default": "False",
+      "description": "Has Toolbar Download"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "MultipleFiles",
+      "default": "False",
+      "description": "Allow Multiple Files to be Uploaded"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasExportMenu",
+      "default": "False",
+      "description": "Has Export Menu"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ExportToCsv",
+      "default": "False",
+      "description": "Has Export To Csv"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ExportToPdf",
+      "default": "False",
+      "description": "Has Export To Pdf"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ExportToXls",
+      "default": "False",
+      "description": "Has Export To Xls"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasHelp",
+      "default": "False",
+      "description": "Has Help"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasGrid",
+      "default": "False",
+      "description": "Has Grid"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasClone",
+      "default": "False",
+      "description": "Has Clone"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasUpload",
+      "default": "False",
+      "description": "Has Upload"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasDownload",
+      "default": "False",
+      "description": "Has Download"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "HasMenu",
+      "default": "False",
+      "description": "Has Menu"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "FlexWrapActions",
+      "default": "False",
+      "description": "Wrap Actions"
+    },
+    {
+      "component": "SDUI5Tabs",
+      "key": "ClearContents",
+      "default": "False",
+      "description": "Clear Contents"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "Active",
+      "default": "False",
+      "description": "Active"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "NoText",
+      "default": "False",
+      "description": "No Text"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "LoremIpsum",
+      "default": "False",
+      "description": "Is Lorem Ipsum"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "Italic",
+      "default": "False",
+      "description": "Italic"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "CenterChildren",
+      "default": "False",
+      "description": "Center Children"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "AutoSizeToContent",
+      "default": "False",
+      "description": "Auto Size To Content"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "PrependVisible",
+      "default": "False",
+      "description": "Prepend Visible"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "AppendVisible",
+      "default": "False",
+      "description": "Append Visible"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "ShowEyes",
+      "default": "False",
+      "description": "Show Eyes"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Ghost",
+      "default": "False",
+      "description": "Ghost"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Grow",
+      "default": "False",
+      "description": "Grow"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "NoFocusBorder",
+      "default": "False",
+      "description": "No Focus Border"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "DPAllowInput",
+      "default": "False",
+      "description": "Date Picker Allow Input"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "DPCloseOnSelect",
+      "default": "False",
+      "description": "DP Close On Select"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "ToggleColorPicker",
+      "default": "False",
+      "description": "Toggle Color Picker"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "PrependVisible",
+      "default": "False",
+      "description": "Prepend Visible"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "AppendVisible",
+      "default": "False",
+      "description": "Append Visible"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Timeline",
+      "key": "Compact",
+      "default": "False",
+      "description": "Compact"
+    },
+    {
+      "component": "SDUI5Timeline",
+      "key": "SnapIcon",
+      "default": "False",
+      "description": "Snap Icon"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "StartJoinPrefix",
+      "default": "False",
+      "description": "Begin Join"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "StartBox",
+      "default": "False",
+      "description": "Start Box"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "MiddleBox",
+      "default": "False",
+      "description": "Middle Box"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "EndBox",
+      "default": "False",
+      "description": "End Box"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "EndJoinSuffix",
+      "default": "False",
+      "description": "Finish Join"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesDataLabelsVisible",
+      "default": "False",
+      "description": "Series Data Labels Visible"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesSelectable",
+      "default": "False",
+      "description": "Series Selectable"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesShowDot",
+      "default": "False",
+      "description": "Series Show Dot"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesSpline",
+      "default": "False",
+      "description": "Series Spline"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesStacked",
+      "default": "False",
+      "description": "Series Stacked"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "SeriesZoomable",
+      "default": "False",
+      "description": "Series Zoomable"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "XAxisPointOnColumn",
+      "default": "False",
+      "description": "X axis Point On Column"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Checked",
+      "default": "False",
+      "description": "Checked"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Indeterminate",
+      "default": "False",
+      "description": "Indeterminate"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Required",
+      "default": "False",
+      "description": "Required"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "ThemeController",
+      "default": "False",
+      "description": "Theme Controller"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "Validator",
+      "default": "False",
+      "description": "Validator"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5ToolTip",
+      "key": "HasContent",
+      "default": "False",
+      "description": "Has Content"
+    },
+    {
+      "component": "SDUI5ToolTip",
+      "key": "Open",
+      "default": "False",
+      "description": "Open"
+    },
+    {
+      "component": "SDUI5TreeSpider",
+      "key": "AutoSetChartHeadBg",
+      "default": "False",
+      "description": "Auto Set Chart Head Bg"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "HasCheckbox",
+      "default": "False",
+      "description": "Has Checkbox"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "InlineEdit",
+      "default": "False",
+      "description": "Inline Edit"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "MultipleCheck",
+      "default": "False",
+      "description": "Multiple Check"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "MultipleSelect",
+      "default": "False",
+      "description": "Multiple Select"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "Replace",
+      "default": "False",
+      "description": "Replace"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "Horizontal",
+      "default": "False",
+      "description": "Horizontal"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "Inside",
+      "default": "False",
+      "description": "Inside"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "Static",
+      "default": "False",
+      "description": "Static"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "Embed",
+      "default": "False",
+      "description": "Embed"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "Autoplay",
+      "default": "False",
+      "description": "Autoplay"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "Rounded Box"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ShowTitle",
+      "default": "False",
+      "description": "Show Chart Title"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "TitleBold",
+      "default": "False",
+      "description": "Bold Title"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ShowSubtitle",
+      "default": "False",
+      "description": "Show Chart Subtitle"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "SubtitleBold",
+      "default": "False",
+      "description": "Bold Subtitle"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LegendDrawInside",
+      "default": "False",
+      "description": "Draw Legend Inside Plot Area"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ThousandSeparator",
+      "default": "False",
+      "description": "Format Numbers with Thousand Separators"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ShowRightAxis",
+      "default": "False",
+      "description": "Show Secondary Right Y Axis"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "InvertedY",
+      "default": "False",
+      "description": "Invert Y Axis"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "DrawDashedGrid",
+      "default": "False",
+      "description": "Draw Dashed Grid Lines"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "DrawZeroLine",
+      "default": "False",
+      "description": "Draw Zero Baseline"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "DrawBorders",
+      "default": "False",
+      "description": "Draw Chart Area Border"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "DrawFilledEnabled",
+      "default": "False",
+      "description": "Fill Area Under Line"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "FillGradient",
+      "default": "False",
+      "description": "Vertical Gradient Area Fill"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "Stacked",
+      "default": "False",
+      "description": "Stacked Bar Mode"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "BarGradient",
+      "default": "False",
+      "description": "Gradient Fill on Bars"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "PillShape",
+      "default": "False",
+      "description": "Pill-shaped Bars"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "DrawBarShadow",
+      "default": "False",
+      "description": "Draw Full-height Track Shadow Behind Bars"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "StackSectionsRounded",
+      "default": "False",
+      "description": "Round Individual Stack Segments"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "SliceGradient",
+      "default": "False",
+      "description": "Gradient Fill on Pie Slices"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "UsePercentValues",
+      "default": "False",
+      "description": "Format Pie Values as Percentages"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "RingGradient",
+      "default": "False",
+      "description": "Radial Ring Gradient"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "RingEndLabels",
+      "default": "False",
+      "description": "Radial Ring End Labels"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "CandleIncreasingFill",
+      "default": "False",
+      "description": "Fill Bullish Candles"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "PinchZoom",
+      "default": "False",
+      "description": "Enable Pinch Zoom"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "Animate",
+      "default": "False",
+      "description": "Animate Chart Render"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "AnimateXYEnabled",
+      "default": "False",
+      "description": "Animate Both X and Y Axes"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "RoundedBox",
+      "default": "False",
+      "description": "DaisyUI Rounded Box Class"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "SideBackVisible",
+      "default": "False",
+      "description": "Side Back Visible"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "SideSearchVisible",
+      "default": "False",
+      "description": "Side Search Visible"
+    }
+  ],
+  "sizeDefaults": [
+    {
+      "component": "SDUI5Accordion",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Accordion",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Accordion",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5AdvancedCheckGroup",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5AdvancedCheckGroup",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "IconSize",
+      "default": "16px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "Width",
+      "default": "96",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Alert",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Aura",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Aura",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "BadgeSize",
+      "default": "sm",
+      "description": "Badge Size"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "Size",
+      "default": "12",
+      "description": "Width & Height"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Avatar",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5AvatarGroup",
+      "key": "Size",
+      "default": "6",
+      "description": "Width & Height"
+    },
+    {
+      "component": "SDUI5AvatarGroup",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5AvatarGroup",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "LeftIconSize",
+      "default": "16px",
+      "description": "Left Icon Size"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "LeftImageSize",
+      "default": "16px",
+      "description": "Left Image Size"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "RightIconSize",
+      "default": "16px",
+      "description": "Right Icon Size"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "RightImageSize",
+      "default": "16px",
+      "description": "Right Image Size"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Badge",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BankCard",
+      "key": "Width",
+      "default": "100",
+      "description": "Width in Tailwind units"
+    },
+    {
+      "component": "SDUI5BankCard",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BankCard",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "FontSize",
+      "default": "20",
+      "description": "Font Size"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "Height",
+      "default": "100",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "Width",
+      "default": "2",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "Margin",
+      "default": "10",
+      "description": "Margin"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "MarginBottom",
+      "default": "-1",
+      "description": "Margin Bottom"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "MarginLeft",
+      "default": "-1",
+      "description": "Margin Left"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "MarginRight",
+      "default": "-1",
+      "description": "Margin Right"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "MarginTop",
+      "default": "-1",
+      "description": "Margin Top"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "TextMargin",
+      "default": "2",
+      "description": "Text Margin"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BarCode",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "QrboxHeight",
+      "default": "250",
+      "description": "Qrbox Height"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "QrboxWidth",
+      "default": "250",
+      "description": "Qrbox Width"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BarcodeReader",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "Width",
+      "default": "100px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "Height",
+      "default": "60px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "BorderWidth",
+      "default": "0px",
+      "description": "Border Width"
+    },
+    {
+      "component": "SDUI5BasicLabel",
+      "key": "FontSize",
+      "default": "15",
+      "description": "Font Size"
+    },
+    {
+      "component": "SDUI5BottomDrawer",
+      "key": "MaxWidth",
+      "default": "100%",
+      "description": "Max Width"
+    },
+    {
+      "component": "SDUI5BottomDrawer",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5BottomNavigation",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BottomNavigation",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BreadCrumbs",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5BreadCrumbs",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Browser",
+      "key": "Height",
+      "default": "56",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Browser",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Browser",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Browser",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "BadgeSize",
+      "default": "sm",
+      "description": "Bade Size"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "IconSize",
+      "default": "50",
+      "description": "Icon Size Percentage"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "ResizeIconSize",
+      "default": "True",
+      "description": "Resize Icon Size By Button Size"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "ImageHeight",
+      "default": "32px",
+      "description": "Left Image Height"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "ImageWidth",
+      "default": "32px",
+      "description": "Left Image Width"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "RightImageHeight",
+      "default": "32px",
+      "description": "Right Image Height"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "RightImageWidth",
+      "default": "32px",
+      "description": "Right Image Width"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "IndicatorSize",
+      "default": "6",
+      "description": "Indicator Size"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Button",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "Width",
+      "default": "96",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Card",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Carousel",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Carousel",
+      "key": "Width",
+      "default": "900px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Carousel",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Carousel",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "Height",
+      "default": "80",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "Width",
+      "default": "80",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "ImageHeight",
+      "default": "80",
+      "description": "Image Height"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "ImageWidth",
+      "default": "80",
+      "description": "Image Width"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CarouselItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "ImageSize",
+      "default": "10",
+      "description": "Image Size"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ChatBubble",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ChatItem",
+      "key": "AvatarSize",
+      "default": "12",
+      "description": "Avatar Size"
+    },
+    {
+      "component": "SDUI5ChatItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ChatItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CheckBox",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CheckBoxGroup",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5CheckBoxGroup",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CheckBoxGroup",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "ButtonSize",
+      "default": "md",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "Height",
+      "default": "800px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Code",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "IconSize",
+      "default": "32px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "ContentTextSize",
+      "default": "sm",
+      "description": "Content Text Size"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Collapse",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Column",
+      "key": "Size",
+      "default": "12",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Column",
+      "key": "RawBorderWidth",
+      "default": "a=?; t=?; r=?; b=?; l=?; tl=?; tr=?; bl=?; br=?; x=?; y=?",
+      "description": "Border Widths"
+    },
+    {
+      "component": "SDUI5Column",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Column",
+      "key": "PaddingAXYTBLR",
+      "default": "a=2; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Component",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Component",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "RawBorderWidth",
+      "default": "a=?; t=?; r=?; b=?; l=?; tl=?; tr=?; bl=?; br=?; x=?; y=?",
+      "description": "Border Widths"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Container",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "Width",
+      "default": "56",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "IconHeight",
+      "default": "16px",
+      "description": "Icon Height"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "IconWidth",
+      "default": "16px",
+      "description": "Icon Width"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ContextMenu",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Conversation",
+      "key": "FontSize",
+      "default": "14px",
+      "description": "Font Size"
+    },
+    {
+      "component": "SDUI5Conversation",
+      "key": "ImageSize",
+      "default": "12",
+      "description": "Image Size"
+    },
+    {
+      "component": "SDUI5CountDown",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5CountDown",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "ItemWidth",
+      "default": "80px",
+      "description": "Item Width"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "ItemHeight",
+      "default": "80px",
+      "description": "Item Height"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "MonthFontSize",
+      "default": "11px",
+      "description": "Month Font Size"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "DateFontSize",
+      "default": "24px",
+      "description": "Date Font Size"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "DayFontSize",
+      "default": "11px",
+      "description": "Day Font Size"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "Height",
+      "default": "content",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DatePickerTimeLine",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Device",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Device",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Height",
+      "default": "80",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "Width",
+      "default": "80",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "TextSize",
+      "default": "9xl",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Diff",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Divider",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Divider",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Dock",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Dock",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "MinHeight",
+      "default": "screen",
+      "description": "Side Min Height"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "Width",
+      "default": "80",
+      "description": "Side Content Width"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Drawer",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DrawerUser",
+      "key": "AvatarSize",
+      "default": "8",
+      "description": "Avatar Size"
+    },
+    {
+      "component": "SDUI5DrawerUser",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DrawerUser",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DropDown",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DropDown",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "MaxFilesize",
+      "default": "2",
+      "description": "Max Filesize"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5DropZone",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5EasyMDE",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5EasyMDE",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5EasyMDE",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5EasyMDE",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "DynamicWidth",
+      "default": "False",
+      "description": "Dynamic Width"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "EmojiButtonSize",
+      "default": "36",
+      "description": "Emoji Button Size"
+    },
+    {
+      "component": "SDUI5EmojiMart",
+      "key": "EmojiSize",
+      "default": "24",
+      "description": "Emoji Size"
+    },
+    {
+      "component": "SDUI5EvoCalendar",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5EvoCalendar",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FAIconPicker",
+      "key": "Height",
+      "default": "full",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5FAIconPicker",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5FAIconPicker",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FAIconPicker",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Fab",
+      "key": "IconSize",
+      "default": "2xl",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Fab",
+      "key": "Size",
+      "default": "lg",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Fab",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Fab",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FieldSet",
+      "key": "Width",
+      "default": "xs",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5FieldSet",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FieldSet",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "ButtonSize",
+      "default": "80px",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "IconSize",
+      "default": "42px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FileInput",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Filter",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Filter",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Footer",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Footer",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FooterTitle",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FooterTitle",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Form",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Form",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "BarHeight",
+      "default": "30",
+      "description": "Height of task bars (in pixels)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "Padding",
+      "default": "18",
+      "description": "Padding around task bars (in pixels)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "UpperHeaderHeight",
+      "default": "45",
+      "description": "Height of upper header (in pixels)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "LowerHeaderHeight",
+      "default": "30",
+      "description": "Height of lower header (in pixels)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "ColumnWidth",
+      "default": "45",
+      "description": "Width of each column in timeline (in pixels)"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "InfinitePadding",
+      "default": "True",
+      "description": "Extend timeline infinitely when user scrolls"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "Height",
+      "default": "500px",
+      "description": "Container Height"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "Width",
+      "default": "100%",
+      "description": "Container Width"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FrappeGantt",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5FullCalendar",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "Width",
+      "default": "100%",
+      "description": "Chart width"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "Height",
+      "default": "400px",
+      "description": "Chart height"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GenderChart",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GoogleAdSense",
+      "key": "FullWidthResponsive",
+      "default": "True",
+      "description": "Full width responsive ad"
+    },
+    {
+      "component": "SDUI5GoogleAdSense",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GoogleAdSense",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "Size",
+      "default": "xs",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5GroupSelect",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "MinHeight",
+      "default": "56",
+      "description": "Min Height"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Hero",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Hover3D",
+      "key": "Width",
+      "default": "100",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Hover3D",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Hover3D",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5HoverGallery",
+      "key": "Height",
+      "default": "300px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5HoverGallery",
+      "key": "Width",
+      "default": "600px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5HoverGallery",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5HoverGallery",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "Height",
+      "default": "12",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "Width",
+      "default": "12",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Image",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5InfoCard",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5InfoCard",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "ButtonSize",
+      "default": "md",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5JsonEditor",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "FontSize",
+      "default": "12",
+      "description": "Font Size"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "LineHeight",
+      "default": "18",
+      "description": "Line Height"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "Padding",
+      "default": "10",
+      "description": "Padding"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5JsonTree",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "WidthBoard",
+      "default": "250px",
+      "description": "Width of the board"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5KanBan",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Kbd",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Kbd",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Label",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Leaflet",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "IconSize",
+      "default": "24px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Link",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5List",
+      "key": "Height",
+      "default": "full",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5List",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5List",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5List",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ListItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ListItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Loading",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Loading",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Loading",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "Height",
+      "default": "300px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "Width",
+      "default": "300px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5LottiePlayer",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MegaMenu",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MegaMenu",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "Width",
+      "default": "56",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "MinHeight",
+      "default": "full",
+      "description": "Min Height"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Menu",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "AvatarSize",
+      "default": "16",
+      "description": "Avatar Size"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "IconSize",
+      "default": "20px",
+      "description": "Icon Width & Height"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "BadgeSize",
+      "default": "xs",
+      "description": "Badge Size"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MenuItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Size",
+      "default": "lg",
+      "description": "Card Size"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "IconSize",
+      "default": "32px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "BottonsWidth",
+      "default": "22",
+      "description": "Bottons Width"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Height",
+      "default": "fit",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "Width",
+      "default": "700px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Modal",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5MultiSelect",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "LogoWidth",
+      "default": "10",
+      "description": "Logo Width"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "LogoHeight",
+      "default": "10",
+      "description": "Logo Height"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "SearchSize",
+      "default": "md",
+      "description": "Search Size"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "SearchWidth",
+      "default": "300px",
+      "description": "Search Width"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "ButtonSize",
+      "default": "md",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "Height",
+      "default": "16",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5NavBar",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "Size",
+      "default": "md",
+      "description": "Slider handle and track thickness"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5NoUISlider",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5OTP",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5OTP",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5OfficeRibbon",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5PDFViewer",
+      "key": "Height",
+      "default": "100%",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5PDFViewer",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5PDFViewer",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5PDFViewer",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "ResizePageView",
+      "default": "True",
+      "description": "Resize PageView"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Page",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "RawBorderWidth",
+      "default": "a=?; t=?; r=?; b=?; l=?; tl=?; tr=?; bl=?; br=?; x=?; y=?",
+      "description": "Border Widths"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Panel",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Phone",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Phone",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Pivot",
+      "key": "Height",
+      "default": "600",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Pivot",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Pivot",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Pivot",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "SearchSize",
+      "default": "sm",
+      "description": "Search Size"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "SearchWidth",
+      "default": "300px",
+      "description": "Search Width"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "ButtonSize",
+      "default": "sm",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "ComponentSize",
+      "default": "sm",
+      "description": "Component Size"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "PropertyPadding",
+      "default": "py-1",
+      "description": "Property Padding"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "BottonsWidth",
+      "default": "22",
+      "description": "Bottons Width"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Preferences",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "TextSize",
+      "default": "xs",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Progress",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5QRCode",
+      "key": "Size",
+      "default": "200",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5QRCode",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5QRCode",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5QuillEditor",
+      "key": "Height",
+      "default": "600px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5QuillEditor",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5QuillEditor",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5QuillEditor",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5RadialProgress",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5RadialProgress",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Radio",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5RadioGroup",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5RadioGroup",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5RadioGroup",
+      "key": "PaddingAXYTBLR",
+      "default": "a=4; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Range",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Rating",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Row",
+      "key": "RawBorderWidth",
+      "default": "a=?; t=?; r=?; b=?; l=?; tl=?; tr=?; bl=?; br=?; x=?; y=?",
+      "description": "Border Widths"
+    },
+    {
+      "component": "SDUI5Row",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Row",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "Height",
+      "default": "fit",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "Width",
+      "default": "fit",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "IconSize",
+      "default": "20px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "BadgeSize",
+      "default": "md",
+      "description": "Badge Size"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "OptionWidth",
+      "default": "32",
+      "description": "Option Width"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Segment",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Select",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "Height",
+      "default": "200",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "Width",
+      "default": "400",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "MaxWidth",
+      "default": "2.5",
+      "description": "Max Width"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "MinWidth",
+      "default": "0.5",
+      "description": "Min Width"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SignaturePad",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Skeleton",
+      "key": "Height",
+      "default": "12",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Skeleton",
+      "key": "Width",
+      "default": "12",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Skeleton",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Skeleton",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "Width",
+      "default": "900px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Slider",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SliderItem",
+      "key": "ImageHeight",
+      "default": "full",
+      "description": "Image Height"
+    },
+    {
+      "component": "SDUI5SliderItem",
+      "key": "ImageWidth",
+      "default": "full",
+      "description": "Image Width"
+    },
+    {
+      "component": "SDUI5SliderItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SliderItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "Size",
+      "default": "lg",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "IconSize",
+      "default": "60%",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "ChildSize",
+      "default": "md",
+      "description": "Child Size"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SpeedDial",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Stack",
+      "key": "Height",
+      "default": "48",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Stack",
+      "key": "Width",
+      "default": "48",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Stack",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Stack",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Stat",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Stat",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "IconHeight",
+      "default": "32px",
+      "description": "Icon/Image/Avatar Height"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "IconWidth",
+      "default": "32px",
+      "description": "Icon/Image/Avatar Width"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "RadialSize",
+      "default": "3rem",
+      "description": "Radial Size"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5StatItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Status",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Status",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "TextSize",
+      "default": "sm",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Steps",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5StepsItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5StepsItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Svg",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Svg",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "Height",
+      "default": "32px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "Width",
+      "default": "32px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "TextSize",
+      "default": "9xl",
+      "description": "Text Size"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Swap",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "Height",
+      "default": "300px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "UpdateOnWindowResize",
+      "default": "True",
+      "description": "Update On Window Resize"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Swiper",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5SwiperSlide",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "IconSize",
+      "default": "32px",
+      "description": "Title Icon Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "PageSize",
+      "default": "a4",
+      "description": "Page Size for pdf printing"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "FontSize",
+      "default": "11",
+      "description": "Font Size for pdf printing"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "TableSize",
+      "default": "md",
+      "description": "Table Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "BadgesSize",
+      "default": "md",
+      "description": "Badges Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ButtonSize",
+      "default": "md",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ComponentSize",
+      "default": "sm",
+      "description": "Button Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "SearchSize",
+      "default": "md",
+      "description": "Search Size"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "SearchWidth",
+      "default": "300px",
+      "description": "Search Width"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "AlphaChooserHeight",
+      "default": "8",
+      "description": "Alpha Chooser Height"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "ColumnChooserHeight",
+      "default": "8",
+      "description": "Column Chooser Height"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Table",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A-X-Y-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Tabs",
+      "key": "IconSize",
+      "default": "20px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5Tabs",
+      "key": "BadgeSize",
+      "default": "md",
+      "description": "Badge Size"
+    },
+    {
+      "component": "SDUI5Tabs",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Tabs",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "IconSize",
+      "default": "20px",
+      "description": "Icon Size"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "BadgeSize",
+      "default": "md",
+      "description": "Badge Size"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TabsItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Text",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "AutoSizeToContent",
+      "default": "False",
+      "description": "Auto Size To Content"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Height",
+      "default": "12",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextArea",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextBox",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextRotate",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TextRotate",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Timeline",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Timeline",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "MiddleIconSize",
+      "default": "16px",
+      "description": "Middle Icon Size"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TimelineItem",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "Height",
+      "default": "400px",
+      "description": "Height."
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "Width",
+      "default": "100%",
+      "description": "Width."
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5ToastChart",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Toggle",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TreeSpider",
+      "key": "Width",
+      "default": "900px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5TreeSpider",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5TreeSpider",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TreeSpider",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "Height",
+      "default": "full",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "Width",
+      "default": "200px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "IconHeight",
+      "default": "16px",
+      "description": "Icon Height"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "IconWidth",
+      "default": "16px",
+      "description": "Icon Width"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "Size",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "CheckBoxSize",
+      "default": "md",
+      "description": "Check Box Size"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "TextBoxSize",
+      "default": "sm",
+      "description": "Text Box Size"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TreeView",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "Height",
+      "default": "400px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "Width",
+      "default": "400px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "TooltipFontSize",
+      "default": "0.875em",
+      "description": "Tooltip Font Size"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "TooltipPadding",
+      "default": "3px 4px",
+      "description": "Tooltip Padding"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5TrendChart",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "Width",
+      "default": "500px",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "Height",
+      "default": "500px",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5VideoPlayer",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "TitleSize",
+      "default": "12",
+      "description": "Title Font Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "SubtitleSize",
+      "default": "11",
+      "description": "Subtitle Font Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LegendFontSize",
+      "default": "10",
+      "description": "Legend Font Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LegendFormSize",
+      "default": "8",
+      "description": "Legend Marker Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "XTitleSize",
+      "default": "11",
+      "description": "X Axis Title Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "YTitleSize",
+      "default": "11",
+      "description": "Y Axis Title Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ValueFontSize",
+      "default": "7",
+      "description": "Value Label Font Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "LineWidth",
+      "default": "1",
+      "description": "Default Line Width"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "BarWidth",
+      "default": "0.85",
+      "description": "Bar Width Ratio (0-1)"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "RingWidth",
+      "default": "16",
+      "description": "Radial Ring Width"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "ScatterShapeSize",
+      "default": "7.5",
+      "description": "Scatter Marker Size"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "NormalizeBubbleSize",
+      "default": "True",
+      "description": "Normalize Bubble Radii"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "WebLineWidth",
+      "default": "1.5",
+      "description": "Radar / Polar Web Line Width"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "Width",
+      "default": "100%",
+      "description": "Chart Width (e.g. 100% or 600px)"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "Height",
+      "default": "400px",
+      "description": "Chart Height (e.g. 400px)"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5WebChart",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "ButtonSize",
+      "default": "md",
+      "description": "Size"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "FontSize",
+      "default": "14px",
+      "description": "Chat Bubble Font Size"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "ImageSize",
+      "default": "12",
+      "description": "Chat Bubble Image Size"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5WhatsApp",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Window",
+      "key": "Height",
+      "default": "56",
+      "description": "Height"
+    },
+    {
+      "component": "SDUI5Window",
+      "key": "Width",
+      "default": "full",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Window",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Window",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "Width",
+      "default": "96",
+      "description": "Width"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "StepsTextSize",
+      "default": "sm",
+      "description": "Steps Text Size"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "ButtonsWidth",
+      "default": "22",
+      "description": "Buttons Width"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "MarginAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Margins A(all)-X(LR)-Y(TB)-T-B-L-R"
+    },
+    {
+      "component": "SDUI5Wizard",
+      "key": "PaddingAXYTBLR",
+      "default": "a=?; x=?; y=?; t=?; b=?; l=?; r=?",
+      "description": "Paddings A(all)-X(LR)-Y(TB)-T-B-L-R"
+    }
+  ]
+}

@@ -278,6 +278,29 @@ if (-not $SkipCapture) {
             $mobileDomOk = [bool]($mJson.domSummary.title -and $mJson.domSummary.pageView -eq $true -and $mJson.domSummary.bodyLength -gt 20)
             $domOk = $desktopDomOk -and $mobileDomOk
 
+            $pwScript = Join-Path $root "skills\sd5-web-verify\scripts\playwright_test.js"
+            $keyboardStatus = "SKIPPED (playwright_test.js or playwright unavailable)"
+            $keyboardFails = 0
+            if (Test-Path -LiteralPath $pwScript) {
+                $pwOut = & node $pwScript --url $BaseUrl --out $screensDir --viewports desktop,mobile 2>&1 | Out-String
+                $pwCode = $LASTEXITCODE
+                $uxJsonPath = Join-Path $screensDir "ux-report.json"
+                if ($pwCode -eq 1 -and $pwOut -match 'Playwright is not installed') {
+                    $keyboardStatus = "SKIPPED (playwright package not installed)"
+                } elseif (Test-Path -LiteralPath $uxJsonPath) {
+                    $uxJson = Get-Content -LiteralPath $uxJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                    $kbdIssues = @()
+                    foreach ($vp in $uxJson.viewports) {
+                        if ($vp.keyboardIssues) { $kbdIssues += @($vp.keyboardIssues) }
+                    }
+                    $keyboardFails = @($kbdIssues | Where-Object { $_.severity -eq 'FAIL' }).Count
+                    $keyboardStatus = if ($keyboardFails -gt 0 -or $pwCode -ne 0) { "FAIL ($keyboardFails keyboard FAIL(s))" } else { "PASS (0 keyboard FAILs)" }
+                } elseif ($pwCode -ne 0) {
+                    $keyboardFails = 1
+                    $keyboardStatus = "FAIL (playwright_test.js exited $pwCode)"
+                }
+            }
+
             # Write machine audit report
             $auditReport = @"
 # Browser CDP Audit Report
@@ -289,22 +312,27 @@ if (-not $SkipCapture) {
 - Uncaught JS Exceptions: $exceptions
 - Desktop Render Proof: $(if ($desktopDomOk) { "PASS" } else { "FAIL" })
 - Mobile Render Proof: $(if ($mobileDomOk) { "PASS" } else { "FAIL" })
+- Keyboard & Focus Audit: $keyboardStatus
 
 ## Verification Findings
 - Zero Horizontal Scrollbar: $(if ($hasOverflow) { "FAIL" } else { "PASS" })
 - Asset Integrity: $(if ($failedAssets -gt 0) { "FAIL" } else { "PASS" })
 - Runtime Console: $(if ($exceptions -gt 0) { "FAIL" } else { "PASS" })
 - Desktop/Mobile Rendered: $(if ($domOk) { "PASS" } else { "FAIL" })
+- Keyboard & Focus (WCAG): $keyboardStatus
 "@
             $auditPath = Join-Path $appPath "ux-review\BROWSER-AUDIT.md"
             Set-Content -LiteralPath $auditPath -Value $auditReport -Encoding UTF8
 
-            if ($hasOverflow -or ($failedAssets -gt 0) -or ($exceptions -gt 0) -or (-not $domOk)) {
-                Report-Gate "G5" "Browser CDP Gate" "FAIL" "Overflow: $hasOverflow, 404s: $failedAssets, Exceptions: $exceptions, Desktop/Mobile render: $domOk" `
-                    -Script "browser_capture.js" -ExitCode 1 -Evidence @("ux-review/BROWSER-AUDIT.md")
+            $g5Evidence = @("ux-review/BROWSER-AUDIT.md")
+            if (Test-Path -LiteralPath (Join-Path $screensDir "ux-report.json")) { $g5Evidence += "ux-review/screens/ux-report.json" }
+
+            if ($hasOverflow -or ($failedAssets -gt 0) -or ($exceptions -gt 0) -or (-not $domOk) -or ($keyboardFails -gt 0)) {
+                Report-Gate "G5" "Browser CDP Gate" "FAIL" "Overflow: $hasOverflow, 404s: $failedAssets, Exceptions: $exceptions, Desktop/Mobile render: $domOk, Keyboard: $keyboardStatus" `
+                    -Script "browser_capture.js" -ExitCode 1 -Evidence $g5Evidence
             } else {
-                Report-Gate "G5" "Browser CDP Gate" "PASS" "0 overflow, 0 asset 404s, 0 exceptions" `
-                    -Script "browser_capture.js" -ExitCode 0 -Evidence @("ux-review/BROWSER-AUDIT.md")
+                Report-Gate "G5" "Browser CDP Gate" "PASS" "0 overflow, 0 asset 404s, 0 exceptions, keyboard: $keyboardStatus" `
+                    -Script "browser_capture.js" -ExitCode 0 -Evidence $g5Evidence
             }
         } catch {
             Report-Gate "G5" "Browser CDP Gate" "BLOCKED" "CDP output could not be parsed; runtime not proven" -Script "browser_capture.js"
