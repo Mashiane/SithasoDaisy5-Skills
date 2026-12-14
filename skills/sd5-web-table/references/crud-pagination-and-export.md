@@ -1,6 +1,6 @@
 # CRUD Events, Pagination Preservation & Export (`SDUI5Table`)
 
-Patterns verified against `SDUI5Table.bas` and `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`).
+Patterns verified against `SDUI5Table.bas`, `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`), and `C:\SDBMA_1001\B4J\LMA_MOBILE\LMAMOBILE\B4J` (`pgDocuments.bas`).
 
 ## 1. Event Handler Signatures
 
@@ -36,6 +36,12 @@ End Sub
 Private Sub tblContacts_Back (e As BANanoEvent)
     e.PreventDefault
     pgDashboard.Show(App)
+End Sub
+
+' Custom AddColumnAction("view", ...) fires `<tbl>_<actionName>Row`:
+Private Sub tbldocuments_viewRow (Row As Int, item As Map)
+    Dim sfileurl As String = item.Get("fileurl")
+    App.UI.OpenURLTab(sfileurl)
 End Sub
 ```
 

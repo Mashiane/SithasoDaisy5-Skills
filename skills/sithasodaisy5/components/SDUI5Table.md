@@ -20,7 +20,10 @@ description: SithasoDaisy5 SDUI5Table component reference — designer propertie
   - [`pgTable2.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable2.bas)
   - [`pgTable3.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTable3.bas)
   - [`pgTableExpand.bas`](https://github.com/Mashiane/SithasoDaisy5/blob/main/03.%20Source%20Code/SithasoDaisy5DemoCode/B4J/pgTableExpand.bas)
-- **External BANano Demo Evidence (separate from framework API authority)**: `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`) — demonstrates Designer-bound `SDUI5Table` setup with `AddColumnColor`, `AddColumnAvatarPlaceholder`, `AddColumnTitleSubTitle`, `AddColumnEmail`, `SetColumnHidden`, `SetColumnComputeValue`, the closing sequence (`AddDesignerColums`, `UpdateColumnVisibility`, `MoveBackButton`), `SetItemsPaginate`, `SaveLastAccessedPage` / `ShowLastAccessedPage`, and `RefreshColumnVisibility`. See the companion [sd5-web-table](../../sd5-web-table/SKILL.md) skill.
+- **External BANano Demo Evidence (separate from framework API authority)**:
+  - `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`) — demonstrates Designer-bound `SDUI5Table` setup with `AddColumnColor`, `AddColumnAvatarPlaceholder`, `AddColumnTitleSubTitle`, `AddColumnEmail`, `SetColumnHidden`, `SetColumnComputeValue`, the closing sequence (`AddDesignerColums`, `UpdateColumnVisibility`, `MoveBackButton`), `SetItemsPaginate`, `SaveLastAccessedPage` / `ShowLastAccessedPage`, and `RefreshColumnVisibility`.
+  - `C:\SDBMA_1001\B4J\LMA_MOBILE\LMAMOBILE\B4J\pgDocuments.bas` — demonstrates `AddColumnAvatarTitleSubTitle`, `AddColumnAction` (`_viewRow`), and `SetColumnComputeValue`.
+  - See the companion [sd5-web-table](../../sd5-web-table/SKILL.md) skill.
 <!-- GENERATED_SOURCE_REFERENCES_END -->
 
 ## Core Idea

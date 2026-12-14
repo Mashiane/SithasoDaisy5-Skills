@@ -1,6 +1,6 @@
 # Column Builders & Computed Callbacks (`SDUI5Table`)
 
-Patterns verified against `SDUI5Table.bas` and `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`).
+Patterns verified against `SDUI5Table.bas`, `C:\b4j\workspace\AddressBookPocketBase\B4J` (`pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`), and `C:\SDBMA_1001\B4J\LMA_MOBILE\LMAMOBILE\B4J` (`pgDocuments.bas`).
 
 ## 1. Common Column Builders
 
@@ -12,6 +12,8 @@ Patterns verified against `SDUI5Table.bas` and `C:\b4j\workspace\AddressBookPock
 | Stacked primary + secondary text | `tbl.AddColumnTitleSubTitle("fullname", "Full Name", "mobile")` |
 | Clickable email link | `tbl.AddColumnEmail("emailaddress", "Email Address", "emailaddress", App.COLOR_INFO)` |
 | Status badge + dynamic color | `tbl.AddColumnBadge("status", "Status", "primary")` + `tbl.SetColumnComputeColor("status", "ComputeStatusColor")` |
+| Avatar + title + subtitle | `tbl.AddColumnAvatarTitleSubTitle("icon", "Document", "2rem", "docdescription", "docdoctype", app.MASK_CIRCLE)` |
+| Custom row action icon | `tbl.AddColumnAction("view", "View", "./assets/eye-solid.svg", "#00ff00", "#000000")` |
 | Hide initially (chooser toggle) | `tbl.SetColumnHidden("telephone")` |
 
 > Always call `tbl.AddDesignerColums` (adds Edit/Delete/Clone/Upload/Download/Menu/Expand buttons per `Has*` flags), then `tbl.UpdateColumnVisibility`, then `tbl.MoveBackButton` after adding all columns.

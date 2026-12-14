@@ -1,47 +1,39 @@
 # Verified PocketBase API Patterns (`SDUIPocketBase`)
 
-Patterns below are verified against `SDUIPocketBase.bas`, `SDUI5App.bas`, and two external production/demo references:
-1. `C:\b4j\workspace\AddressBookPocketBase\B4J` (`AddressBookPocketBase.b4j`, `pgIndex.bas`, `pgDashboard.bas`, `pgCategories.bas`, `pgProvinces.bas`, `pgContacts.bas`) — SithasoDaisy5 CRUD/table/lookup patterns.
-2. `C:\SDBMA_1001\B4J\BMA_DESKTOP` (`SDBeneficiaryManagement.b4j`, `pgSignIn.bas`, `pgDashboard.bas`, `pgclassattendance.bas`, `pgbeneficiary.bas`, `pgbeneficiarydetails.bas`, `pgSignedContracts.bas`, `modLMA.bas`) — large-scale production patterns (`sithasodaisy` v1 app shell adapted here to `SDUI5App` / `App.UI`, using `SDUIPocketBase` methods verified in `SithasoDaisy5\SDUIPocketBase.bas`).
+Patterns below are verified against `SDUIPocketBase.bas`, `SDUI5App.bas`, and four external demo/production references:
+1. `C:\b4j\workspace\AddressBookPocketBase\B4J` — SithasoDaisy5 CRUD/table/lookup patterns.
+2. `C:\SDBMA_1001\B4J\BMA_DESKTOP` — large-scale `sithasodaisy` v1 admin/backend patterns (`*_FETCH`, `CREATE_VIEW`/`SELECT_VIEW`, `GetDataModels`, `CREATE_USER`, `Schema_CreateCollection`).
+3. `C:\SDBMA_1001\B4J\BMA_MOBILE` — mobile help-desk admin patterns (`pgadmin.bas`, `pgIndex.bas`, `pglogin.bas`, `pgadddocument.bas`: `SERVER_DATE_TIME`, `SEND_EMAIL_REST`, `GetAffectedID`, `GetDataModelOfTable`, `ADD_FILE_FIELD` file download rule, partitioned per-user collections).
+4. `C:\SDBMA_1001\B4J\LMA_MOBILE\LMAMOBILE\B4J` — SithasoDaisy5 participant mobile app (`pgIndex.bas`, `pgLogin.bas`, `pgCheckInOut.bas`, `pgAddDocument.bas`, `pgDocuments.bas`, `pgTimeSheets.bas`: `App.PocketBase_DateTime`, `SetSchemaFromDataModel1`, `.start`/`.end` filters, `GetFiles`, `dataURLtoFile` + `CREATE_FORM`/`UPDATE_FORM`, `SDUI5Preferences` `PropertyBag` → `SetForm`).
 
-## 1. Global Bootstrapping (`pgIndex.bas` + `Main`)
+> Any `sithasodaisy` v1 UI shell calls (`SDUIShared.*`, `app.PageViewer`) in `BMA_DESKTOP` / `BMA_MOBILE` translate to `App.UI.*` and `App.PageView` in SithasoDaisy5 (as shown directly in `LMAMOBILE`).
 
-```b4x
-' In Main.Process_Globals:
-Public PocketBaseURL As String = "http://127.0.0.1:1001"
-Public PocketBase As BANanoObject
-
-' In pgIndex.Initialize:
-BANano.Await(App.Initialize(Me))
-BANano.Await(AddDatabaseSchemas)
-BANano.Await(App.UsesPocketBase)
-Main.PocketBase = App.OpenPocketBase(Main.PocketBaseURL, False)
-
-Sub AddDatabaseSchemas
-    App.AddDataModel("categories", "id", False)
-    App.AddDataModelStrings("categories", Array("id", "name", "color"))
-    App.AddDataModel("documents", "id", False)
-    App.AddDataModelStrings("documents", Array("id", "docidnumber", "docdoctype", "docdescription"))
-    App.AddDataModelFiles("documents", Array("docfile"))
-End Sub
-```
-
-## 2. Dynamic Schema Caching from PocketBase (`GetDataModels`)
-
-When an operator-authenticated app has dozens of PocketBase collections, schemas can be fetched once after sign-in (`pgSignIn.bas` pattern) and hydrated into `App.DataModels`:
+## 1. Global Bootstrapping & Selective Schema Hydration (`pgIndex.bas`)
 
 ```b4x
-' Run once after operator sign-in (never ship admin credentials in untrusted public web builds):
-Dim dbCollections As SDUIPocketBase
-dbCollections.InitializeOnConnection(Me, Main.PocketBase, "collections", Main.PocketBaseURL, "collections")
-Dim dbModels As Map = BANano.Await(dbCollections.GetDataModels(adminEmail, adminPassword))
+' Selective per-table startup hydration (LMAMOBILE & BMA_MOBILE pgIndex.bas):
+Main.PocketBase = App.OpenPocketBase(Main.PBServer, False)
+Dim dbCol As SDUIPocketBase
+dbCol.InitializeOnConnection(Me, Main.PocketBase, "collection", Main.PBServer, "collection")
+BANano.Await(dbCol.ADMIN_AUTH_WITH_PASSWORD(Main.AdminUser, Main.AdminPwd))
+App.AddDataModelFromPocketBase("bma_beneficiary", BANano.Await(dbCol.GetDataModelOfTable("bma_beneficiary")))
+
+' Or cache all non-partitioned collections via GetDataModels (BMA_DESKTOP pgSignIn.bas):
+Dim dbModels As Map = BANano.Await(dbCol.GetDataModels(Main.AdminUser, Main.AdminPwd))
 For Each tblName As String In dbModels.Keys
-    Dim flds As Map = dbModels.Get(tblName)
-    App.AddDataModelFromPocketBase(tblName, flds)
+    If tblName.StartsWith("timesheet_") Or tblName.StartsWith("login_") Then Continue
+    App.AddDataModelFromPocketBase(tblName, dbModels.Get(tblName))
 Next
+
+' Template schemas reused across dynamic per-user tables via SetSchemaFromDataModel1:
+App.AddDataModel("timesheet", "id", False)
+App.AddDataModelStrings("timesheet", Array("id", "programmeid", "beneficiaryid", "checkindate", "checkintime", "checkoutdate", "checkouttime", "beneficiarydate"))
+App.AddDataModelFiles("timesheet", Array("checkinsignaturefile", "checkoutsignaturefile"))
 ```
 
-## 3. Select Lists (`SELECT_ALL`, `SELECT_ALL_FETCH`, `SELECT_WHERE1_FETCH`)
+*(Security note: never ship admin credentials in untrusted public web bundles; restrict `GetDataModels` / `GetDataModelOfTable` admin hydration to trusted operator contexts or register explicit `App.AddDataModel*` calls in `pgIndex.bas` as in `AddressBookPocketBase`.)*
+
+## 2. Select Lists, Range Filters (`.start`/`.end`), & Fluent Builders
 
 ```b4x
 ' Standard SDK list load:
@@ -53,21 +45,28 @@ db.ADD_ORDER_BY("name")
 BANano.Await(db.SELECT_ALL)
 BANano.Await(tblCategories.SetItemsPaginate(db.result))
 
-' Direct Fetch filtered query (BMA_DESKTOP pgclassattendance.bas pattern):
+' Same-field range filter via Fetch (LMAMOBILE pgTimeSheets.bas):
+' Suffix duplicate column names (.start / .end or .1 / .2) because whereField is a Map!
 Dim dbAtt As SDUIPocketBase
-dbAtt.InitializeOnConnection(Me, Main.PocketBase, "dbatt", Main.PocketBaseURL, "bma_attendanceregister")
-dbAtt.SetSchemaFromDataModel(App.DataModels)
+dbAtt.InitializeOnConnection(Me, Main.PocketBase, "dbatt", Main.PBServer, timesheetTable)
+dbAtt.SetSchemaFromDataModel1("timesheet", App.DataModels)
 dbAtt.CLEAR_WHERE
-dbAtt.ADD_WHERE_STRING("checkindate", ">=", sStartDate)
-dbAtt.ADD_WHERE_STRING("checkindate", "<=", sEndDate)
-dbAtt.ADD_WHERE_STRING("programmeid", "=", sProgrammeID)
+dbAtt.ADD_WHERE_STRING("beneficiaryid", "=", Main.IDNumber)
+dbAtt.ADD_WHERE_STRING("checkindate.start", ">=", sStartDate)
+dbAtt.ADD_WHERE_STRING("checkindate.end", "<=", sEndDate)
 BANano.Await(dbAtt.SELECT_WHERE1_FETCH)
+
+' Fluent builder alternative (LMAMOBILE pgAddDocument.bas):
+dbTypes.selectFields(Array("id", "name"))
+dbTypes.whereEqual("active", "true")
+dbTypes.orderBy(Array("name"))
+BANano.Await(dbTypes.SELECT_WHERE1_FETCH)
 ```
 
-## 4. Projected Lookup Maps & Targeted Field Reads (`ADD_FIELDS`, `READ_BY_STRING_FIELDS_FETCH`)
+## 3. Targeted Reads (`ADD_FIELDS`, `READ_FIELDS_FETCH`, `READ_BY_STRING_FIELDS_FETCH`)
 
 ```b4x
-' Foreign-key map hydration (pgContacts.bas):
+' Lookup map hydration (pgContacts.bas & pgDocuments.bas):
 CategoriesObject.Initialize
 Dim db As SDUIPocketBase
 db.InitializeOnConnection(Me, Main.PocketBase, "categories", Main.PocketBaseURL, "categories")
@@ -75,37 +74,33 @@ db.SetSchemaFromDataModel(App.DataModels)
 db.CLEAR_WHERE
 db.ADD_ORDER_BY("name")
 db.ADD_FIELDS(Array("id", "name"))
-BANano.Await(db.SELECT_ALL)
+BANano.Await(db.SELECT_ALL_FETCH)
 Do While db.NextRow
     CategoriesObject.Put(db.GetString("id"), db.GetString("name"))
 Loop
 
-' Single projected record lookup by field (pgSignIn.bas):
-Dim dbPerson As SDUIPocketBase
-dbPerson.InitializeOnConnection(Me, Main.PocketBase, "bma_personnel", Main.PocketBaseURL, "bma_personnel")
-dbPerson.SetSchemaFromDataModel(App.DataModels)
-Dim person As Map = BANano.Await(dbPerson.READ_BY_STRING_FIELDS_FETCH("emailaddress", sEmail, Array("idnumber")))
+' Single record partial fetch by ID or unique field (LMAMOBILE pgPersonalDetails.bas / pgLogin.bas):
+Dim rec As Map = BANano.Await(dbBen.READ_FIELDS_FETCH(Main.BenID, Array("id", "firstname", "lastname")))
+Dim prov As Map = BANano.Await(dbProv.READ_BY_STRING_FIELDS_FETCH("id", Main.ProvinceID, Array("name")))
 ```
 
-## 5. Dashboard Counts, SQL Aggregates (`SELECT_RAW`) & PocketBase Views (`CREATE_VIEW` / `SELECT_VIEW`)
+## 4. Authoritative Server Time, Counts, Custom Extensions & Views
 
 ```b4x
-Dim db As SDUIPocketBase
-db.InitializeOnConnection(Me, Main.PocketBase, "contacts", Main.PocketBaseURL, "contacts")
-db.SetSchemaFromDataModel(App.DataModels)
-Dim totalContacts As Int = BANano.Await(db.COUNT_ALL)
+' App-level check before any collection is initialized (LMAMOBILE pgLogin.bas):
+Dim mTime As Map = BANano.Await(App.PocketBase_DateTime(Main.PBServer))
+Dim serverDate As String = App.UI.MvField(mTime.GetDefault("servertime", ""), 1, " ").Trim
 
-' Custom SithasoDaisy5 PocketBase endpoint: POST ${baseURL}/api/rawselect
+' Collection-level server clock (pgCheckInOut.bas & BMA_MOBILE pgadmin.bas):
+Dim checkIn As Map = BANano.Await(db.SERVER_DATE_TIME)
+
+' Custom SithasoDaisy5 PocketBase server routes (not in stock PocketBase):
+' - SELECT_RAW        -> POST ${baseURL}/api/rawselect
+' - SERVER_DATE_TIME  -> POST ${baseURL}/api/servertime
+' - SEND_EMAIL_REST   -> POST ${baseURL}/api/sendemail
 BANano.Await(db.SELECT_RAW("select gender, count(*) as records from contacts group by gender"))
-Do While db.NextRow
-    Dim sgender As String = db.GetString("gender")
-    Dim srecords As String = db.GetString("records")
-Loop
-```
 
-When using PocketBase SQL View collections (`pgDashboard.bas` pattern), verify auth state before creating/querying the view:
-
-```b4x
+' Standard PocketBase Views (BMA_DESKTOP pgDashboard.bas):
 If db.USER_ISVALID = False Then BANano.Await(db.ADMIN_AUTH_REFRESH)
 Dim vnames As List = BANano.Await(db.GetViews(adminEmail, adminPassword))
 Dim qry As String = $"select id, count(*) as records from bma_users where verified = true and programmeid = '${progID}'"$
@@ -115,66 +110,50 @@ BANano.Await(db.SELECT_VIEW(vname))
 Dim records As Int = db.GetRecordsCount
 ```
 
-## 6. Single-Record Read, Duplicate Check, CRUD & `*_FETCH` Variants
-
-Both standard (`READ`, `CREATE`, `UPDATE`, `DELETE`) and direct Fetch (`CREATE_FETCH`, `UPDATE_FETCH`, `DELETE_FETCH`) flows prepare payloads identically:
+## 5. Duplicate Guards, `GetAffectedID`, CRUD & Partitioned Tables
 
 ```b4x
-Dim rec As Map = BANano.Await(db.READ(sID))
-
+' Duplicate check & CRUD (with GetAffectedID so only id returns on write):
 db.PrepareRecord
 db.SetField("id", sId)
 db.SetField("name", sName)
-db.SetField("color", sColor)
+db.GetAffectedID
 
 Select Case Mode
     Case "C"
-        Dim existingID As String = BANano.Await(db.READ_ID_BY("name", sName))
-        If existingID <> "" Then
-            App.PageResume
-            BANano.Await(App.ShowSwalErrorWait("Category Exists", "A matching Name already exists.", "Ok"))
-            Return
-        End If
-        Dim nid As String = BANano.Await(db.CREATE)          ' or BANano.Await(db.CREATE_FETCH)
+        Dim existingID As String = BANano.Await(db.READ_ID_BY_STRING_FETCH("name", sName))
+        If existingID <> "" Then Return
+        Dim nid As String = BANano.Await(db.CREATE_FETCH)     ' or db.CREATE
     Case "U"
-        Dim nid As String = BANano.Await(db.UPDATE)          ' or BANano.Await(db.UPDATE_FETCH)
+        Dim nid As String = BANano.Await(db.UPDATE_FETCH)     ' or db.UPDATE
 End Select
 
-BANano.Await(db.DELETE(toDeleteID))                          ' or BANano.Await(db.DELETE_FETCH(toDeleteID))
+' Per-entity dynamic collection upsert using template schema (LMAMOBILE pgLogin.bas / BMA_MOBILE pgadmin.bas):
+Dim ts As SDUIPocketBase
+ts.InitializeOnConnection(Me, Main.PocketBase, "ts", Main.PBServer, $"timesheet_${Main.IDNumber}"$)
+ts.SetSchemaFromDataModel1("timesheet", App.DataModels)
+Dim rowID As String = BANano.Await(ts.READ_ID_BY_STRING_FETCH("beneficiarydate", key))
 ```
 
-## 7. Inline Foreign-Key Quick-Add (`cboCategory_append` pattern)
+## 6. Inline Foreign-Key Quick-Add & Dynamic Collection Creation
 
 ```b4x
-Dim tblX As SDUIPocketBase
-tblX.InitializeOnConnection(Me, Main.PocketBase, "provinces", Main.PocketBaseURL, "provinces")
-tblX.SetSchemaFromDataModel(App.DataModels)
-Dim aid As String = BANano.Await(tblX.READ_ID_BY("name", sname))
+' Inline select append quick-add (pgContacts.bas / LMAMOBILE pgPersonalDetails.bas):
+Dim aid As String = BANano.Await(tblX.READ_ID_BY_STRING_FETCH("name", sname))
 If aid = "" Then
     tblX.PrepareRecord
     tblX.SetField("id", tblX.NextID)
     tblX.SetField("name", sname)
-    aid = BANano.Await(tblX.CREATE)
-    If aid <> "" Then
-        BANano.Await(LoadProvinces)
-        BANano.Await(cboProvince.SetOptionsFromMap(ProvincesObject))
-        cboProvince.Value = aid
-    End If
-Else
-    cboProvince.Value = aid
+    tblX.GetAffectedID
+    aid = BANano.Await(tblX.CREATE_FETCH)
 End If
-```
 
-## 8. Dynamic Collection Provisioning (`SetSchemaFromDataModel1` + `Schema_CreateCollection`)
-
-Used in `BMA_DESKTOP` (`modLMA.bas`) to stamp template schemas into per-partition collections:
-
-```b4x
+' Provisioning a partitioned collection with indexes (BMA_MOBILE pgadmin.bas / BMA_DESKTOP modLMA.bas):
 Dim dbCol As SDUIPocketBase
-dbCol.InitializeOnConnection(Me, Main.PocketBase, "dyn", Main.PocketBaseURL, dynamicCollectionName)
-dbCol.SetSchemaFromDataModel1("templateName", App.DataModels)
+dbCol.InitializeOnConnection(Me, Main.PocketBase, dynName, Main.ServerIP, dynName)
+dbCol.SetSchemaFromDataModel1("timesheet", App.DataModels)
 dbCol.SchemaAddIndex("beneficiarydate", True)
-dbCol.SchemaAddIndex("idnumber,checkindate", False)
+dbCol.SchemaAddIndex("beneficiaryid,checkindate", False)
 BANano.Await(dbCol.ADMIN_AUTH_WITH_PASSWORD(adminEmail, adminPassword))
-BANano.Await(dbCol.Schema_CreateCollection(dynamicCollectionName, "base", Null))
+BANano.Await(dbCol.Schema_CreateCollection(dynName, "base", Null))
 ```
